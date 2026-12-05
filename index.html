@@ -1031,7 +1031,7 @@ function renderAdmin(){
     return;
   }
   const dept = sessionStorage.getItem("twz_who"), role = sessionStorage.getItem("twz_role") || "", seeAll = dept === "all" || role === "gm";
-  const itAccountLink = role === "it" ? '<div class="card" style="margin:12px 0"><b>إدارة حسابات الموظفين</b><p class="mute">إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها.</p><a class="btn" href="staff-accounts.html">فتح إدارة الحسابات</a></div>' : '';
+  const itAccountLink = (role === "it" || dept === "it") ? '<div class="card" style="margin:12px 0"><b>إدارة حسابات الموظفين</b><p class="mute">إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها.</p><a class="btn" href="staff-accounts.html">فتح إدارة الحسابات</a></div>' : '';
   box.innerHTML = `<div id="welcome"></div>${itAccountLink}<div class="tabs" id="atabs"><button data-t="req" class="on">الطلبات</button><button data-t="cards">بطاقات فليغيره</button>${seeAll ? `<button data-t="meet">عرض الاجتماع الشهري</button>` : ""}</div>
     <div id="mgrLinks"></div><div id="hrLink"></div><div id="cnLink"></div><div id="mdLink"></div><div id="tabReq"></div><div id="tabCards" hidden></div><div id="tabMeet" hidden></div>`;
   $("#atabs").onclick = e => {
