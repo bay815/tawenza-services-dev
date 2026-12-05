@@ -385,7 +385,7 @@ async function sb(path, o){
 /* بوابة المدرسة: رمز واحد يدخل به الموظفون، والجلسة نفسها تخدم media.html */
 const MDT = () => { try { return sessionStorage.getItem("md_tok") || ""; } catch { return ""; } };
 function setMdt(t){ try { t ? sessionStorage.setItem("md_tok", t) : sessionStorage.removeItem("md_tok"); } catch {} }
-const needGate = () => !MDT() && !sessionStorage.getItem("twz_tok") && location.hash.slice(1) !== "admin";
+const needGate = () => !MDT() && !sessionStorage.getItem("twz_tok");
 async function school(name, args){
   try { return await sb("/rest/v1/rpc/" + name, {method:"POST", body:JSON.stringify(Object.assign({p_token: MDT()}, args || {}))}); }
   catch (x) { if (/انتهت الجلسة/.test(x.message || "")) { setMdt(""); showGate("انتهت جلستك، أعد إدخال رمز المدرسة."); } throw x; }
@@ -427,32 +427,80 @@ function showGate(note){
   let g = document.getElementById("gate");
   if (!g) { g = document.createElement("div"); g.id = "gate"; g.className = "gt"; document.body.appendChild(g); }
   const login = () => {
-    g.innerHTML = gateShell("تسجيل الدخول", "أدخل اسمك الكامل وكلمة المرور المؤقتة التي تسلّمتها من الإدارة.",
-      `<form id="staff-login-form" novalidate>
-        <label for="staff-login-name">الاسم الكامل</label><input id="staff-login-name" type="text" autocomplete="username" required maxlength="120">
-        <label for="staff-login-password" style="margin-top:12px">كلمة المرور</label>
-        <div class="gt-pw"><input id="staff-login-password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="staff-login-show">إظهار</button></div>
+    g.innerHTML = gateShell("تسجيل الدخول إلى المنصة", "أدخل بريدك أو اسم المستخدم إذا كنت مسؤولًا، أو اختر اسمك الكامل من القائمة إذا كنت موظفًا.",
+      `<form id="unified-login-form" novalidate>
+        <label for="unified-login-id">البريد الإلكتروني أو اسم المستخدم أو الاسم الكامل</label>
+        <input id="unified-login-id" type="text" list="staff-login-options" autocomplete="username" required maxlength="254" placeholder="اختر اسم الموظف أو أدخل بيانات المسؤول">
+        <datalist id="staff-login-options"></datalist>
+        <label for="unified-login-password" style="margin-top:12px">كلمة المرور</label>
+        <div class="gt-pw"><input id="unified-login-password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="unified-login-show">إظهار</button></div>
         <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
         <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
-        <p class="gt-foot">إذا لم تستلم كلمة المرور أو نسيتها، تواصل مع مدير التقنية أو مدير الإعلام والتسويق.</p>
-        
+        <p class="gt-foot">إذا واجهت مشكلة في الدخول، تواصل مع مدير التقنية أو مدير الإعلام والتسويق.</p>
       </form>`);
-    document.getElementById("staff-login-show").onclick = () => { const i = document.getElementById("staff-login-password"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("staff-login-show").textContent = sh ? "إخفاء" : "إظهار"; };
-    document.getElementById("staff-login-form").onsubmit = async e => {
-      e.preventDefault();
-      const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
-      try {
-        const r = await sb("/rest/v1/rpc/md_staff_login", {method:"POST", body:JSON.stringify({p_full_name:document.getElementById("staff-login-name").value.trim(), p_code:document.getElementById("staff-login-password").value})});
-        if (!r || !r.token || !r.staff_id) throw new Error("تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور.");
-        const staffName = r.full_name || document.getElementById("staff-login-name").value.trim();
-        try { ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k)); } catch {}
-        if (r.must_change_password) { changePassword(r.token, r.staff_id, staffName, r.role); return; }
-        setMdt(r.token); setWho(r.staff_id, staffName);
-        try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", r.role || "employee"); } catch {}
-        g.remove(); route();
-      } catch (x) { er.textContent = x.message || "تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور."; er.hidden = false; b.disabled = false; }
+    const idInput = document.getElementById("unified-login-id");
+    const passwordInput = document.getElementById("unified-login-password");
+    const errorBox = document.getElementById("gerr");
+    const button = document.getElementById("gbtn");
+    const options = document.getElementById("staff-login-options");
+    sb("/rest/v1/rpc/md_staff_login_options", {method:"POST", body:"{}"})
+      .then(rows => { (rows || []).forEach(row => { if (row && row.full_name) { const option=document.createElement("option"); option.value=row.full_name; options.appendChild(option); } }); })
+      .catch(() => {});
+    document.getElementById("unified-login-show").onclick = () => {
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      document.getElementById("unified-login-show").textContent = show ? "إخفاء" : "إظهار";
     };
-    document.getElementById("staff-login-name").focus();
+    document.getElementById("unified-login-form").onsubmit = async event => {
+      event.preventDefault();
+      button.disabled = true; errorBox.hidden = true;
+      const identifier = idInput.value.trim(), password = passwordInput.value;
+      try {
+        let managerFailure = null;
+        try {
+          const response = await fetch(SB_URL + "/functions/v1/manager-login", {
+            method:"POST",
+            headers:{apikey:SB_KEY,"Content-Type":"application/json"},
+            body:JSON.stringify({identifier,password})
+          });
+          const result = await response.json();
+          if (response.ok && result.success && result.access_token) {
+            ["md_tok","md_who","md_who_name","md_who_skip","twz_staff_role","twz_staff_auth_v"].forEach(k => sessionStorage.removeItem(k));
+            sessionStorage.setItem("twz_tok", result.access_token);
+            sessionStorage.setItem("twz_rt", result.refresh_token || "");
+            sessionStorage.removeItem("twz_nm");
+            sessionStorage.setItem("twz_who", result.dept);
+            sessionStorage.setItem("twz_role", result.role || (["it","md","hr","mt"].includes(result.dept) ? result.dept : ""));
+            g.remove();
+            if (location.hash !== "#admin") location.hash = "admin";
+            route();
+            return;
+          }
+          managerFailure = new Error(result.error || "بيانات المسؤول غير صحيحة.");
+          if (response.status >= 500) throw managerFailure;
+        } catch (managerError) {
+          if (managerError && managerError.message && !managerFailure) managerFailure = managerError;
+          if (managerError && managerError.name === "TypeError") throw new Error("تعذر الاتصال بخدمة الدخول. حاول مجددًا.");
+        }
+        const staff = await sb("/rest/v1/rpc/md_staff_login", {
+          method:"POST",
+          body:JSON.stringify({p_full_name:identifier,p_code:password})
+        });
+        if (!staff || !staff.token || !staff.staff_id) throw new Error("تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور.");
+        const staffName = staff.full_name || identifier;
+        ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k));
+        if (staff.must_change_password) { changePassword(staff.token, staff.staff_id, staffName, staff.role); return; }
+        setMdt(staff.token); setWho(staff.staff_id, staffName);
+        try { sessionStorage.setItem("twz_staff_auth_v","2"); sessionStorage.setItem("twz_staff_role",staff.role || "employee"); } catch {}
+        g.remove();
+        location.replace("media.html");
+      } catch (error) {
+        errorBox.textContent = error.message || "تعذر تسجيل الدخول. تحقق من بياناتك.";
+        errorBox.hidden = false;
+        button.disabled = false;
+      }
+    };
+    idInput.focus();
   };
   const changePassword = (token, staffId, staffName, staffRole) => {
     g.innerHTML = gateShell("تغيير كلمة المرور", "هذه كلمة مرور مؤقتة. يجب تعيين كلمة مرور جديدة قبل استعمال المنصة.",
@@ -475,7 +523,7 @@ function showGate(note){
         await sb("/rest/v1/rpc/md_staff_change_password", {method:"POST", body:JSON.stringify({p_token:token, p_new_password:p})});
         setMdt(token); setWho(staffId, staffName);
         try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", staffRole || "employee"); } catch {}
-        g.remove(); route();
+        g.remove(); location.replace("media.html");
       } catch (x) { er.textContent = x.message || "تعذر تغيير كلمة المرور."; er.hidden = false; b.disabled = false; }
     };
     document.getElementById("staff-new-password").focus();
