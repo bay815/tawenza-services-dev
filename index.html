@@ -390,18 +390,51 @@ async function school(name, args){
   try { return await sb("/rest/v1/rpc/" + name, {method:"POST", body:JSON.stringify(Object.assign({p_token: MDT()}, args || {}))}); }
   catch (x) { if (/انتهت الجلسة/.test(x.message || "")) { setMdt(""); showGate("انتهت جلستك، أعد إدخال رمز المدرسة."); } throw x; }
 }
+
+function gateCss(){
+  if (document.getElementById("gate-css")) return;
+  const st = document.createElement("style"); st.id = "gate-css";
+  st.textContent = `.gt{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:auto}
+  .gt-top{background:#fff;border-bottom:1px solid var(--line)}
+  .gt-main{max-width:680px;margin:0 auto;padding:18px 16px 48px}
+  .gt .hero{grid-template-columns:1fr;padding:26px 24px 32px;gap:6px;margin-bottom:-18px}
+  .gt .hero h1{font-size:28px;margin:8px 0 4px}.gt .hero p{margin:0;color:#d3e0fa;font-size:16px}
+  .gt-card{position:relative;box-shadow:0 8px 30px rgba(14,58,130,.10)}
+  .gt-card input[type=search],.gt-card input[type=password]{font-size:17px;padding:13px 14px}
+  .gt-pw{position:relative}.gt-pw button{position:absolute;inset-inline-start:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--navy);font:inherit;font-weight:700;cursor:pointer;padding:6px 10px}
+  .gt-pw input{padding-inline-start:70px}
+  .gt-err{background:#fdecea;border:1px solid #f0a8a2;color:#8a1f13;border-radius:10px;padding:10px 14px;margin:10px 0}
+  .gt-btn{width:100%;margin-top:12px;padding:14px;font-size:17px}
+  .gt-foot{margin:16px 0 0;font-size:14.5px;color:var(--mute);text-align:center}
+  .gt-foot a{color:var(--navy);font-weight:600}
+  .wg{margin:18px 4px 6px;font-weight:700;color:var(--deep);font-size:15px;display:flex;align-items:center;gap:8px}
+  .wg i{font-style:normal;background:var(--soft);color:var(--navy);border-radius:99px;padding:0 10px;font-size:13px}
+  .wr{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
+  .wr:hover,.wr:focus-visible{border-color:var(--navy);background:var(--soft);outline:none}
+  .wr:focus-visible{box-shadow:0 0 0 3px rgba(1,75,170,.25)}
+  .wav{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+  .wr b{display:block;line-height:1.4}.wr small{display:block;color:var(--mute);font-size:13.5px}
+  .wr .go{margin-inline-start:auto;color:var(--navy);font-weight:700;font-size:14px;opacity:.0;transition:opacity .15s}.wr:hover .go,.wr:focus-visible .go{opacity:1}
+  .wl{max-height:56vh;overflow:auto;padding:0 2px 2px}`;
+  document.head.appendChild(st);
+}
+function gateShell(title, sub, body){
+  return `<header class="gt-top"><div class="bar"><a class="brand" href="#" onclick="return false"><img src="logo.gif" alt="" style="height:46px;width:auto" onerror="this.style.display='none'"><span>مدرسة تاونزة العلمية<small style="display:block;font-weight:400;color:var(--rust);font-size:13px">منصة الخدمات</small></span></a></div></header>
+  <div class="gt-main"><section class="hero"><h1>${title}</h1><p>${sub}</p></section><div class="card gt-card">${body}</div></div>`;
+}
 function showGate(note){
+  gateCss();
   if (document.getElementById("gate")) { if (note) { const e = document.getElementById("gerr"); e.textContent = note; e.hidden = false; } return; }
-  const g = document.createElement("div"); g.id = "gate";
-  g.style.cssText = "position:fixed;inset:0;z-index:9999;background:var(--bg,#f4f7fc);display:grid;place-items:center;padding:16px;overflow:auto";
-  g.innerHTML = `<form id="gf" class="card" style="max-width:420px;width:100%"><h2 style="margin:0 0 6px">مدرسة تاونزة العلمية</h2>
-    <p class="mute" style="margin:0 0 12px">هذه المنصة للعاملين في المدرسة. أدخل رمز المدرسة الذي سلّمته لك الإدارة.</p>
-    <label>رمز المدرسة<input id="gcode" type="password" dir="ltr" autocomplete="off" required style="width:100%"></label>
-    <div id="gerr" class="err" role="alert" ${note ? "" : "hidden"} style="margin:8px 0">${note ? note : ""}</div>
-    <button class="btn" id="gbtn" type="submit" style="margin-top:10px">دخول</button>
-    <p class="mute" style="margin:14px 0 0;font-size:14px">نسيت الرمز؟ تواصل مع إدارة المدرسة. · <a href="#admin" id="gadm">دخول المسؤولين</a></p></form>`;
+  const g = document.createElement("div"); g.id = "gate"; g.className = "gt";
+  g.innerHTML = gateShell("أهلًا بك", "هذه المنصة للعاملين في مدرسة تاونزة العلمية. أدخل رمز المدرسة للمتابعة.",
+    `<form id="gf" novalidate><label for="gcode">رمز المدرسة</label>
+    <div class="gt-pw"><input id="gcode" type="password" dir="ltr" autocomplete="off" required><button type="button" id="gshow" aria-label="إظهار الرمز">إظهار</button></div>
+    <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
+    <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
+    <p class="gt-foot">نسيت الرمز؟ تواصل مع إدارة المدرسة.<br><a href="#admin" id="gadm">دخول المسؤولين</a></p></form>`);
   document.body.appendChild(g);
   document.getElementById("gadm").onclick = () => { g.remove(); };
+  document.getElementById("gshow").onclick = () => { const i = document.getElementById("gcode"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("gshow").textContent = sh ? "إخفاء" : "إظهار"; };
   document.getElementById("gf").onsubmit = async e => {
     e.preventDefault();
     const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
@@ -430,19 +463,23 @@ function refreshWho(){
 }
 async function askWho(){
   if (document.getElementById("whogate")) return;
-  const g = document.createElement("div"); g.id = "whogate";
-  g.style.cssText = "position:fixed;inset:0;z-index:9998;background:var(--bg,#f4f7fc);display:grid;place-items:center;padding:16px;overflow:auto";
-  g.innerHTML = `<div class="card" style="max-width:520px;width:100%"><h2 style="margin:0 0 6px">من أنت؟</h2>
-    <p class="mute" style="margin:0 0 10px">اختر اسمك مرة واحدة، فيُملأ تلقائيًا في كل النماذج.</p>
-    <input id="wq" type="search" placeholder="ابحث عن اسمك…" autocomplete="off" style="width:100%;margin-bottom:8px">
-    <div id="wl" style="max-height:48vh;overflow:auto"><p class="mute">جارٍ التحميل…</p></div>
-    <p class="mute" style="margin:10px 0 0;font-size:14px"><a href="#" id="wskip">اسمي غير مدرج في القائمة / تخطي</a></p></div>`;
+  gateCss();
+  const g = document.createElement("div"); g.id = "whogate"; g.className = "gt"; g.style.zIndex = 9998;
+  g.innerHTML = gateShell("من أنت؟", "اختر اسمك مرة واحدة، فيُملأ تلقائيًا في كل نماذج المنصة.",
+    `<label for="wq">ابحث عن اسمك</label><input id="wq" type="search" placeholder="اكتب جزءًا من اسمك…" autocomplete="off">
+    <div id="wl" class="wl" role="list"><p class="mute" style="padding:12px 4px">جارٍ التحميل…</p></div>
+    <p class="gt-foot"><a href="#" id="wskip">اسمي غير مدرج في القائمة · تخطي</a></p>`);
   document.body.appendChild(g);
   let rows = [];
   try { rows = await school("md_staff_list", {}) || []; } catch { g.remove(); return; }
-  const draw = q => { document.getElementById("wl").innerHTML = rows.filter(r => !q || (r.full_name + " " + (r.title || "")).includes(q)).map(r => `<button type="button" class="btn" data-wid="${esc(r.id)}" data-wn="${esc(r.full_name)}" style="display:block;width:100%;text-align:start;margin:4px 0;background:#fff;color:inherit;border:1px solid var(--line,#d6e0f0)"><b>${esc(r.full_name)}</b><br><small>${esc(r.title || "")}</small></button>`).join("") || "<p class='mute'>لا نتائج.</p>"; };
+  const groups = { upper: "الإدارة العليا", admin: "الإداريون", teacher: "الأساتذة", pro: "الخدمات" };
+  const draw = q => {
+    const list = rows.filter(r => !q || (r.full_name + " " + (r.title || "")).includes(q));
+    const html = Object.keys(groups).map(k => { const l = list.filter(r => r.category === k); return l.length ? `<div class="wg">${groups[k]}<i>${l.length}</i></div>` + l.map(r => `<button type="button" role="listitem" class="wr" data-wid="${esc(r.id)}" data-wn="${esc(r.full_name)}"><span class="wav" aria-hidden="true">${esc((r.full_name || "?").trim().charAt(0))}</span><span><b>${esc(r.full_name)}</b><small>${esc(r.title || "")}</small></span><span class="go">أنا هذا ←</span></button>`).join("") : ""; }).join("");
+    document.getElementById("wl").innerHTML = html || "<p class='mute' style='padding:12px 4px'>لا نتائج. جرّب جزءًا آخر من اسمك أو اختر «اسمي غير مدرج».</p>";
+  };
   draw("");
-  document.getElementById("wq").oninput = e => draw(e.target.value.trim());
+  const q = document.getElementById("wq"); q.oninput = e => draw(e.target.value.trim()); q.focus();
   document.getElementById("wl").onclick = e => { const b = e.target.closest("[data-wid]"); if (b) { setWho(b.dataset.wid, b.dataset.wn); g.remove(); refreshWho(); route(); } };
   document.getElementById("wskip").onclick = e => { e.preventDefault(); try { sessionStorage.setItem("md_who_skip", "1"); } catch {} g.remove(); route(); };
 }

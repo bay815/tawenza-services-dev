@@ -1137,13 +1137,14 @@ function render() {
   $('#app').innerHTML =
     '<aside class="side" id="side"><div class="brand"><div class="lg"><img src="' + LOGO + '" alt="شعار مدرسة تاونزة العلمية"></div><div><b>منصة الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div>' +
     '<nav class="nav" aria-label="القائمة">' + nav.map(n => n[0] === '#' ? '<div class="navsec">' + esc(n[1]) + '</div>' : '<button data-go="' + n[0] + '"' + (VIEW === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + esc(n[1]) + (c[n[0]] ? '<span class="cnt">' + c[n[0]] + '</span>' : '') + '</button>').join('') + '</nav>' +
+    '<a class="out" href="index.html" style="margin:10px 14px 0;width:auto;text-decoration:none">' + ic('home') + 'العودة إلى المنصة</a>' +
     '<div class="motto">نخطط بعناية، ننتج بإبداع، ننشر بمسؤولية، ونوثق باحتراف.</div>' +
     '<div class="me"><b>' + esc(uName(ME)) + '</b>' + esc(uTitle(u)) + '<div class="small" style="opacity:.75" dir="ltr">' + esc(u.email) + '</div><button class="out" data-logout>' + ic('out') + 'تسجيل الخروج</button></div></aside>' +
     '<div class="main">' + (IMP ? '<div class="imp" role="status">' + ic('eye') + '<span>تعرض الآن واجهة <b>' + esc(uName(ME)) + '</b> (' + esc(uTitle(u)) + ' · ' + esc(CAT[u.cat]) + (u.active ? '' : ' · حساب معطّل') + ') للتجربة. ما تفعله يُسجَّل باسمه مع الإشارة إليك.</span><span class="sp"></span><button data-impexit>' + ic('out') + 'العودة إلى حسابي</button></div>' : '') + '' +
     '<header class="top' + (IMP ? ' is-imp' : '') + '"><button class="menu-btn" data-menu aria-label="القائمة">' + ic('menu') + '</button><div><h1>' + esc(title) + '</h1><div class="sub">' + esc(uName(ME)) + ' · ' + esc(CAT[u.cat]) + '</div></div><span class="sp"></span>' +
     (typesFor(u).length && VIEW !== 'new' ? '<button class="btn pri" data-go="new">' + ic('plus') + 'طلب جديد</button>' : '') +
     (u.role === 'photographer' && VIEW !== 'plan' ? '<button class="btn" data-go="plan" aria-label="معاينة الأنشطة المخططة" title="معاينة الأنشطة المخططة واقتراح تعديلات">' + ic('eye') + '<span class="hide-sm">الأنشطة المخططة</span></button>' : '') +
-    (IMP ? '<button class="btn" data-impexit title="العودة إلى حساب مدير الإعلام" aria-label="العودة إلى حسابي">' + ic('out') + '<span class="hide-sm">حسابي</span></button>' : '') + '<button class="bell" data-bell aria-label="الإشعارات">' + ic('bell') + (c.unread ? '<span class="dot">' + c.unread + '</span>' : '') + '</button></header>' +
+    (IMP ? '<button class="btn" data-impexit title="العودة إلى حساب مدير الإعلام" aria-label="العودة إلى حسابي">' + ic('out') + '<span class="hide-sm">حسابي</span></button>' : '') + '<a class="btn" href="index.html" aria-label="العودة إلى المنصة" title="العودة إلى المنصة">' + ic('home') + '<span class="hide-sm">المنصة</span></a>' + '<button class="bell" data-bell aria-label="الإشعارات">' + ic('bell') + (c.unread ? '<span class="dot">' + c.unread + '</span>' : '') + '</button></header>' +
     '<main class="content" id="view">' + (VIEWS[VIEW] || VIEWS.home)() + '</main></div>';
   { const o = $('#drw'); if (o) o.remove() }  // لا يبقى درج طلب مفتوحًا بعد تبديل المستخدم أو الصفحة
   if (SEL) drawer(SEL);
@@ -2084,7 +2085,7 @@ function loginView() {
   if (!TOKEN) return '<div class="login"><section class="lbox">' + brand + '<p class="muted" style="margin:0">جارٍ التوجيه إلى بوابة المنصة…</p></section></div>';
   return '<div class="login"><section class="lbox" aria-labelledby="lt">' + brand + '<h1 id="lt">من أنت؟</h1><p class="muted" style="margin:0">اختر اسمك لتقديم طلباتك ومتابعتها من «طلباتي».</p>' +
     (STAFF_OK ? '<input id="pk-q" type="search" placeholder="ابحث عن اسمك…" aria-label="بحث بالاسم" autocomplete="off"><div class="tw" style="max-height:52vh;overflow:auto"><table style="min-width:0" id="pk-list">' + pickRows('') + '</table></div>' : '<p class="muted">جارٍ تحميل القائمة…</p>') +
-    '<button class="btn sm" type="button" data-nocode>إنهاء جلسة الموظف</button></section></div>';
+    '<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" href="index.html" style="text-decoration:none">' + ic('home') + 'العودة إلى المنصة</a><button class="btn sm" type="button" data-nocode>إنهاء جلسة الموظف</button></div></section></div>';
 }
 async function doLogin() {
   const box = $('#loginerr');
