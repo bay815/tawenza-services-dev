@@ -424,34 +424,76 @@ function gateShell(title, sub, body){
 }
 function showGate(note){
   gateCss();
-  if (document.getElementById("gate")) { if (note) { const e = document.getElementById("gerr"); e.textContent = note; e.hidden = false; } return; }
-  const g = document.createElement("div"); g.id = "gate"; g.className = "gt";
-  g.innerHTML = gateShell("أهلًا بك", "هذه المنصة للعاملين في مدرسة تاونزة العلمية. أدخل رمز المدرسة للمتابعة.",
-    `<form id="gf" novalidate><label for="gcode">رمز المدرسة</label>
-    <div class="gt-pw"><input id="gcode" type="password" dir="ltr" autocomplete="off" required><button type="button" id="gshow" aria-label="إظهار الرمز">إظهار</button></div>
-    <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
-    <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
-    <p class="gt-foot">نسيت الرمز؟ تواصل مع إدارة المدرسة.<br><a href="#admin" id="gadm">دخول المسؤولين</a></p></form>`);
-  document.body.appendChild(g);
-  document.getElementById("gadm").onclick = () => { g.remove(); };
-  document.getElementById("gshow").onclick = () => { const i = document.getElementById("gcode"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("gshow").textContent = sh ? "إخفاء" : "إظهار"; };
-  document.getElementById("gf").onsubmit = async e => {
-    e.preventDefault();
-    const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
-    try {
-      const r = await sb("/rest/v1/rpc/md_login", {method:"POST", body:JSON.stringify({p_code:document.getElementById("gcode").value})});
-      if (r && r.ok) { setMdt(r.token); g.remove(); let nx = ""; try { nx = sessionStorage.getItem("md_next") || ""; sessionStorage.removeItem("md_next"); } catch {} if (nx === "media.html") { location.href = nx; return; } route(); return; }
-      er.textContent = r && r.locked ? "محاولات خاطئة كثيرة. انتظر عشر دقائق ثم حاول مجددًا." : r && r.unset ? "لم يُضبط رمز المدرسة بعد. تواصل مع الإدارة." : "رمز المدرسة غير صحيح.";
-    } catch (x) { er.textContent = "تعذّر الاتصال. تحقق من الشبكة وأعد المحاولة."; }
-    er.hidden = false; b.disabled = false;
+  let g = document.getElementById("gate");
+  if (!g) { g = document.createElement("div"); g.id = "gate"; g.className = "gt"; document.body.appendChild(g); }
+  const login = () => {
+    g.innerHTML = gateShell("تسجيل الدخول", "أدخل اسمك الكامل وكلمة المرور المؤقتة التي تسلّمتها من الإدارة.",
+      `<form id="staff-login-form" novalidate>
+        <label for="staff-login-name">الاسم الكامل</label><input id="staff-login-name" type="text" autocomplete="username" required maxlength="120">
+        <label for="staff-login-password" style="margin-top:12px">كلمة المرور</label>
+        <div class="gt-pw"><input id="staff-login-password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="staff-login-show">إظهار</button></div>
+        <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
+        <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
+        <p class="gt-foot">إذا لم تستلم كلمة المرور أو نسيتها، تواصل مع مدير التقنية أو مدير الإعلام والتسويق.</p>
+        <p class="gt-foot"><a href="#admin" id="gadm">دخول المسؤولين</a></p>
+      </form>`);
+    document.getElementById("gadm").onclick = () => { g.remove(); };
+    document.getElementById("staff-login-show").onclick = () => { const i = document.getElementById("staff-login-password"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("staff-login-show").textContent = sh ? "إخفاء" : "إظهار"; };
+    document.getElementById("staff-login-form").onsubmit = async e => {
+      e.preventDefault();
+      const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
+      try {
+        const r = await sb("/rest/v1/rpc/md_staff_login", {method:"POST", body:JSON.stringify({p_full_name:document.getElementById("staff-login-name").value.trim(), p_code:document.getElementById("staff-login-password").value})});
+        if (!r || !r.token || !r.staff_id) throw new Error("تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور.");
+        setMdt(r.token); setWho(r.staff_id, r.full_name || document.getElementById("staff-login-name").value.trim());
+        try { sessionStorage.setItem("twz_staff_auth_v", "2"); } catch {}
+        if (r.must_change_password) { changePassword(r.token); return; }
+        g.remove(); route();
+      } catch (x) { er.textContent = x.message || "تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور."; er.hidden = false; b.disabled = false; }
+    };
+    document.getElementById("staff-login-name").focus();
   };
-  document.getElementById("gcode").focus();
+  const changePassword = token => {
+    g.innerHTML = gateShell("تغيير كلمة المرور", "هذه كلمة مرور مؤقتة. يجب تعيين كلمة مرور جديدة قبل استعمال المنصة.",
+      `<form id="staff-change-form" novalidate>
+        <label for="staff-new-password">كلمة المرور الجديدة</label><input id="staff-new-password" type="password" dir="ltr" autocomplete="new-password" minlength="12" required>
+        <label for="staff-confirm-password" style="margin-top:12px">تأكيد كلمة المرور</label><input id="staff-confirm-password" type="password" dir="ltr" autocomplete="new-password" minlength="12" required>
+        <p class="gt-foot">12 محرفاً على الأقل، مع حرف كبير وحرف صغير ورقم ورمز.</p>
+        <div id="gerr" class="gt-err" role="alert" hidden></div>
+        <button class="btn gt-btn" id="gbtn" type="submit">حفظ كلمة المرور والمتابعة</button>
+      </form>`);
+    document.getElementById("staff-change-form").onsubmit = async e => {
+      e.preventDefault();
+      const b = document.getElementById("gbtn"), er = document.getElementById("gerr");
+      const p = document.getElementById("staff-new-password").value, q = document.getElementById("staff-confirm-password").value;
+      er.hidden = true;
+      if (p !== q) { er.textContent = "كلمتا المرور غير متطابقتين."; er.hidden = false; return; }
+      if (p.length < 12 || !/[A-Z]/.test(p) || !/[a-z]/.test(p) || !/[0-9]/.test(p) || !/[^A-Za-z0-9]/.test(p)) { er.textContent = "اختر كلمة مرور من 12 محرفاً على الأقل، تضم حرفاً كبيراً وصغيراً ورقماً ورمزاً."; er.hidden = false; return; }
+      b.disabled = true;
+      try {
+        await sb("/rest/v1/rpc/md_staff_change_password", {method:"POST", body:JSON.stringify({p_token:token, p_new_password:p})});
+        g.remove(); route();
+      } catch (x) { er.textContent = x.message || "تعذر تغيير كلمة المرور."; er.hidden = false; b.disabled = false; }
+    };
+    document.getElementById("staff-new-password").focus();
+  };
+  if (note) { login(); const er = document.getElementById("gerr"); if (er) { er.textContent = note; er.hidden = false; } }
+  else if (!document.getElementById("staff-login-form") && !document.getElementById("staff-change-form")) login();
 }
 document.addEventListener("click", e => { if (e.target && e.target.id === "mdout") { e.preventDefault(); setMdt(""); setWho(""); location.hash = ""; location.reload(); } });
 /* هوية الموظف: يختار اسمه مرة واحدة فيُملأ تلقائيًا في كل النماذج، وتُشارَك مع media.html */
 const WHO = () => { try { return sessionStorage.getItem("md_who") || ""; } catch { return ""; } };
 const WHON = () => { try { return sessionStorage.getItem("md_who_name") || ""; } catch { return ""; } };
 function setWho(id, name){ try { if (id) { sessionStorage.setItem("md_who", id); sessionStorage.setItem("md_who_name", name || ""); sessionStorage.removeItem("md_who_skip"); } else { ["md_who", "md_who_name", "md_who_skip"].forEach(k => sessionStorage.removeItem(k)); } } catch {} }
+
+try {
+  if (sessionStorage.getItem("twz_staff_auth_v") !== "2") {
+    sessionStorage.removeItem("md_tok");
+    ["md_who","md_who_name","md_who_skip"].forEach(k => sessionStorage.removeItem(k));
+    sessionStorage.setItem("twz_staff_auth_v","2");
+  }
+} catch {}
+
 function applyWho(sel){
   const n = WHON(); if (!sel || !n) return;
   if (![...sel.options].some(o => o.value === n)) { const o = document.createElement("option"); o.textContent = n; sel.insertBefore(o, sel.options[1] || null); }
