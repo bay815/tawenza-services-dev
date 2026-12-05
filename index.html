@@ -446,15 +446,15 @@ function showGate(note){
         const r = await sb("/rest/v1/rpc/md_staff_login", {method:"POST", body:JSON.stringify({p_full_name:document.getElementById("staff-login-name").value.trim(), p_code:document.getElementById("staff-login-password").value})});
         if (!r || !r.token || !r.staff_id) throw new Error("تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور.");
         const staffName = r.full_name || document.getElementById("staff-login-name").value.trim();
-        if (r.must_change_password) { changePassword(r.token, r.staff_id, staffName); return; }
+        if (r.must_change_password) { changePassword(r.token, r.staff_id, staffName, r.role); return; }
         setMdt(r.token); setWho(r.staff_id, staffName);
-        try { sessionStorage.setItem("twz_staff_auth_v", "2"); } catch {}
+        try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", r.role || "employee"); } catch {}
         g.remove(); route();
       } catch (x) { er.textContent = x.message || "تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور."; er.hidden = false; b.disabled = false; }
     };
     document.getElementById("staff-login-name").focus();
   };
-  const changePassword = (token, staffId, staffName) => {
+  const changePassword = (token, staffId, staffName, staffRole) => {
     g.innerHTML = gateShell("تغيير كلمة المرور", "هذه كلمة مرور مؤقتة. يجب تعيين كلمة مرور جديدة قبل استعمال المنصة.",
       `<form id="staff-change-form" novalidate>
         <label for="staff-new-password">كلمة المرور الجديدة</label><input id="staff-new-password" type="password" dir="ltr" autocomplete="new-password" minlength="12" required>
@@ -474,7 +474,7 @@ function showGate(note){
       try {
         await sb("/rest/v1/rpc/md_staff_change_password", {method:"POST", body:JSON.stringify({p_token:token, p_new_password:p})});
         setMdt(token); setWho(staffId, staffName);
-        try { sessionStorage.setItem("twz_staff_auth_v", "2"); } catch {}
+        try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", staffRole || "employee"); } catch {}
         g.remove(); route();
       } catch (x) { er.textContent = x.message || "تعذر تغيير كلمة المرور."; er.hidden = false; b.disabled = false; }
     };
@@ -994,7 +994,7 @@ $("#qbtn").onclick = async () => {
 
 /* لوحة المسؤولين: الرابط #admin */
 const tok = () => sessionStorage.getItem("twz_tok");
-const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k));
+const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm","twz_staff_role"].forEach(k => sessionStorage.removeItem(k));
 const logout = () => { clearSess(); renderAdmin(); };
 async function refreshTok(){
   const j = await sb("/auth/v1/token?grant_type=refresh_token", {method:"POST", body:JSON.stringify({refresh_token:sessionStorage.getItem("twz_rt")})});
