@@ -1133,7 +1133,7 @@ function render() {
   app.className = 'app';
   const u = user(ME), nav = NAVX(), c = counts();
   if (!nav.some(n => n[0] === VIEW)) VIEW = 'home';
-  const title = (u.role === 'photographer' && VIEW === 'home') ? 'لوحة المهام' : (u.role === 'media_manager' && VIEW === 'home') ? 'لوحة المعلومات' : (VIEW === 'new' && EDIT) ? 'تعديل الطلب' : TITLES[VIEW];
+  const title = (u.role === 'photographer' && VIEW === 'home') ? 'لوحة المهام' : (u.role === 'media_manager' && VIEW === 'home') ? 'لوحة المعلومات' : (VIEW === 'new' && EDIT) ? 'تعديل الطلب' : (VIEW === 'accounts' ? 'إدارة الحسابات' : TITLES[VIEW]);
   $('#app').innerHTML =
     '<aside class="side" id="side"><div class="brand"><div class="lg"><img src="' + LOGO + '" alt="شعار مدرسة تاونزة العلمية"></div><div><b>منصة الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div>' +
     '<nav class="nav" aria-label="القائمة">' + nav.map(n => n[0] === '#' ? '<div class="navsec">' + esc(n[1]) + '</div>' : '<button data-go="' + n[0] + '"' + (VIEW === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + esc(n[1]) + (c[n[0]] ? '<span class="cnt">' + c[n[0]] + '</span>' : '') + '</button>').join('') + '</nav>' +
@@ -2103,11 +2103,102 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-pick]'); if (b) pickStaff(b.dataset.pick);
   if (e.target.closest('[data-nocode]')) { setTok(''); try { ['md_who', 'md_who_name', 'md_who_skip'].forEach(k => sessionStorage.removeItem(k)) } catch (e2) {} needCode() }
 });
+
+document.addEventListener('click', async e => {
+  const reload = e.target.closest('[data-account-reload]');
+  if (reload) { try { await loadStaffAccounts(); render(); } catch (er) { toast(er.message); } return; }
+  const reset = e.target.closest('[data-account-reset]');
+  if (reset) {
+    reset.disabled = true;
+    try { const result = await staffAdminCall({action:'issue_password',account_id:reset.dataset.accountReset}); await loadStaffAccounts(); render(); showTempPassword(result); }
+    catch (er) { toast(er.message || 'تعذر إصدار كلمة المرور.'); reset.disabled = false; }
+    return;
+  }
+  const editAccount = e.target.closest('[data-account-edit]');
+  if (editAccount) {
+    const account = STAFF_ACCOUNTS.find(a => a.id === editAccount.dataset.accountEdit);
+    if (!account) return;
+    const name = prompt('الاسم الكامل:', account.full_name || '');
+    if (name === null) return;
+    const title = prompt('الصفة أو المنصب:', account.staff?.title || '');
+    if (title === null) return;
+    try { await staffAdminCall({action:'update_account',account_id:account.id,full_name:name.trim(),title:title.trim()}); await loadStaffAccounts(); render(); toast('تم تحديث بيانات الحساب.'); }
+    catch (er) { toast(er.message || 'تعذر تعديل الحساب.'); }
+    return;
+  }
+  const toggleAccount = e.target.closest('[data-account-toggle]');
+  if (toggleAccount) {
+    const account = STAFF_ACCOUNTS.find(a => a.id === toggleAccount.dataset.accountToggle);
+    if (!account) return;
+    const msg = account.active ? 'سيُعطّل الحساب وستُنهى جلساته الحالية. هل تريد المتابعة؟' : 'سيُفعّل الحساب، ويجب إصدار كلمة مرور مؤقتة جديدة قبل دخوله. هل تريد المتابعة؟';
+    if (!confirm(msg)) return;
+    toggleAccount.disabled = true;
+    try { await staffAdminCall({action:'toggle_account',account_id:account.id}); await loadStaffAccounts(); render(); toast('تم تحديث حالة الحساب.'); }
+    catch (er) { toast(er.message || 'تعذر تغيير حالة الحساب.'); toggleAccount.disabled = false; }
+    return;
+  }
+  if (e.target.closest('[data-copy-temp]')) {
+    const value = $('#temp-pass')?.textContent || '';
+    try { await navigator.clipboard.writeText(value); toast('نُسخت كلمة المرور'); } catch (er) { toast('تعذر النسخ تلقائياً؛ حدّد كلمة المرور وانسخها.'); }
+    return;
+  }
+  if (e.target.closest('[data-temp-close]')) { const dlg = $('#dlg'); if (dlg) dlg.remove(); return; }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'accountform') createManagedAccount(e); });
+
 document.addEventListener('input', e => { if (e.target.id === 'pk-q') { const t = $('#pk-list'); if (t) t.innerHTML = pickRows(e.target.value.trim()) } });
 
 /* ----- وضع المسؤولين: جلسة المنصة (twz_tok) + سياسات RLS ----- */
 let ISMGR = false, NOTICE = '';
+let STAFF_SESSION_ROLE = '';
+const staffAccountId = () => { try { return sessionStorage.getItem('md_who') || '' } catch (e) { return '' } };
 const mtok = () => { try { return sessionStorage.getItem('twz_tok') || '' } catch (e) { return '' } };
+
+let STAFF_ACCOUNTS = [];
+async function staffAdminCall(payload) {
+  const r = await fetch(SB_URL + '/functions/v1/staff-temp-password', {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + mtok(), 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload || {})
+  });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok || !j.success && payload.action !== 'list_accounts') throw new Denied(j.error || 'تعذر تنفيذ إدارة الحسابات.');
+  return j;
+}
+async function loadStaffAccounts() {
+  const j = await staffAdminCall({ action: 'list_accounts' });
+  STAFF_ACCOUNTS = j.accounts || [];
+}
+function accountRoleName(role) {
+  return ({sup_p:'مشرف الطور الابتدائي',sup_m:'مشرف الطور المتوسط',sup_s:'مشرف الطور الثانوي',photo:'مسؤول التصوير',act:'مسؤول الأنشطة',employee:'موظف'})[role] || role;
+}
+function showTempPassword(data) {
+  const old = $('#dlg'); if (old) old.remove();
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'dlg';
+  m.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-labelledby="temp-title" style="width:min(520px,100%)"><h2 id="temp-title" style="font-size:19px">كلمة المرور المؤقتة</h2><p><b>' + esc(data.full_name || '') + '</b></p><p class="small muted">انسخ كلمة المرور وسلّمها للموظف مباشرة. لن تظهر مرة أخرى بعد إغلاق هذه النافذة.</p><div style="direction:ltr;text-align:center;background:#f1f4fc;border:1px dashed var(--line);border-radius:10px;padding:16px;font:700 20px ui-monospace,monospace;overflow-wrap:anywhere" id="temp-pass">' + esc(data.temporary_password || '') + '</div><div class="actions" style="margin-top:16px"><button class="btn pri" type="button" data-copy-temp>نسخ كلمة المرور</button><button class="btn" type="button" data-temp-close>إغلاق</button></div></div>';
+  document.body.appendChild(m);
+}
+VIEWS.accounts = () => {
+  const rows = STAFF_ACCOUNTS;
+  return '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><h3 style="margin:0">حسابات المشرفين ومسؤولي الإعلام</h3><p class="small muted" style="margin:4px 0 0">يمكن لمدير الإعلام إدارة الحسابات الخمسة المخصصة له فقط.</p></div><button class="btn" type="button" data-account-reload>تحديث القائمة</button></div><div class="tw" style="margin-top:12px"><table style="min-width:580px"><thead><tr><th>الاسم</th><th>الدور</th><th>الحالة</th><th>كلمة المرور</th><th>الإجراء</th></tr></thead><tbody>' +
+    (rows.length ? rows.map(a => '<tr><td><b>' + esc(a.full_name) + '</b></td><td>' + esc(accountRoleName(a.role)) + '</td><td>' + (a.active ? 'نشط' : 'معطّل') + '</td><td>' + (!a.password_issued_at ? '<span class="badge">لم تصدر</span>' : (a.must_change_password ? '<span class="badge">بانتظار التغيير</span>' : 'تم تغييرها')) + '</td><td><button class="btn sm" type="button" data-account-reset="' + esc(a.id) + '" data-account-name="' + esc(a.full_name) + '">إصدار كلمة مؤقتة</button><button class="btn sm" type="button" data-account-edit="' + esc(a.id) + '">تعديل</button><button class="btn sm" type="button" data-account-toggle="' + esc(a.id) + '">' + (a.active ? 'تعطيل' : 'تفعيل') + '</button></td></tr>').join('') : '<tr><td colspan="5" class="muted">لا توجد حسابات مضافة بعد.</td></tr>') +
+    '</tbody></table></div></div>' +
+    '<div class="card"><h3 style="margin-top:0">إنشاء حساب جديد</h3><form id="accountform" class="form"><label class="full">الاسم الكامل<input id="ac-name" required maxlength="120" autocomplete="off"></label><label class="full">الصفة أو المنصب<input id="ac-title" maxlength="120" placeholder="مثال: مشرف الطور الابتدائي"></label><label class="full">نوع الحساب<select id="ac-role" required><option value="sup_p">مشرف الطور الابتدائي</option><option value="sup_m">مشرف الطور المتوسط</option><option value="sup_s">مشرف الطور الثانوي</option><option value="photo">مسؤول التصوير</option><option value="act">مسؤول الأنشطة</option></select></label><div id="ac-err" class="err full" hidden role="alert"></div><div class="actions full"><button class="btn pri" type="submit">إنشاء الحساب وإصدار كلمة المرور</button></div></form></div>' +
+    '<div class="note">كلمة المرور عشوائية وقوية، وتُعرض مرة واحدة بعد الإنشاء. يجب على الموظف تغييرها عند أول دخول.</div>';
+};
+async function createManagedAccount(ev) {
+  ev.preventDefault();
+  const err = $('#ac-err'); if (err) err.hidden = true;
+  const role = $('#ac-role').value, level = ({sup_p:'primary',sup_m:'middle',sup_s:'secondary'})[role] || null;
+  const title = $('#ac-title').value.trim() || accountRoleName(role);
+  const btn = $('#accountform button[type=submit]'); btn.disabled = true;
+  try {
+    const result = await staffAdminCall({action:'create_account',full_name:$('#ac-name').value.trim(),title,role,level});
+    await loadStaffAccounts(); render(); showTempPassword(result);
+  } catch (e) { if (!(e instanceof Denied)) throw e; if (err) { err.textContent = e.message; err.hidden = false; } }
+  finally { if (btn) btn.disabled = false; }
+}
+
 async function mrefresh() { let rt = ''; try { rt = sessionStorage.getItem('twz_rt') || '' } catch (e) {} if (!rt) return false;
   try { const r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: rt }) }); if (!r.ok) return false; const j = await r.json(); sessionStorage.setItem('twz_tok', j.access_token); sessionStorage.setItem('twz_rt', j.refresh_token || rt); return true } catch (e) { return false } }
 async function mcall(path, opt) {
@@ -2122,7 +2213,7 @@ const mrpc = (name, args) => mcall('rpc/' + name, { method: 'POST', body: JSON.s
 const STAFF_Q = 'md_staff?select=id,full_name,title,category,level,active,manager_role&order=sort';
 const RVROLE = { act: 'rv-act', sup_p: 'rv-sp', sup_m: 'rv-sm', sup_s: 'rv-ss', ped: 'rv-ped', md: 'rv-md', photo: 'rv-ph' };
 function noteBy(name) { const id = 'nm-' + name; if (!USERS.some(u => u.id === id)) USERS.push({ id, name, title: '', cat: 'upper', level: '', role: 'employee', email: '', code: '', active: false, sup: '' }); return id }
-const NAVX = () => !ISMGR ? (user(ME).cat === 'teacher' ? NAV.employee.concat([['ideas', 'أنشطتي المقترحة', 'bulb']]) : NAV.employee) : user(ME).role === 'photographer' ? [['home', 'لوحة المهام', 'board'], ['plan', 'الأنشطة المخططة', 'eye'], ['mine', 'كل مهامي', 'list']] : user(ME).role === 'media_manager' ? [['#', 'عام'], ['home', 'لوحة المعلومات', 'chart'], ['inbox', 'صندوق الوارد', 'inbox'], ['#', 'التغطية الإعلامية'], ['plan', 'التخطيط', 'bulb'], ['tideas', 'أنشطة الأساتذة المقترحة', 'bulb'], ['tasks', 'متابعة التنفيذ', 'board'], ['review', 'مراجعة الأعمال', 'check'], ['publish', 'إدارة النشر', 'send'], ['#', 'التصميم والطباعة'], ['designs', 'التصاميم', 'brush'], ['prints', 'الطباعة', 'printer'], ['prices', 'أسعار الطباعة', 'tag'], ['#', 'المتابعة والتقارير'], ['weekly', 'الأعمال الأسبوعية', 'cal'], ['reports', 'التقارير', 'doc'], ['#', 'الإدارة'], ['users', 'قاعدة الموظفين', 'users']] : [['route', 'طلبات للمراجعة', 'review']];
+const NAVX = () => !ISMGR ? (user(ME).cat === 'teacher' ? NAV.employee.concat([['ideas', 'أنشطتي المقترحة', 'bulb']]) : NAV.employee) : user(ME).role === 'photographer' ? [['home', 'لوحة المهام', 'board'], ['plan', 'الأنشطة المخططة', 'eye'], ['mine', 'كل مهامي', 'list']] : user(ME).role === 'media_manager' ? [['#', 'عام'], ['home', 'لوحة المعلومات', 'chart'], ['inbox', 'صندوق الوارد', 'inbox'], ['#', 'التغطية الإعلامية'], ['plan', 'التخطيط', 'bulb'], ['tideas', 'أنشطة الأساتذة المقترحة', 'bulb'], ['tasks', 'متابعة التنفيذ', 'board'], ['review', 'مراجعة الأعمال', 'check'], ['publish', 'إدارة النشر', 'send'], ['#', 'التصميم والطباعة'], ['designs', 'التصاميم', 'brush'], ['prints', 'الطباعة', 'printer'], ['prices', 'أسعار الطباعة', 'tag'], ['#', 'المتابعة والتقارير'], ['weekly', 'الأعمال الأسبوعية', 'cal'], ['reports', 'التقارير', 'doc'], ['#', 'الإدارة'], ['users', 'قاعدة الموظفين', 'users'], ['accounts', 'إدارة الحسابات', 'key']] : [['route', 'طلبات للمراجعة', 'review']];
 function fillStaff(rows) { for (let i = USERS.length - 1; i >= 0; i--) if (!String(USERS[i].id).startsWith('rv-')) USERS.splice(i, 1);
   rows.forEach(s => USERS.push({ id: s.id, name: s.full_name, title: s.title || '', cat: s.category, level: s.level || '', role: 'employee', email: '', code: '', active: s.active !== false, sup: '', sys: s.manager_role === 'plan' })) }
 async function reloadMgr() {
@@ -2137,14 +2228,41 @@ async function reloadMgr() {
 }
 async function enterMgr(role) {
   fillStaff(await mget(STAFF_Q));
-  ISMGR = true; ME = RVROLE[role]; await reloadMgr(); try { await loadPrices() } catch (e) {} ME = RVROLE[role]; VIEW = role === 'photo' || role === 'md' ? 'home' : 'route'; SEL = null; render();
+  ISMGR = true; ME = RVROLE[role]; await reloadMgr(); try { await loadPrices() } catch (e) {} if (role === 'md') { try { await loadStaffAccounts() } catch (e) { STAFF_ACCOUNTS = []; } } ME = RVROLE[role]; VIEW = role === 'photo' || role === 'md' ? 'home' : 'route'; SEL = null; render();
+}
+async function enterStaffReviewer(role) {
+  STAFF_SESSION_ROLE = role; ISMGR = true; ME = RVROLE[role];
+  fillStaff(await rpc('md_staff_list', { p_token: TOKEN }));
+  await reloadStaffReviewer(); VIEW = 'route'; SEL = null; render();
+}
+async function enterStaffPhoto() {
+  STAFF_SESSION_ROLE = 'photo'; ISMGR = true; ME = RVROLE.photo;
+  fillStaff(await rpc('md_staff_list', { p_token: TOKEN }));
+  await reloadStaffPhoto(); VIEW = 'home'; SEL = null; render();
+}
+async function reloadStaffPhoto() {
+  const [tasks, plans] = await Promise.all([
+    rpc('md_staff_photo_list', { p_token: TOKEN, p_staff: staffAccountId() }),
+    rpc('md_staff_photo_plans', { p_token: TOKEN, p_staff: staffAccountId() })
+  ]);
+  S.reqs = (tasks || []).map(j => Object.assign(mapReq(j), { requesterId: j.requester_id }));
+  S.plans = (plans || []).map(mapPlan);
+}
+async function reloadStaffReviewer() {
+  const rows = await rpc('md_staff_review_list', { p_token: TOKEN, p_staff: staffAccountId() });
+  S.reqs = (rows || []).map(j => Object.assign(mapReq(j), { requesterId: j.requester_id, forwardedAt: j.forwarded_at }));
 }
 async function bootAll() {
   if (mtok()) { try { const role = await mrpc('md_role'); if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
-  if (TOKEN) loadStaff().then(() => { let w = ''; try { w = sessionStorage.getItem('md_who') || '' } catch (e) {} return w && user(w) ? pickStaff(w) : render() }).catch(() => TOKEN ? render() : needCode()); else needCode();
+  if (TOKEN) {
+    let staffRole = ''; try { staffRole = sessionStorage.getItem('twz_staff_role') || ''; } catch (e) {}
+    if (staffRole === 'photo') { try { await enterStaffPhoto(); return } catch (e) { setTok(''); needCode(); return; } }
+    if (['sup_p','sup_m','sup_s','act'].includes(staffRole)) { try { await enterStaffReviewer(staffRole); return } catch (e) { setTok(''); needCode(); return; } }
+    loadStaff().then(() => { let w = ''; try { w = sessionStorage.getItem('md_who') || '' } catch (e) {} if (w && user(w)) return pickStaff(w); setTok(''); needCode(); }).catch(() => { setTok(''); needCode(); });
+  } else needCode();
 }
 function needCode() { try { sessionStorage.setItem('md_next', 'media.html') } catch (e) {} location.replace('index.html') }
-document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); location.href = 'index.html' } }, true);
+document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); if (STAFF_SESSION_ROLE) { setTok(''); ['md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v'].forEach(k => sessionStorage.removeItem(k)); } location.href = 'index.html' } }, true);
 
 async function loadPrices() { const j = ISMGR ? await mrpc('md_prices_get', {}) : await rpc('md_prices_get', { p_token: TOKEN }); S.prices = { table: j.table || {}, papers: j.papers || {}, sizes: j.sizes || {}, updatedAt: j.updatedAt || null, by: null } }
 /* ----- إدارة الموظفين: بلا بريد ولا كود ولا أدوار (الأدوار من حسابات المنصة) ----- */
@@ -2200,7 +2318,7 @@ function saveStaff() {
 const MACT = { forward: 1, returnInfo: 1, study: 1, accept: 1, needInfo: 1, reject: 1, schedule: 1, design: 1, archive: 1, assign: 1, stage: 1, participation: 1, upload: 1, approve: 1, revise: 1, schedulePub: 1, publish: 1, unschedulePub: 1, comment: 1 };
 function run(name, id, p, okMsg) {
   p = p || {};
-  if (ISMGR && MACT[name]) { (async () => { try { await mrpc('md_act', { p_request: id, p_action: name, p_note: p.note || null, p_reason: p.reason || null, p_data: p }); await reloadMgr(); SEL = null; const o = $('#drw'); if (o) o.remove(); render(); toast(okMsg || 'تم') } catch (e) { if (!(e instanceof Denied)) throw e; toast(e.message) } })(); return null }
+  if (ISMGR && MACT[name]) { (async () => { try { if (STAFF_SESSION_ROLE === 'photo') { if (!['stage','participation','upload','comment'].includes(name)) throw new Denied('الإجراء غير متاح لمسؤول التصوير.'); await rpc('md_staff_photo_action', { p_token: TOKEN, p_staff: staffAccountId(), p_request: id, p_action: name, p_data: p }); await reloadStaffPhoto(); } else if (STAFF_SESSION_ROLE) { if (!['forward','returnInfo'].includes(name)) throw new Denied('الإجراء غير متاح لهذا الحساب.'); await rpc('md_staff_review_action', { p_token: TOKEN, p_staff: staffAccountId(), p_request: id, p_action: name, p_note: p.note || null }); await reloadStaffReviewer(); } else { await mrpc('md_act', { p_request: id, p_action: name, p_note: p.note || null, p_reason: p.reason || null, p_data: p }); await reloadMgr(); } SEL = null; const o = $('#drw'); if (o) o.remove(); render(); toast(okMsg || 'تم') } catch (e) { if (!(e instanceof Denied)) throw e; toast(e.message) } })(); return null }
   if (ISMGR && (name === 'propose' || name === 'propDecide')) { (async () => { try {
     if (name === 'propose') await mrpc('md_prop_create', { p_kind: p.kind, p_plan: p.planId || null, p_fields: p.fields || {}, p_note: p.note || '' }); else await mrpc('md_prop_decide', { p_id: p.id, p_accept: !!p.accept, p_reason: p.reason || '' });
     await reloadMgr(); const o = $('#dlg'); if (o) o.remove(); render(); toast(name === 'propose' ? 'أُرسل اقتراحك إلى مدير الإعلام' : p.accept ? 'قُبل الاقتراح وطُبّق' : 'رُفض الاقتراح')

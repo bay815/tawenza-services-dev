@@ -424,34 +424,80 @@ function gateShell(title, sub, body){
 }
 function showGate(note){
   gateCss();
-  if (document.getElementById("gate")) { if (note) { const e = document.getElementById("gerr"); e.textContent = note; e.hidden = false; } return; }
-  const g = document.createElement("div"); g.id = "gate"; g.className = "gt";
-  g.innerHTML = gateShell("أهلًا بك", "هذه المنصة للعاملين في مدرسة تاونزة العلمية. أدخل رمز المدرسة للمتابعة.",
-    `<form id="gf" novalidate><label for="gcode">رمز المدرسة</label>
-    <div class="gt-pw"><input id="gcode" type="password" dir="ltr" autocomplete="off" required><button type="button" id="gshow" aria-label="إظهار الرمز">إظهار</button></div>
-    <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
-    <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
-    <p class="gt-foot">نسيت الرمز؟ تواصل مع إدارة المدرسة.<br><a href="#admin" id="gadm">دخول المسؤولين</a></p></form>`);
-  document.body.appendChild(g);
-  document.getElementById("gadm").onclick = () => { g.remove(); };
-  document.getElementById("gshow").onclick = () => { const i = document.getElementById("gcode"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("gshow").textContent = sh ? "إخفاء" : "إظهار"; };
-  document.getElementById("gf").onsubmit = async e => {
-    e.preventDefault();
-    const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
-    try {
-      const r = await sb("/rest/v1/rpc/md_login", {method:"POST", body:JSON.stringify({p_code:document.getElementById("gcode").value})});
-      if (r && r.ok) { setMdt(r.token); g.remove(); let nx = ""; try { nx = sessionStorage.getItem("md_next") || ""; sessionStorage.removeItem("md_next"); } catch {} if (nx === "media.html") { location.href = nx; return; } route(); return; }
-      er.textContent = r && r.locked ? "محاولات خاطئة كثيرة. انتظر عشر دقائق ثم حاول مجددًا." : r && r.unset ? "لم يُضبط رمز المدرسة بعد. تواصل مع الإدارة." : "رمز المدرسة غير صحيح.";
-    } catch (x) { er.textContent = "تعذّر الاتصال. تحقق من الشبكة وأعد المحاولة."; }
-    er.hidden = false; b.disabled = false;
+  let g = document.getElementById("gate");
+  if (!g) { g = document.createElement("div"); g.id = "gate"; g.className = "gt"; document.body.appendChild(g); }
+  const login = () => {
+    g.innerHTML = gateShell("تسجيل الدخول", "أدخل اسمك الكامل وكلمة المرور المؤقتة التي تسلّمتها من الإدارة.",
+      `<form id="staff-login-form" novalidate>
+        <label for="staff-login-name">الاسم الكامل</label><input id="staff-login-name" type="text" autocomplete="username" required maxlength="120">
+        <label for="staff-login-password" style="margin-top:12px">كلمة المرور</label>
+        <div class="gt-pw"><input id="staff-login-password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="staff-login-show">إظهار</button></div>
+        <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
+        <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
+        <p class="gt-foot">إذا لم تستلم كلمة المرور أو نسيتها، تواصل مع مدير التقنية أو مدير الإعلام والتسويق.</p>
+        <p class="gt-foot"><a href="#admin" id="gadm">دخول المسؤولين</a></p>
+      </form>`);
+    document.getElementById("gadm").onclick = () => { g.remove(); };
+    document.getElementById("staff-login-show").onclick = () => { const i = document.getElementById("staff-login-password"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("staff-login-show").textContent = sh ? "إخفاء" : "إظهار"; };
+    document.getElementById("staff-login-form").onsubmit = async e => {
+      e.preventDefault();
+      const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
+      try {
+        const r = await sb("/rest/v1/rpc/md_staff_login", {method:"POST", body:JSON.stringify({p_full_name:document.getElementById("staff-login-name").value.trim(), p_code:document.getElementById("staff-login-password").value})});
+        if (!r || !r.token || !r.staff_id) throw new Error("تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور.");
+        const staffName = r.full_name || document.getElementById("staff-login-name").value.trim();
+        try { ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k)); } catch {}
+        if (r.must_change_password) { changePassword(r.token, r.staff_id, staffName, r.role); return; }
+        setMdt(r.token); setWho(r.staff_id, staffName);
+        try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", r.role || "employee"); } catch {}
+        g.remove(); route();
+      } catch (x) { er.textContent = x.message || "تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور."; er.hidden = false; b.disabled = false; }
+    };
+    document.getElementById("staff-login-name").focus();
   };
-  document.getElementById("gcode").focus();
+  const changePassword = (token, staffId, staffName, staffRole) => {
+    g.innerHTML = gateShell("تغيير كلمة المرور", "هذه كلمة مرور مؤقتة. يجب تعيين كلمة مرور جديدة قبل استعمال المنصة.",
+      `<form id="staff-change-form" novalidate>
+        <label for="staff-new-password">كلمة المرور الجديدة</label><input id="staff-new-password" type="password" dir="ltr" autocomplete="new-password" minlength="12" required>
+        <label for="staff-confirm-password" style="margin-top:12px">تأكيد كلمة المرور</label><input id="staff-confirm-password" type="password" dir="ltr" autocomplete="new-password" minlength="12" required>
+        <p class="gt-foot">12 محرفاً على الأقل، مع حرف كبير وحرف صغير ورقم ورمز.</p>
+        <div id="gerr" class="gt-err" role="alert" hidden></div>
+        <button class="btn gt-btn" id="gbtn" type="submit">حفظ كلمة المرور والمتابعة</button>
+      </form>`);
+    document.getElementById("staff-change-form").onsubmit = async e => {
+      e.preventDefault();
+      const b = document.getElementById("gbtn"), er = document.getElementById("gerr");
+      const p = document.getElementById("staff-new-password").value, q = document.getElementById("staff-confirm-password").value;
+      er.hidden = true;
+      if (p !== q) { er.textContent = "كلمتا المرور غير متطابقتين."; er.hidden = false; return; }
+      if (p.length < 12 || !/[A-Z]/.test(p) || !/[a-z]/.test(p) || !/[0-9]/.test(p) || !/[^A-Za-z0-9]/.test(p)) { er.textContent = "اختر كلمة مرور من 12 محرفاً على الأقل، تضم حرفاً كبيراً وصغيراً ورقماً ورمزاً."; er.hidden = false; return; }
+      b.disabled = true;
+      try {
+        await sb("/rest/v1/rpc/md_staff_change_password", {method:"POST", body:JSON.stringify({p_token:token, p_new_password:p})});
+        setMdt(token); setWho(staffId, staffName);
+        try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", staffRole || "employee"); } catch {}
+        g.remove(); route();
+      } catch (x) { er.textContent = x.message || "تعذر تغيير كلمة المرور."; er.hidden = false; b.disabled = false; }
+    };
+    document.getElementById("staff-new-password").focus();
+  };
+  if (note) { login(); const er = document.getElementById("gerr"); if (er) { er.textContent = note; er.hidden = false; } }
+  else if (!document.getElementById("staff-login-form") && !document.getElementById("staff-change-form")) login();
 }
 document.addEventListener("click", e => { if (e.target && e.target.id === "mdout") { e.preventDefault(); setMdt(""); setWho(""); location.hash = ""; location.reload(); } });
 /* هوية الموظف: يختار اسمه مرة واحدة فيُملأ تلقائيًا في كل النماذج، وتُشارَك مع media.html */
 const WHO = () => { try { return sessionStorage.getItem("md_who") || ""; } catch { return ""; } };
 const WHON = () => { try { return sessionStorage.getItem("md_who_name") || ""; } catch { return ""; } };
-function setWho(id, name){ try { if (id) { sessionStorage.setItem("md_who", id); sessionStorage.setItem("md_who_name", name || ""); sessionStorage.removeItem("md_who_skip"); } else { ["md_who", "md_who_name", "md_who_skip"].forEach(k => sessionStorage.removeItem(k)); } } catch {} }
+function setWho(id, name){ try { if (id) { const prev = sessionStorage.getItem("md_who"); if (!prev || prev !== id) { try { ["twz_mine","twz_cards","twz_hidden_requests","twz_hidden_cards"].forEach(k => localStorage.removeItem(k)); } catch {} } sessionStorage.setItem("md_who", id); sessionStorage.setItem("md_who_name", name || ""); sessionStorage.removeItem("md_who_skip"); } else { ["md_who", "md_who_name", "md_who_skip"].forEach(k => sessionStorage.removeItem(k)); } } catch {} }
+
+try {
+  if (sessionStorage.getItem("twz_staff_auth_v") !== "2") {
+    sessionStorage.removeItem("md_tok");
+    ["md_who","md_who_name","md_who_skip"].forEach(k => sessionStorage.removeItem(k));
+    sessionStorage.setItem("twz_staff_auth_v","2");
+  }
+} catch {}
+
 function applyWho(sel){
   const n = WHON(); if (!sel || !n) return;
   if (![...sel.options].some(o => o.value === n)) { const o = document.createElement("option"); o.textContent = n; sel.insertBefore(o, sel.options[1] || null); }
@@ -459,7 +505,7 @@ function applyWho(sel){
 }
 function refreshWho(){
   ["#name", "#cname"].forEach(id => applyWho(document.querySelector(id)));
-  const a = document.getElementById("mdwho"); if (a) { a.hidden = !MDT(); a.textContent = WHON() ? "تغيير الاسم (" + WHON() + ")" : "اختيار الاسم"; }
+  const a = document.getElementById("mdwho"); if (a) { a.hidden = true; a.textContent = "تسجيل الدخول"; }
 }
 async function askWho(){
   if (document.getElementById("whogate")) return;
@@ -599,7 +645,7 @@ let WANT_TAB = "";
 const CARD_THEME = {col:"#c93b08", deep:"#014baa", soft:"#ffece4", glow:"rgba(0,0,0,0)"};
 function route(){
   if (needGate()) { showGate(); return; }
-  if (MDT() && !WHO() && !sessionStorage.getItem("md_who_skip") && !sessionStorage.getItem("twz_tok")) askWho();
+  if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
   if (h === "md") { location.replace("media.html"); return; }
@@ -856,17 +902,38 @@ $("#cform").addEventListener("submit", async e => {
   finally { btn.disabled = false; btn.textContent = "إرسال البطاقة"; }
 });
 async function renderMyCards(){
-  const mine = load("twz_cards", []), box = $("#mycards");
-  if (!mine.length) { box.innerHTML = `<div class="card mute">لم تكتب بطاقات من هذا الجهاز. <a href="#card">اكتب بطاقة</a></div>`; return; }
+  let mine = load("twz_cards", []), box = $("#mycards");
+  try {
+    const rows = await school("school_my_cards", {});
+    mine = (rows || []).map(x => ({code:x.code,roles:x.to_roles||[],text:String(x.body||"").slice(0,80),at:x.created_at}));
+    save("twz_cards", mine);
+  } catch {}
+  const hidden = new Set(load("twz_hidden_cards", []));
+  mine = mine.filter(x => !hidden.has(x.code));
+  if (!mine.length) { box.innerHTML = '<div class="card mute">لا توجد بطاقات في قائمتك. <a href="#card">اكتب بطاقة</a></div>'; return; }
   let st = null;
   try { const a = await school("school_card_status", {codes:mine.map(c => c.code)}); st = {}; (a || []).forEach(x => st[x.code] = {rs:x.replies || [], tr:x.transfers || []}); } catch {}
-  box.innerHTML = (st === null ? `<p class="mute">تعذّر جلب الردود الآن.</p>` : "") + mine.map(c => { const rs = (st && st[c.code] && st[c.code].rs) || [], trs = (st && st[c.code] && st[c.code].tr) || [];
+  box.innerHTML = (st === null ? '<p class="mute">تعذّر جلب الردود الآن.</p>' : "") + mine.map(c => { const rs = (st && st[c.code] && st[c.code].rs) || [], trs = (st && st[c.code] && st[c.code].tr) || [];
     return `<div class="card" style="margin-bottom:10px"><div class="req"><div><b dir="ltr">${esc(c.code)}</b><div>${esc(c.text)}</div><div class="mute">إلى: ${esc(c.roles.map(roleName).join("، "))}</div><div class="mute">أُرسلت في: ${esc(fdate(c.at))}</div></div>
       <span class="badge" style="color:${rs.length ? "#047857" : "#b45309"};border-color:${rs.length ? "#047857" : "#b45309"}">${rs.length ? "أُجيب عنها (" + rs.length + ")" : "بانتظار الرد"}</span></div>
       ${trs.map(t => `<div class="mute">↪ حُوّلت من ${esc(roleName(t.from))} إلى ${esc(t.to.map(roleName).join("، "))} - ${esc(fdate(t.at))}</div>`).join("")}
       ${rs.map(r => `<div class="note" style="background:#e7f6ee"><b>${esc(roleName(r.role))}:</b> ${esc(r.body)}<br><small class="mute">${esc(fdate(r.at))}</small></div>`).join("")}<div style="margin-top:8px"><button type="button" class="rmb" data-rmc="${esc(c.code)}">إزالة من قائمتي</button></div></div>`; }).join("");
 }
-
+async function renderMine(){
+  let mine = load("twz_mine", []), box = $("#mine");
+  try {
+    const rows = await school("school_my_requests", {});
+    mine = (rows || []).map(r => ({id:r.code,svc:r.service||"",title:r.title||"",dept:r.dept||"it",who:r.name||"",at:r.created_at}));
+    save("twz_mine", mine);
+  } catch {}
+  const hidden = new Set(load("twz_hidden_requests", []));
+  mine = mine.filter(m => !hidden.has(m.id));
+  if (!mine.length) { box.innerHTML = '<div class="card">لا توجد طلبات في قائمتك بعد. <a href="#home">اختر إدارة وقدّم طلبًا</a></div>'; return; }
+  box.innerHTML = '<p class="mute">جارٍ جلب الحالات...</p>';
+  const st = await getStatuses(mine.map(m => m.id));
+  box.innerHTML = (st === null ? '<p class="mute">تعذّر جلب الحالات الآن. الحالة المعروضة هي «تم الاستلام» حتى تتحدّث الصفحة.</p>' : "") +
+    mine.map(m => reqCard(m.id,m.title,(DEPTS[m.dept||"it"].n)+" - "+m.svc,st&&st[m.id],m.who,true)).join("");
+}
 /* الحالات */
 async function getStatuses(ids){
   if (!CONFIGURED) return null;
@@ -905,8 +972,8 @@ const reqCard = (id, title, svc, s, who, rm) => {
 document.addEventListener("click", e => {
   const a = e.target.closest ? e.target.closest("[data-rm],[data-rmc]") : null; if (!a) return;
   if (!confirm("ستُزال من قائمة هذا الجهاز فقط، ويبقى لدى الإدارة. احتفظ برقمه إن أردتَ متابعته لاحقًا من خانة البحث. متابعة؟")) return;
-  if (a.dataset.rm) { save("twz_mine", load("twz_mine", []).filter(m => m.id !== a.dataset.rm)); renderMine(); }
-  else { save("twz_cards", load("twz_cards", []).filter(x => x.code !== a.dataset.rmc)); renderMyCards(); }
+  if (a.dataset.rm) { const h=load("twz_hidden_requests",[]); if(!h.includes(a.dataset.rm))h.push(a.dataset.rm); save("twz_hidden_requests",h); save("twz_mine", load("twz_mine", []).filter(m => m.id !== a.dataset.rm)); renderMine(); }
+  else { const h=load("twz_hidden_cards",[]); if(!h.includes(a.dataset.rmc))h.push(a.dataset.rmc); save("twz_hidden_cards",h); save("twz_cards", load("twz_cards", []).filter(x => x.code !== a.dataset.rmc)); renderMyCards(); }
 });
 document.addEventListener("change", e => {
   const t = e.target;
@@ -949,7 +1016,7 @@ $("#qbtn").onclick = async () => {
 
 /* لوحة المسؤولين: الرابط #admin */
 const tok = () => sessionStorage.getItem("twz_tok");
-const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k));
+const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm","twz_staff_role"].forEach(k => sessionStorage.removeItem(k));
 const logout = () => { clearSess(); renderAdmin(); };
 async function refreshTok(){
   const j = await sb("/auth/v1/token?grant_type=refresh_token", {method:"POST", body:JSON.stringify({refresh_token:sessionStorage.getItem("twz_rt")})});
@@ -968,24 +1035,26 @@ function renderAdmin(){
   if (!tok()) {
     box.innerHTML = `<h2 style="margin-top:0">دخول المسؤولين</h2><form id="lg" class="card" style="max-width:420px">
       <div id="lgerr" class="err" hidden></div>
-      <div class="f"><label for="lm">البريد الإلكتروني</label><input id="lm" type="email" required autocomplete="username"></div>
+      <div class="f"><label for="lm">الاسم الكامل</label><input id="lm" type="text" required maxlength="160" autocomplete="username"></div>
       <div class="f"><label for="lp">كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
       <button class="btn" type="submit">دخول</button></form>`;
     $("#lg").onsubmit = async ev => {
       ev.preventDefault();
       const e2 = $("#lgerr"); e2.hidden = true;
       try {
-        const j = await sb("/auth/v1/token?grant_type=password", {method:"POST", body:JSON.stringify({email:$("#lm").value.trim(), password:$("#lp").value})});
-        const m = await sb("/rest/v1/managers?select=dept,role", {token:j.access_token});
-        if (!m || !m.length) throw new Error("not-manager");
-        sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", m[0].dept); sessionStorage.setItem("twz_role", m[0].role || (["it","md","hr","mt"].includes(m[0].dept) ? m[0].dept : ""));
+        const response = await fetch(SB_URL + "/functions/v1/manager-login", {method:"POST", headers:{apikey:SB_KEY,"Content-Type":"application/json"}, body:JSON.stringify({full_name:$("#lm").value.trim(),password:$("#lp").value})});
+        const j = await response.json();
+        if (!response.ok || !j.success) throw new Error(j.error || "بيانات الدخول غير صحيحة.");
+        ["md_tok","md_who","md_who_name","md_who_skip","twz_staff_role","twz_staff_auth_v"].forEach(k => sessionStorage.removeItem(k));
+        sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", j.dept); sessionStorage.setItem("twz_role", j.role || (["it","md","hr","mt"].includes(j.dept) ? j.dept : ""));
         renderAdmin();
       } catch (x) { e2.hidden = false; e2.textContent = x.message === "not-manager" ? "هذا الحساب غير مخوّل بإدارة الطلبات." : "تعذّر الدخول. تحقق من البريد وكلمة المرور."; }
     };
     return;
   }
   const dept = sessionStorage.getItem("twz_who"), role = sessionStorage.getItem("twz_role") || "", seeAll = dept === "all" || role === "gm";
-  box.innerHTML = `<div id="welcome"></div><div class="tabs" id="atabs"><button data-t="req" class="on">الطلبات</button><button data-t="cards">بطاقات فليغيره</button>${seeAll ? `<button data-t="meet">عرض الاجتماع الشهري</button>` : ""}</div>
+  const itAccountLink = (role === "it" || dept === "it") ? '<div class="card" style="margin:12px 0"><b>إدارة حسابات الموظفين</b><p class="mute">إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها.</p><a class="btn" href="staff-accounts.html">فتح إدارة الحسابات</a></div>' : '';
+  box.innerHTML = `<div id="welcome"></div>${itAccountLink}<div class="tabs" id="atabs"><button data-t="req" class="on">الطلبات</button><button data-t="cards">بطاقات فليغيره</button>${seeAll ? `<button data-t="meet">عرض الاجتماع الشهري</button>` : ""}</div>
     <div id="mgrLinks"></div><div id="hrLink"></div><div id="cnLink"></div><div id="mdLink"></div><div id="tabReq"></div><div id="tabCards" hidden></div><div id="tabMeet" hidden></div>`;
   $("#atabs").onclick = e => {
     const b = e.target.closest("button[data-t]"); if (!b) return;
