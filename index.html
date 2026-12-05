@@ -902,17 +902,38 @@ $("#cform").addEventListener("submit", async e => {
   finally { btn.disabled = false; btn.textContent = "إرسال البطاقة"; }
 });
 async function renderMyCards(){
-  const mine = load("twz_cards", []), box = $("#mycards");
-  if (!mine.length) { box.innerHTML = `<div class="card mute">لم تكتب بطاقات من هذا الجهاز. <a href="#card">اكتب بطاقة</a></div>`; return; }
+  let mine = load("twz_cards", []), box = $("#mycards");
+  try {
+    const rows = await school("school_my_cards", {});
+    mine = (rows || []).map(x => ({code:x.code,roles:x.to_roles||[],text:String(x.body||"").slice(0,80),at:x.created_at}));
+    save("twz_cards", mine);
+  } catch {}
+  const hidden = new Set(load("twz_hidden_cards", []));
+  mine = mine.filter(x => !hidden.has(x.code));
+  if (!mine.length) { box.innerHTML = '<div class="card mute">لا توجد بطاقات في قائمتك. <a href="#card">اكتب بطاقة</a></div>'; return; }
   let st = null;
   try { const a = await school("school_card_status", {codes:mine.map(c => c.code)}); st = {}; (a || []).forEach(x => st[x.code] = {rs:x.replies || [], tr:x.transfers || []}); } catch {}
-  box.innerHTML = (st === null ? `<p class="mute">تعذّر جلب الردود الآن.</p>` : "") + mine.map(c => { const rs = (st && st[c.code] && st[c.code].rs) || [], trs = (st && st[c.code] && st[c.code].tr) || [];
+  box.innerHTML = (st === null ? '<p class="mute">تعذّر جلب الردود الآن.</p>' : "") + mine.map(c => { const rs = (st && st[c.code] && st[c.code].rs) || [], trs = (st && st[c.code] && st[c.code].tr) || [];
     return `<div class="card" style="margin-bottom:10px"><div class="req"><div><b dir="ltr">${esc(c.code)}</b><div>${esc(c.text)}</div><div class="mute">إلى: ${esc(c.roles.map(roleName).join("، "))}</div><div class="mute">أُرسلت في: ${esc(fdate(c.at))}</div></div>
       <span class="badge" style="color:${rs.length ? "#047857" : "#b45309"};border-color:${rs.length ? "#047857" : "#b45309"}">${rs.length ? "أُجيب عنها (" + rs.length + ")" : "بانتظار الرد"}</span></div>
       ${trs.map(t => `<div class="mute">↪ حُوّلت من ${esc(roleName(t.from))} إلى ${esc(t.to.map(roleName).join("، "))} - ${esc(fdate(t.at))}</div>`).join("")}
       ${rs.map(r => `<div class="note" style="background:#e7f6ee"><b>${esc(roleName(r.role))}:</b> ${esc(r.body)}<br><small class="mute">${esc(fdate(r.at))}</small></div>`).join("")}<div style="margin-top:8px"><button type="button" class="rmb" data-rmc="${esc(c.code)}">إزالة من قائمتي</button></div></div>`; }).join("");
 }
-
+async function renderMine(){
+  let mine = load("twz_mine", []), box = $("#mine");
+  try {
+    const rows = await school("school_my_requests", {});
+    mine = (rows || []).map(r => ({id:r.code,svc:r.service||"",title:r.title||"",dept:r.dept||"it",who:r.name||"",at:r.created_at}));
+    save("twz_mine", mine);
+  } catch {}
+  const hidden = new Set(load("twz_hidden_requests", []));
+  mine = mine.filter(m => !hidden.has(m.id));
+  if (!mine.length) { box.innerHTML = '<div class="card">لا توجد طلبات في قائمتك بعد. <a href="#home">اختر إدارة وقدّم طلبًا</a></div>'; return; }
+  box.innerHTML = '<p class="mute">جارٍ جلب الحالات...</p>';
+  const st = await getStatuses(mine.map(m => m.id));
+  box.innerHTML = (st === null ? '<p class="mute">تعذّر جلب الحالات الآن. الحالة المعروضة هي «تم الاستلام» حتى تتحدّث الصفحة.</p>' : "") +
+    mine.map(m => reqCard(m.id,m.title,(DEPTS[m.dept||"it"].n)+" - "+m.svc,st&&st[m.id],m.who,true)).join("");
+}
 /* الحالات */
 async function getStatuses(ids){
   if (!CONFIGURED) return null;
@@ -951,8 +972,8 @@ const reqCard = (id, title, svc, s, who, rm) => {
 document.addEventListener("click", e => {
   const a = e.target.closest ? e.target.closest("[data-rm],[data-rmc]") : null; if (!a) return;
   if (!confirm("ستُزال من قائمة هذا الجهاز فقط، ويبقى لدى الإدارة. احتفظ برقمه إن أردتَ متابعته لاحقًا من خانة البحث. متابعة؟")) return;
-  if (a.dataset.rm) { save("twz_mine", load("twz_mine", []).filter(m => m.id !== a.dataset.rm)); renderMine(); }
-  else { save("twz_cards", load("twz_cards", []).filter(x => x.code !== a.dataset.rmc)); renderMyCards(); }
+  if (a.dataset.rm) { const h=load("twz_hidden_requests",[]); if(!h.includes(a.dataset.rm))h.push(a.dataset.rm); save("twz_hidden_requests",h); save("twz_mine", load("twz_mine", []).filter(m => m.id !== a.dataset.rm)); renderMine(); }
+  else { const h=load("twz_hidden_cards",[]); if(!h.includes(a.dataset.rmc))h.push(a.dataset.rmc); save("twz_hidden_cards",h); save("twz_cards", load("twz_cards", []).filter(x => x.code !== a.dataset.rmc)); renderMyCards(); }
 });
 document.addEventListener("change", e => {
   const t = e.target;
