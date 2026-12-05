@@ -272,6 +272,7 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
     <summary><span class="ab-ic" aria-hidden="true">💡</span><span>ما فكرة المنصة؟ تعرّف على خدماتها وطريقة استعمالها<small>اضغط هنا لعرض الشرح المبسّط</small></span></summary>
     <div id="aboutBody"></div>
   </details>
+  <div id="managerHomeLinks" hidden></div>
   <h2>الإدارات والخدمات</h2>
   <div class="dept-grid" id="deptCards"></div>
   <h2>روابط المدرسة ومنصاتها</h2>
@@ -472,7 +473,7 @@ function showGate(note){
             sessionStorage.setItem("twz_who", result.dept);
             sessionStorage.setItem("twz_role", result.role || (["it","md","hr","mt"].includes(result.dept) ? result.dept : ""));
             g.remove();
-            if (location.hash !== "#admin") location.hash = "admin";
+            if (location.hash !== "#home") location.hash = "home";
             route();
             return;
           }
@@ -695,8 +696,11 @@ function route(){
   if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
-  if (sessionStorage.getItem("twz_tok")) h = "admin";
-  $("#nav").hidden = !!sessionStorage.getItem("twz_tok");
+  const isCouncilManager = !!sessionStorage.getItem("twz_tok");
+  $("#nav").hidden = false;
+  const managerNav = $("#nav a[data-v=\"admin\"]");
+  if (isCouncilManager && !managerNav) $("#nav").insertAdjacentHTML("beforeend", '<a href="#admin" data-v="admin">لوحة المجلس</a>');
+  if (!isCouncilManager && managerNav) managerNav.remove();
   if (h === "md") { location.replace("media.html"); return; }
   if (h === "admin-cards") { WANT_TAB = "cards"; h = "admin"; }   // رابط الإشعار يفتح تبويب البطاقات
   const d = isDept(h);
@@ -711,6 +715,7 @@ function route(){
   if (d) renderDept(h);
   if (h === "track") { renderMine(); renderMyCards(); }
   if (h === "admin") renderAdmin();
+  if (h === "home" && isCouncilManager) loadManagerHomeLinks();
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
@@ -1140,6 +1145,15 @@ async function loadHrLink(){
     const lv = await authed("/rest/v1/rpc/hr_level", {method:"POST", body:"{}"});
     el.innerHTML = lv ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🧾</div><div class="hrc-tx"><b>سندات الاستفادة من الجهات المتعاقدة</b><small>إدارة الموارد البشرية · إصدار السندات وتسجيلها وأرشفتها ومتابعتها</small></div><a class="hrc-btn" href="hr-vouchers.html">فتح الأداة ←</a></div><div class="hrc"><div class="hrc-ico" aria-hidden="true">✉️</div><div class="hrc-tx"><b>سجل المراسلات ودليل الملفات الإدارية</b><small>إدارة الموارد البشرية · رسائل جاهزة للنسخ وقوائم الوثائق المطلوبة</small></div><a class="hrc-btn" href="hr-docs.html">فتح الأداة ←</a></div>` : "";
   } catch { el.innerHTML = ""; }
+}
+async function loadManagerHomeLinks(){
+  const box = $("#managerHomeLinks"); if (!box) return;
+  box.hidden = false;
+  box.innerHTML = `<div class="card"><p class="mute" style="margin:0">جارٍ تحميل روابط المجلس...</p></div>`;
+  await Promise.all([loadMgrLinks(), loadHrLink(), loadCnLink(), loadMdLink()]);
+  const parts = ["#mgrLinks", "#hrLink", "#cnLink", "#mdLink"].map(id => $(id)).filter(x => x && x.innerHTML.trim()).map(x => x.innerHTML);
+  box.innerHTML = parts.join("");
+  box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد عليها ومتابعة حالتها.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
 }
 async function loadMdLink(){
   const el = $("#mdLink"); if (!el) return;
