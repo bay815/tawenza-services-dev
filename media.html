@@ -2114,6 +2114,29 @@ document.addEventListener('click', async e => {
     catch (er) { toast(er.message || 'تعذر إصدار كلمة المرور.'); reset.disabled = false; }
     return;
   }
+  const editAccount = e.target.closest('[data-account-edit]');
+  if (editAccount) {
+    const account = STAFF_ACCOUNTS.find(a => a.id === editAccount.dataset.accountEdit);
+    if (!account) return;
+    const name = prompt('الاسم الكامل:', account.full_name || '');
+    if (name === null) return;
+    const title = prompt('الصفة أو المنصب:', account.staff?.title || '');
+    if (title === null) return;
+    try { await staffAdminCall({action:'update_account',account_id:account.id,full_name:name.trim(),title:title.trim()}); await loadStaffAccounts(); render(); toast('تم تحديث بيانات الحساب.'); }
+    catch (er) { toast(er.message || 'تعذر تعديل الحساب.'); }
+    return;
+  }
+  const toggleAccount = e.target.closest('[data-account-toggle]');
+  if (toggleAccount) {
+    const account = STAFF_ACCOUNTS.find(a => a.id === toggleAccount.dataset.accountToggle);
+    if (!account) return;
+    const msg = account.active ? 'سيُعطّل الحساب وستُنهى جلساته الحالية. هل تريد المتابعة؟' : 'سيُفعّل الحساب، ويجب إصدار كلمة مرور مؤقتة جديدة قبل دخوله. هل تريد المتابعة؟';
+    if (!confirm(msg)) return;
+    toggleAccount.disabled = true;
+    try { await staffAdminCall({action:'toggle_account',account_id:account.id}); await loadStaffAccounts(); render(); toast('تم تحديث حالة الحساب.'); }
+    catch (er) { toast(er.message || 'تعذر تغيير حالة الحساب.'); toggleAccount.disabled = false; }
+    return;
+  }
   if (e.target.closest('[data-copy-temp]')) {
     const value = $('#temp-pass')?.textContent || '';
     try { await navigator.clipboard.writeText(value); toast('نُسخت كلمة المرور'); } catch (er) { toast('تعذر النسخ تلقائياً؛ حدّد كلمة المرور وانسخها.'); }
@@ -2158,7 +2181,7 @@ function showTempPassword(data) {
 VIEWS.accounts = () => {
   const rows = STAFF_ACCOUNTS;
   return '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><h3 style="margin:0">حسابات المشرفين ومسؤولي الإعلام</h3><p class="small muted" style="margin:4px 0 0">يمكن لمدير الإعلام إدارة الحسابات الخمسة المخصصة له فقط.</p></div><button class="btn" type="button" data-account-reload>تحديث القائمة</button></div><div class="tw" style="margin-top:12px"><table style="min-width:580px"><thead><tr><th>الاسم</th><th>الدور</th><th>الحالة</th><th>كلمة المرور</th><th>الإجراء</th></tr></thead><tbody>' +
-    (rows.length ? rows.map(a => '<tr><td><b>' + esc(a.full_name) + '</b></td><td>' + esc(accountRoleName(a.role)) + '</td><td>' + (a.active ? 'نشط' : 'معطّل') + '</td><td>' + (!a.password_issued_at ? '<span class="badge">لم تصدر</span>' : (a.must_change_password ? '<span class="badge">بانتظار التغيير</span>' : 'تم تغييرها')) + '</td><td><button class="btn sm" type="button" data-account-reset="' + esc(a.id) + '" data-account-name="' + esc(a.full_name) + '">إصدار كلمة مؤقتة</button></td></tr>').join('') : '<tr><td colspan="5" class="muted">لا توجد حسابات مضافة بعد.</td></tr>') +
+    (rows.length ? rows.map(a => '<tr><td><b>' + esc(a.full_name) + '</b></td><td>' + esc(accountRoleName(a.role)) + '</td><td>' + (a.active ? 'نشط' : 'معطّل') + '</td><td>' + (!a.password_issued_at ? '<span class="badge">لم تصدر</span>' : (a.must_change_password ? '<span class="badge">بانتظار التغيير</span>' : 'تم تغييرها')) + '</td><td><button class="btn sm" type="button" data-account-reset="' + esc(a.id) + '" data-account-name="' + esc(a.full_name) + '">إصدار كلمة مؤقتة</button><button class="btn sm" type="button" data-account-edit="' + esc(a.id) + '">تعديل</button><button class="btn sm" type="button" data-account-toggle="' + esc(a.id) + '">' + (a.active ? 'تعطيل' : 'تفعيل') + '</button></td></tr>').join('') : '<tr><td colspan="5" class="muted">لا توجد حسابات مضافة بعد.</td></tr>') +
     '</tbody></table></div></div>' +
     '<div class="card"><h3 style="margin-top:0">إنشاء حساب جديد</h3><form id="accountform" class="form"><label class="full">الاسم الكامل<input id="ac-name" required maxlength="120" autocomplete="off"></label><label class="full">الصفة أو المنصب<input id="ac-title" maxlength="120" placeholder="مثال: مشرف الطور الابتدائي"></label><label class="full">نوع الحساب<select id="ac-role" required><option value="sup_p">مشرف الطور الابتدائي</option><option value="sup_m">مشرف الطور المتوسط</option><option value="sup_s">مشرف الطور الثانوي</option><option value="photo">مسؤول التصوير</option><option value="act">مسؤول الأنشطة</option></select></label><div id="ac-err" class="err full" hidden role="alert"></div><div class="actions full"><button class="btn pri" type="submit">إنشاء الحساب وإصدار كلمة المرور</button></div></form></div>' +
     '<div class="note">كلمة المرور عشوائية وقوية، وتُعرض مرة واحدة بعد الإنشاء. يجب على الموظف تغييرها عند أول دخول.</div>';
