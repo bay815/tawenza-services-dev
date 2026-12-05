@@ -1035,17 +1035,18 @@ function renderAdmin(){
   if (!tok()) {
     box.innerHTML = `<h2 style="margin-top:0">دخول المسؤولين</h2><form id="lg" class="card" style="max-width:420px">
       <div id="lgerr" class="err" hidden></div>
-      <div class="f"><label for="lm">البريد الإلكتروني</label><input id="lm" type="email" required autocomplete="username"></div>
+      <div class="f"><label for="lm">الاسم الكامل</label><input id="lm" type="text" required maxlength="160" autocomplete="username"></div>
       <div class="f"><label for="lp">كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
       <button class="btn" type="submit">دخول</button></form>`;
     $("#lg").onsubmit = async ev => {
       ev.preventDefault();
       const e2 = $("#lgerr"); e2.hidden = true;
       try {
-        const j = await sb("/auth/v1/token?grant_type=password", {method:"POST", body:JSON.stringify({email:$("#lm").value.trim(), password:$("#lp").value})});
-        const m = await sb("/rest/v1/managers?select=dept,role", {token:j.access_token});
-        if (!m || !m.length) throw new Error("not-manager");
-        sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", m[0].dept); sessionStorage.setItem("twz_role", m[0].role || (["it","md","hr","mt"].includes(m[0].dept) ? m[0].dept : ""));
+        const response = await fetch(SB_URL + "/functions/v1/manager-login", {method:"POST", headers:{apikey:SB_KEY,"Content-Type":"application/json"}, body:JSON.stringify({full_name:$("#lm").value.trim(),password:$("#lp").value})});
+        const j = await response.json();
+        if (!response.ok || !j.success) throw new Error(j.error || "بيانات الدخول غير صحيحة.");
+        ["md_tok","md_who","md_who_name","md_who_skip","twz_staff_role","twz_staff_auth_v"].forEach(k => sessionStorage.removeItem(k));
+        sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", j.dept); sessionStorage.setItem("twz_role", j.role || (["it","md","hr","mt"].includes(j.dept) ? j.dept : ""));
         renderAdmin();
       } catch (x) { e2.hidden = false; e2.textContent = x.message === "not-manager" ? "هذا الحساب غير مخوّل بإدارة الطلبات." : "تعذّر الدخول. تحقق من البريد وكلمة المرور."; }
     };
