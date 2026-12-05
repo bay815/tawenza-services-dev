@@ -1034,20 +1034,15 @@ function renderAdmin(){
   if (!tok()) {
     box.innerHTML = `<h2 style="margin-top:0">دخول المسؤولين</h2><form id="lg" class="card" style="max-width:420px">
       <div id="lgerr" class="err" hidden></div>
-      <div class="f"><label for="lm">اختر اسمك الكامل</label><select id="lm" required autocomplete="username"><option value="">جارٍ تحميل قائمة المسؤولين...</option></select></div>
-      <div class="f"><label for="lp">كلمة المرور</label><div class="row" style="align-items:center;gap:8px"><input id="lp" type="password" required autocomplete="current-password" style="flex:1" ><button class="btn alt" id="lpToggle" type="button" aria-pressed="false">إظهار</button></div></div>
-      <button class="btn" id="loginSubmit" type="submit">دخول</button></form>`;
-     const managerSelect = $("#lm"), submitButton = $("#loginSubmit");
-     fetch(SB_URL + "/functions/v1/manager-login", {headers:{apikey:SB_KEY}}).then(r => r.json().then(j => { if (!r.ok || !Array.isArray(j.managers)) throw new Error("تعذر تحميل قائمة المسؤولين."); return j.managers; })).then(rows => {
-       managerSelect.innerHTML = `<option value="">اختر اسمك الكامل</option>` + rows.map(m => `<option value="${esc(m.user_id)}">${esc(m.full_name)}</option>`).join("");
-       if (!rows.length) managerSelect.innerHTML = `<option value="">لا توجد حسابات مسؤولين نشطة</option>`;
-     }).catch(() => { managerSelect.innerHTML = `<option value="">تعذر تحميل القائمة؛ أعد تحديث الصفحة</option>`; });
-     $("#lpToggle").onclick = () => { const p = $("#lp"), show = p.type === "password"; p.type = show ? "text" : "password"; $("#lpToggle").textContent = show ? "إخفاء" : "إظهار"; $("#lpToggle").setAttribute("aria-pressed", String(show)); };
+      <div class="f"><label for="lm">البريد الإلكتروني أو اسم المستخدم</label><input id="lm" type="text" required maxlength="254" autocomplete="username" placeholder="أدخل البريد أو اسم المستخدم"></div>
+      <div class="f"><label for="lp">كلمة المرور</label><div class="row" style="align-items:center;gap:8px"><input id="lp" type="password" required autocomplete="current-password" style="flex:1"><button class="btn alt" id="lpToggle" type="button" aria-pressed="false">إظهار</button></div></div>
+      <button class="btn" type="submit">دخول</button></form>`;
+    $("#lpToggle").onclick = () => { const p=$("#lp"),show=p.type==="password";p.type=show?"text":"password";$("#lpToggle").textContent=show?"إخفاء":"إظهار";$("#lpToggle").setAttribute("aria-pressed",String(show)); };
     $("#lg").onsubmit = async ev => {
       ev.preventDefault();
       const e2 = $("#lgerr"); e2.hidden = true;
       try {
-        const response = await fetch(SB_URL + "/functions/v1/manager-login", {method:"POST", headers:{apikey:SB_KEY,"Content-Type":"application/json"}, body:JSON.stringify({manager_id:$("#lm").value,password:$("#lp").value})});
+        const response = await fetch(SB_URL + "/functions/v1/manager-login", {method:"POST", headers:{apikey:SB_KEY,"Content-Type":"application/json"}, body:JSON.stringify({identifier:$("#lm").value.trim(),password:$("#lp").value})});
         const j = await response.json();
         if (!response.ok || !j.success) throw new Error(j.error || "بيانات الدخول غير صحيحة.");
         ["md_tok","md_who","md_who_name","md_who_skip","twz_staff_role","twz_staff_auth_v"].forEach(k => sessionStorage.removeItem(k));
