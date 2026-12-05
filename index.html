@@ -488,7 +488,7 @@ document.addEventListener("click", e => { if (e.target && e.target.id === "mdout
 /* هوية الموظف: يختار اسمه مرة واحدة فيُملأ تلقائيًا في كل النماذج، وتُشارَك مع media.html */
 const WHO = () => { try { return sessionStorage.getItem("md_who") || ""; } catch { return ""; } };
 const WHON = () => { try { return sessionStorage.getItem("md_who_name") || ""; } catch { return ""; } };
-function setWho(id, name){ try { if (id) { sessionStorage.setItem("md_who", id); sessionStorage.setItem("md_who_name", name || ""); sessionStorage.removeItem("md_who_skip"); } else { ["md_who", "md_who_name", "md_who_skip"].forEach(k => sessionStorage.removeItem(k)); } } catch {} }
+function setWho(id, name){ try { if (id) { const prev = sessionStorage.getItem("md_who"); if (!prev || prev !== id) ["twz_mine","twz_cards","twz_hidden_requests","twz_hidden_cards"].forEach(k => localStorage.removeItem(k)); sessionStorage.setItem("md_who", id); sessionStorage.setItem("md_who_name", name || ""); sessionStorage.removeItem("md_who_skip"); } else { ["md_who", "md_who_name", "md_who_skip"].forEach(k => sessionStorage.removeItem(k)); } } catch {} }
 
 try {
   if (sessionStorage.getItem("twz_staff_auth_v") !== "2") {
