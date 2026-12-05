@@ -501,7 +501,7 @@ function applyWho(sel){
 }
 function refreshWho(){
   ["#name", "#cname"].forEach(id => applyWho(document.querySelector(id)));
-  const a = document.getElementById("mdwho"); if (a) { a.hidden = !MDT(); a.textContent = WHON() ? "تغيير الاسم (" + WHON() + ")" : "اختيار الاسم"; }
+  const a = document.getElementById("mdwho"); if (a) { a.hidden = true; a.textContent = "تسجيل الدخول"; }
 }
 async function askWho(){
   if (document.getElementById("whogate")) return;
@@ -641,7 +641,7 @@ let WANT_TAB = "";
 const CARD_THEME = {col:"#c93b08", deep:"#014baa", soft:"#ffece4", glow:"rgba(0,0,0,0)"};
 function route(){
   if (needGate()) { showGate(); return; }
-  if (MDT() && !WHO() && !sessionStorage.getItem("md_who_skip") && !sessionStorage.getItem("twz_tok")) askWho();
+  if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
   if (h === "md") { location.replace("media.html"); return; }
@@ -1027,7 +1027,8 @@ function renderAdmin(){
     return;
   }
   const dept = sessionStorage.getItem("twz_who"), role = sessionStorage.getItem("twz_role") || "", seeAll = dept === "all" || role === "gm";
-  box.innerHTML = `<div id="welcome"></div><div class="tabs" id="atabs"><button data-t="req" class="on">الطلبات</button><button data-t="cards">بطاقات فليغيره</button>${seeAll ? `<button data-t="meet">عرض الاجتماع الشهري</button>` : ""}</div>
+  const itAccountLink = role === "it" ? '<div class="card" style="margin:12px 0"><b>إدارة حسابات الموظفين</b><p class="mute">إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها.</p><a class="btn" href="staff-accounts.html">فتح إدارة الحسابات</a></div>' : '';
+  box.innerHTML = `<div id="welcome"></div>${itAccountLink}<div class="tabs" id="atabs"><button data-t="req" class="on">الطلبات</button><button data-t="cards">بطاقات فليغيره</button>${seeAll ? `<button data-t="meet">عرض الاجتماع الشهري</button>` : ""}</div>
     <div id="mgrLinks"></div><div id="hrLink"></div><div id="cnLink"></div><div id="mdLink"></div><div id="tabReq"></div><div id="tabCards" hidden></div><div id="tabMeet" hidden></div>`;
   $("#atabs").onclick = e => {
     const b = e.target.closest("button[data-t]"); if (!b) return;
