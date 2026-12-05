@@ -2207,7 +2207,7 @@ async function enterMgr(role) {
 }
 async function bootAll() {
   if (mtok()) { try { const role = await mrpc('md_role'); if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
-  if (TOKEN) loadStaff().then(() => { let w = ''; try { w = sessionStorage.getItem('md_who') || '' } catch (e) {} return w && user(w) ? pickStaff(w) : render() }).catch(() => TOKEN ? render() : needCode()); else needCode();
+  if (TOKEN) loadStaff().then(() => { let w = ''; try { w = sessionStorage.getItem('md_who') || '' } catch (e) {} if (w && user(w)) return pickStaff(w); setTok(''); needCode(); }).catch(() => { setTok(''); needCode(); }); else needCode();
 }
 function needCode() { try { sessionStorage.setItem('md_next', 'media.html') } catch (e) {} location.replace('index.html') }
 document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); location.href = 'index.html' } }, true);
