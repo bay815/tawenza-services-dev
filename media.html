@@ -2127,6 +2127,8 @@ document.addEventListener('input', e => { if (e.target.id === 'pk-q') { const t 
 
 /* ----- وضع المسؤولين: جلسة المنصة (twz_tok) + سياسات RLS ----- */
 let ISMGR = false, NOTICE = '';
+let STAFF_SESSION_ROLE = '';
+const staffAccountId = () => { try { return sessionStorage.getItem('md_who') || '' } catch (e) { return '' } };
 const mtok = () => { try { return sessionStorage.getItem('twz_tok') || '' } catch (e) { return '' } };
 
 let STAFF_ACCOUNTS = [];
@@ -2205,9 +2207,22 @@ async function enterMgr(role) {
   fillStaff(await mget(STAFF_Q));
   ISMGR = true; ME = RVROLE[role]; await reloadMgr(); try { await loadPrices() } catch (e) {} if (role === 'md') { try { await loadStaffAccounts() } catch (e) { STAFF_ACCOUNTS = []; } } ME = RVROLE[role]; VIEW = role === 'photo' || role === 'md' ? 'home' : 'route'; SEL = null; render();
 }
+async function enterStaffReviewer(role) {
+  STAFF_SESSION_ROLE = role; ISMGR = true; ME = RVROLE[role];
+  fillStaff(await rpc('md_staff_list', { p_token: TOKEN }));
+  await reloadStaffReviewer(); VIEW = 'route'; SEL = null; render();
+}
+async function reloadStaffReviewer() {
+  const rows = await rpc('md_staff_review_list', { p_token: TOKEN, p_staff: staffAccountId() });
+  S.reqs = (rows || []).map(j => Object.assign(mapReq(j), { requesterId: j.requester_id, forwardedAt: j.forwarded_at }));
+}
 async function bootAll() {
   if (mtok()) { try { const role = await mrpc('md_role'); if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
-  if (TOKEN) loadStaff().then(() => { let w = ''; try { w = sessionStorage.getItem('md_who') || '' } catch (e) {} if (w && user(w)) return pickStaff(w); setTok(''); needCode(); }).catch(() => { setTok(''); needCode(); }); else needCode();
+  if (TOKEN) {
+    let staffRole = ''; try { staffRole = sessionStorage.getItem('twz_staff_role') || ''; } catch (e) {}
+    if (['sup_p','sup_m','sup_s','act'].includes(staffRole)) { try { await enterStaffReviewer(staffRole); return } catch (e) { setTok(''); needCode(); return; } }
+    loadStaff().then(() => { let w = ''; try { w = sessionStorage.getItem('md_who') || '' } catch (e) {} if (w && user(w)) return pickStaff(w); setTok(''); needCode(); }).catch(() => { setTok(''); needCode(); });
+  } else needCode();
 }
 function needCode() { try { sessionStorage.setItem('md_next', 'media.html') } catch (e) {} location.replace('index.html') }
 document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); location.href = 'index.html' } }, true);
@@ -2266,7 +2281,7 @@ function saveStaff() {
 const MACT = { forward: 1, returnInfo: 1, study: 1, accept: 1, needInfo: 1, reject: 1, schedule: 1, design: 1, archive: 1, assign: 1, stage: 1, participation: 1, upload: 1, approve: 1, revise: 1, schedulePub: 1, publish: 1, unschedulePub: 1, comment: 1 };
 function run(name, id, p, okMsg) {
   p = p || {};
-  if (ISMGR && MACT[name]) { (async () => { try { await mrpc('md_act', { p_request: id, p_action: name, p_note: p.note || null, p_reason: p.reason || null, p_data: p }); await reloadMgr(); SEL = null; const o = $('#drw'); if (o) o.remove(); render(); toast(okMsg || 'تم') } catch (e) { if (!(e instanceof Denied)) throw e; toast(e.message) } })(); return null }
+  if (ISMGR && MACT[name]) { (async () => { try { if (STAFF_SESSION_ROLE) { if (!['forward','returnInfo'].includes(name)) throw new Denied('الإجراء غير متاح لهذا الحساب.'); await rpc('md_staff_review_action', { p_token: TOKEN, p_staff: staffAccountId(), p_request: id, p_action: name, p_note: p.note || null }); await reloadStaffReviewer(); } else { await mrpc('md_act', { p_request: id, p_action: name, p_note: p.note || null, p_reason: p.reason || null, p_data: p }); await reloadMgr(); } SEL = null; const o = $('#drw'); if (o) o.remove(); render(); toast(okMsg || 'تم') } catch (e) { if (!(e instanceof Denied)) throw e; toast(e.message) } })(); return null }
   if (ISMGR && (name === 'propose' || name === 'propDecide')) { (async () => { try {
     if (name === 'propose') await mrpc('md_prop_create', { p_kind: p.kind, p_plan: p.planId || null, p_fields: p.fields || {}, p_note: p.note || '' }); else await mrpc('md_prop_decide', { p_id: p.id, p_accept: !!p.accept, p_reason: p.reason || '' });
     await reloadMgr(); const o = $('#dlg'); if (o) o.remove(); render(); toast(name === 'propose' ? 'أُرسل اقتراحك إلى مدير الإعلام' : p.accept ? 'قُبل الاقتراح وطُبّق' : 'رُفض الاقتراح')
