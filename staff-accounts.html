@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#014baa">
+<title>إدارة حسابات الموظفين - تاونزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#014baa;--deep:#2b2e73;--orange:#f44c10;--bg:#f4f7fc;--line:#d6e0f0;--ink:#131b2e;--mute:#596174}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--orange)}.bar{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}.brand{font-weight:700;color:var(--navy);text-decoration:none}.brand small{display:block;color:var(--mute);font-weight:400}
+main{max-width:1100px;margin:24px auto;padding:0 16px 60px}h1{font-size:25px;color:var(--deep);margin:0 0 4px}h2{font-size:20px;color:var(--deep);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 5px 18px #173a7510}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:600;margin:0 0 5px}input,select{width:100%;border:1px solid #b9bfd3;border-radius:8px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+button,.btn{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}.danger{background:#9f2d20}
+.muted{color:var(--mute);font-size:14px}.error{background:#fdecea;color:#8a1f13;border:1px solid #f0a8a2;border-radius:8px;padding:10px;margin:10px 0}.success{background:#e7f6ee;color:#065f46;border:1px solid #9bd5b4;border-radius:8px;padding:10px;margin:10px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line)}th{background:#f7f9fd;color:var(--deep)}.tag{display:inline-block;border-radius:99px;padding:2px 10px;background:#e8efff;color:var(--navy);font-size:13px}
+.modal{position:fixed;inset:0;background:#0c173a88;display:grid;place-items:center;padding:18px;z-index:5}.modal-box{background:#fff;border-radius:14px;padding:22px;width:min(520px,100%)}.password{direction:ltr;text-align:center;font:700 21px ui-monospace,monospace;background:#f1f4fc;border:1px dashed var(--line);padding:16px;border-radius:10px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:600px){main{margin:14px auto}h1{font-size:21px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html">مدرسة تاونزة العلمية<small>إدارة حسابات الموظفين</small></a><span style="margin-inline-start:auto"></span><button class="secondary" id="logout" hidden>تسجيل الخروج</button></div></header>
+<main>
+<section id="login" class="card" style="max-width:480px;margin:38px auto">
+<h1>دخول مدير التقنية</h1><p class="muted">هذه الصفحة مخصصة لمدير التقنية فقط.</p>
+<div id="login-error" class="error" hidden></div>
+<form id="login-form">
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
+<label for="password" style="margin-top:12px">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
+<div class="actions"><button type="submit">دخول</button><a class="btn secondary" href="index.html">العودة للمنصة</a></div>
+</form></section>
+<section id="workspace" hidden>
+<div class="card"><h1>إدارة حسابات الموظفين</h1><p class="muted">إنشاء الحسابات وإصدار كلمات مرور مؤقتة وإعادة تعيينها. لا يمكن الاطلاع على كلمات المرور بعد إغلاق نافذة الإصدار.</p><div id="status"></div></div>
+<div class="card"><h2>الحسابات المسجلة</h2><div class="actions"><button class="secondary" id="reload">تحديث القائمة</button></div><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الفئة / الدور</th><th>الحالة</th><th>تغيير كلمة المرور</th><th>الإجراء</th></tr></thead><tbody id="accounts"></tbody></table></div></div>
+<div class="card"><h2>إنشاء حساب موظف</h2>
+<form id="create-form">
+<div class="grid">
+<div><label for="full-name">الاسم الكامل</label><input id="full-name" maxlength="120" required></div>
+<div><label for="title">الصفة أو المنصب</label><input id="title" maxlength="120" placeholder="اختياري"></div>
+<div><label for="role">نوع الحساب</label><select id="role"><option value="employee">موظف</option><option value="sup_p">مشرف الطور الابتدائي</option><option value="sup_m">مشرف الطور المتوسط</option><option value="sup_s">مشرف الطور الثانوي</option><option value="photo">مسؤول التصوير</option><option value="act">مسؤول الأنشطة</option></select></div>
+<div><label for="category">فئة الموظف</label><select id="category"><option value="teacher">أستاذ(ة)</option><option value="admin">إداري</option><option value="pro">خدمات</option><option value="upper">إدارة عليا</option></select></div>
+<div><label for="level">الطور</label><select id="level"><option value="">—</option><option value="primary">ابتدائي</option><option value="middle">متوسط</option><option value="secondary">ثانوي</option></select></div>
+</div>
+<p class="muted" id="role-hint">إذا كان الموظف أستاذاً، فالطور إلزامي.</p>
+<div id="create-error" class="error" hidden></div>
+<div class="actions"><button type="submit">إنشاء الحساب وإصدار كلمة المرور</button></div>
+</form></div>
+</section>
+</main>
+<div id="password-modal" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><h2>كلمة المرور المؤقتة</h2><p id="password-name"></p><p class="muted">انسخها وسلّمها للموظف مباشرة. لن تُعرض مرة أخرى بعد إغلاق هذه النافذة.</p><div class="password" id="temporary-password"></div><div class="actions"><button id="copy-password">نسخ كلمة المرور</button><button class="secondary" id="close-modal">إغلاق</button></div></div></div>
+<script>
+const SB_URL="https://qfdsapkueavwkhchxijl.supabase.co";
+const SB_KEY="sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F";
+const $=s=>document.querySelector(s);
+let ACCESS="",REFRESH="",ACCOUNTS=[];
+const roleNames={employee:"موظف",sup_p:"مشرف الطور الابتدائي",sup_m:"مشرف الطور المتوسط",sup_s:"مشرف الطور الثانوي",photo:"مسؤول التصوير",act:"مسؤول الأنشطة"};
+const categoryNames={teacher:"أستاذ(ة)",admin:"إداري",pro:"خدمات",upper:"إدارة عليا"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,opts={}){const r=await fetch(SB_URL+path,{...opts,headers:{apikey:SB_KEY,"Content-Type":"application/json",...(ACCESS?{Authorization:"Bearer "+ACCESS}:{}),...(opts.headers||{})}});const t=await r.text();let j={};try{j=t?JSON.parse(t):{}}catch{}if(!r.ok)throw Error(j.message||j.msg||j.error_description||"تعذر تنفيذ العملية");return j}
+async function refresh(){if(!REFRESH)return false;try{const j=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:REFRESH})});ACCESS=j.access_token;REFRESH=j.refresh_token||REFRESH;sessionStorage.setItem("twz_tok",ACCESS);sessionStorage.setItem("twz_rt",REFRESH);return true}catch{return false}}
+async function managerCheck(){let rows;try{rows=await api("/rest/v1/managers?select=role,dept")}catch(e){if(await refresh())rows=await api("/rest/v1/managers?select=role,dept");else throw e}if(!rows?.some(x=>x.role==="it"||x.dept==="it"))throw Error("هذا الحساب ليس مدير التقنية.");}
+async function edge(payload){let r=await fetch(SB_URL+"/functions/v1/staff-temp-password",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+ACCESS,"Content-Type":"application/json"},body:JSON.stringify(payload)});let j={};try{j=await r.json()}catch{}if(!r.ok||!j.success)throw Error(j.error||"تعذر تنفيذ العملية.");return j}
+function setBusy(b){document.querySelectorAll("button").forEach(x=>x.disabled=b)}
+function showPassword(j){$("#password-name").textContent=j.full_name||"";$("#temporary-password").textContent=j.temporary_password||"";$("#password-modal").hidden=false}
+function closePassword(){$("#temporary-password").textContent="";$("#password-modal").hidden=true}
+function renderAccounts(){const body=$("#accounts");body.innerHTML=ACCOUNTS.length?ACCOUNTS.map(a=>'<tr><td><b>'+esc(a.full_name)+'</b></td><td>'+esc(categoryNames[a.category]||"")+' · '+esc(roleNames[a.role]||a.role)+'</td><td>'+(a.active?"نشط":"معطّل")+'</td><td>'+(a.must_change_password?'<span class="tag">مطلوب التغيير</span>':"تم التغيير")+'</td><td><button data-reset="'+esc(a.id)+'" '+(!a.active?"disabled":"")+'>إصدار كلمة مؤقتة</button></td></tr>').join(""):'<tr><td colspan="5">لا توجد حسابات.</td></tr>'}
+async function loadAccounts(){const j=await edge({action:"list_accounts"});ACCOUNTS=j.accounts||[];renderAccounts()}
+function showWorkspace(){ $("#login").hidden=true;$("#workspace").hidden=false;$("#logout").hidden=false;loadAccounts().catch(e=>$("#status").innerHTML='<div class="error">'+esc(e.message)+'</div>')}
+async function signIn(email,password){const j=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});ACCESS=j.access_token;REFRESH=j.refresh_token||"";sessionStorage.setItem("twz_tok",ACCESS);sessionStorage.setItem("twz_rt",REFRESH);await managerCheck();showWorkspace()}
+$("#login-form").addEventListener("submit",async e=>{e.preventDefault();$("#login-error").hidden=true;try{await signIn($("#email").value.trim(),$("#password").value)}catch(x){$("#login-error").textContent=x.message==="Invalid login credentials"?"بيانات الدخول غير صحيحة.":x.message;$("#login-error").hidden=false}});
+$("#reload").addEventListener("click",()=>loadAccounts().catch(e=>$("#status").innerHTML='<div class="error">'+esc(e.message)+'</div>'));
+$("#accounts").addEventListener("click",async e=>{const b=e.target.closest("[data-reset]");if(!b)return;b.disabled=true;try{const j=await edge({action:"issue_password",account_id:b.dataset.reset});await loadAccounts();showPassword(j)}catch(x){$("#status").innerHTML='<div class="error">'+esc(x.message)+'</div>';b.disabled=false}});
+$("#create-form").addEventListener("submit",async e=>{e.preventDefault();$("#create-error").hidden=true;const role=$("#role").value,category=role==="employee"?$("#category").value:"upper",level=role==="sup_p"?"primary":role==="sup_m"?"middle":role==="sup_s"?"secondary":role==="employee"?($("#level").value||null):null;if(category==="teacher"&&!level){$("#create-error").textContent="حدد طور الأستاذ.";$("#create-error").hidden=false;return}const b=e.target.querySelector('button[type="submit"]');b.disabled=true;try{const j=await edge({action:"create_account",full_name:$("#full-name").value.trim(),title:$("#title").value.trim(),role,category,level});await loadAccounts();e.target.reset();syncRole();showPassword(j)}catch(x){$("#create-error").textContent=x.message;$("#create-error").hidden=false}finally{b.disabled=false}});
+function syncRole(){const r=$("#role").value,special=r!=="employee";$("#category").disabled=special;$("#category").value=special?"upper":$("#category").value;$("#level").disabled=special;$("#level").value=r==="sup_p"?"primary":r==="sup_m"?"middle":r==="sup_s"?"secondary":"";$("#role-hint").textContent=special?"هذا حساب إشرافي أو مسؤول اختصاصي.":"إذا كان الموظف أستاذاً، فالطور إلزامي."}
+$("#role").addEventListener("change",syncRole);$("#copy-password").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#temporary-password").textContent);$("#status").innerHTML='<div class="success">نُسخت كلمة المرور.</div>'}catch{$("#status").innerHTML='<div class="error">تعذر النسخ التلقائي؛ حدّد كلمة المرور وانسخها.</div>'}});$("#close-modal").addEventListener("click",closePassword);$("#logout").addEventListener("click",()=>{["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k=>sessionStorage.removeItem(k));ACCESS="";REFRESH="";location.reload()});
+(async()=>{try{ACCESS=sessionStorage.getItem("twz_tok")||"";REFRESH=sessionStorage.getItem("twz_rt")||"";if(ACCESS){await managerCheck();showWorkspace()}}catch{ACCESS="";$("#login").hidden=false}})();
+</script>
+</body>
+</html>
