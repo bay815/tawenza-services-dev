@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#014baa">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة تاونزة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>المنصة الرقمية - مدرسة تاونزة العلمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--soft:#e6f0fb;--navy:#014baa;--deep:#2b2e73;--rust:#c93b08;--orange:#f44c10;--sky:#019ce2;--bg:#f4f7fc;--line:#d6e0f0;--ink:#131b2e;--mute:#4a5063}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1040px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);margin-inline-end:auto;line-height:1.35;text-decoration:none}
+.brand img{height:50px;width:auto}
+.brand small{display:block;font-weight:400;color:var(--rust);font-size:13px}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{padding:8px 11px;font-size:15px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a.on{background:var(--navy);color:#fff}
+main{max-width:1040px;margin:auto;padding:20px 16px 70px}
+.hero{background:radial-gradient(120% 80% at 50% 135%,var(--glow,rgba(244,76,16,.55)),transparent 62%),linear-gradient(135deg,var(--deep),var(--navy));color:#fff;border-radius:16px;padding:34px 30px 56px;display:grid;grid-template-columns:1.7fr 1fr;gap:26px;align-items:center}
+.hero h1{margin:12px 0 10px;font-size:32px;line-height:1.5}
+.hero p{margin:0 0 20px;max-width:58ch;color:#d3e0fa}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 14px;font-size:14px}
+.btn.hot{background:#c93b08;text-decoration:none;display:inline-block}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);text-decoration:none;display:inline-block}
+.quick{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px}
+.quick b{font-size:18px}.quick p{font-size:15px;margin:8px 0}
+.open{float:left;font-size:13px;padding:1px 10px;border-radius:99px;background:#d1fae5;color:#065f46}
+.open.shut{background:#fee2e2;color:#991b1b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-32px 18px 0;position:relative}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(14,58,130,.08)}
+.stat .si{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px}
+.stat b{display:block;font-size:26px;line-height:1.2;color:var(--deep)}
+.stat small{color:var(--mute);font-size:14px}
+.svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.svc.rust{border-top-color:#c2410c}
+.svc .top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:13px;background:#e8efff;color:var(--navy);border-radius:99px;padding:2px 12px}
+.svc.rust .tag{background:#ffece4;color:#8f2a05}
+.svc .big{width:52px;height:52px;border-radius:12px;background:#e8efff;display:grid;place-items:center;font-size:26px}
+.svc.rust .big{background:#ffece4}
+.svc h3{margin:0;font-size:22px;color:var(--deep)}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips span{background:#f1f4fc;border-radius:8px;padding:7px 10px;font-size:14px}
+.cta{align-self:flex-start;margin-top:auto;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.svc.rust .cta{background:#c93b08}
+@media (max-width:760px){.svcs{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:26px 20px 52px}.hero h1{font-size:26px}.chips{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.ico{font-size:28px;display:block}
+h2{font-size:22px;margin:26px 0 12px;color:var(--deep)}
+label{display:block;font-weight:600;margin:0 0 4px}
+.f{margin-bottom:14px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #b9bfd3;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+:focus-visible{outline:3px solid #f44c10;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.pick label{border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fff;margin:0;font-weight:600}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.pick label:has(input:focus-visible){outline:3px solid #f44c10}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid}
+.req{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.req b{color:var(--navy)}
+.note{background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}
+.ok{background:#e7f6ee;border:1px solid #9bd5b4;border-radius:12px;padding:18px}
+.err{background:#fdecea;border:1px solid #f0a8a2;border-radius:12px;padding:14px;margin-bottom:14px}
+.mute{color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start;font-size:15px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:20px;border-top:1px solid var(--line);background:#fff}footer img{display:block;margin:0 auto 6px}
+[hidden]{display:none!important}
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+a.dept{display:block;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:22px;text-decoration:none;color:inherit}
+a.dept.rust{border-top-color:#c2410c}
+a.dept:hover{border-color:var(--c)}
+a.dept .big{width:54px;height:54px;border-radius:12px;background:var(--cs);display:grid;place-items:center}
+a.dept h3{margin:8px 0 4px;color:var(--deep);font-size:22px}
+a.dept p{margin:0 0 10px;color:var(--mute);font-size:15px}
+a.dept .go{color:var(--c);font-weight:700}
+.hero.solo{grid-template-columns:1fr;padding-bottom:34px;margin-bottom:16px}
+.crumb{display:inline-block;margin-bottom:12px;color:var(--navy);text-decoration:none;font-weight:600}
+.steps{margin:8px 0 0;padding-inline-start:20px;font-size:15px;color:#e5edff}
+.steps li{margin-bottom:4px}
+.det{background:#f1f4fc;border-radius:8px;padding:8px 12px;white-space:pre-wrap;font:inherit;margin:8px 0;font-size:15px}
+.kpis{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.kpi{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font:inherit;color:inherit;display:flex;gap:8px;align-items:center}
+.kpi b{font-size:20px;color:var(--deep)}
+.kpi.on{border-color:var(--navy);background:#e8efff}
+.rq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.rq.isnew{border-inline-start:5px solid #1d4ed8}
+.rqh{display:grid;grid-template-columns:150px 1fr 1.5fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;width:100%;text-align:start;background:none;border:0;font:inherit;color:inherit}
+.rqh:hover{background:#f6f8ff}
+.rqh small{display:block;color:var(--mute);font-size:13px}
+.rqb{padding:16px;border-top:1px solid var(--line);background:#fafbff;display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.rqb h3{margin:0 0 8px;font-size:16px;color:var(--deep)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0 0 10px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}
+.urg{background:#fee2e2;color:#991b1b;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+.qa{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.qa button{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media (max-width:760px){.rqh{grid-template-columns:1fr auto}.rqh>span:nth-child(3){grid-column:1/-1}.rqb{grid-template-columns:1fr}}
+nav a.dp{border:1.5px solid var(--c)}
+nav a.dp:hover{background:var(--cs)}
+nav a.dp.on{background:var(--c);color:#fff}
+header{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#2b2e73,#014baa,#0071bb,#019ce2,#e88e54,#f44c10) 1}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){main>section{animation:rise .35s ease}a.dept{transition:transform .2s,box-shadow .2s}a.dept:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.10)}}
+.hero.cmp{padding:22px 26px;grid-template-columns:1.5fr 1fr;margin-bottom:16px}
+.hero.cmp h1{font-size:26px;margin:8px 0}
+.hero.cmp p{margin:0}
+@media (max-width:760px){.hero.cmp{grid-template-columns:1fr}}
+.lkh{margin:14px 0 8px;font-size:16px;color:var(--mute);font-weight:600}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+a.lk{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:inherit}
+a.lk:hover{border-color:var(--navy)}
+a.lk .ic{width:46px;height:46px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:22px;background:#e8efff}
+a.lk b{display:block;color:var(--deep)}
+a.lk small{color:var(--mute);font-size:13px}
+.flinks{margin-bottom:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}.flinks a{margin:0 10px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.rf{margin-top:10px}
+#card>.card{display:block}
+#card #cform .f{display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.rc{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:center;cursor:pointer;background:#fff;margin:0;font-weight:500}
+.rc:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.rc input{width:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:auto;margin-top:6px}
+.cd summary{cursor:pointer}.cd ul,.cd ol{margin:6px 0 12px;padding-inline-start:22px}
+.rtag{display:inline-block;background:var(--soft);color:var(--deep);border-radius:99px;padding:1px 10px;font-size:13px;margin:2px 0 2px 4px}
+#pres{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 135%,rgba(244,76,16,.5),transparent 60%),linear-gradient(135deg,#2b2e73,#014baa);color:#fff;display:flex;flex-direction:column}
+#pres[hidden]{display:none}
+#pres .sl{flex:1;overflow:auto;padding:4vh 6vw;display:flex;flex-direction:column;justify-content:center}
+#pres h1{font-size:clamp(28px,5vw,56px);margin:0 0 14px;line-height:1.4}
+#pres .sub{font-size:clamp(16px,2vw,24px);color:#cfdcf7;margin-bottom:18px}
+#pres ul{font-size:clamp(18px,2.4vw,30px);line-height:1.9;margin:0;padding-inline-start:1.2em}
+#pres table{border-collapse:collapse;width:100%;font-size:clamp(14px,1.8vw,24px);background:rgba(255,255,255,.08)}
+#pres th,#pres td{border:1px solid rgba(255,255,255,.3);padding:8px 12px;text-align:center}
+#pres th{background:rgba(255,255,255,.2)}
+#pres .ct{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:rgba(0,0,0,.25)}
+#pres .ct button{background:#fff;color:#0e3a82;border:0;border-radius:8px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.about{background:#fff;border:2px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden}
+.about[open]{border-color:var(--orange)}
+.about>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 20px;font-weight:700;font-size:18px;color:var(--deep)}
+.about>summary::-webkit-details-marker{display:none}
+.about>summary::after{content:"▾";margin-inline-start:auto;font-size:22px;color:var(--orange);transition:transform .2s}
+.about[open]>summary::after{transform:rotate(180deg)}
+.about summary small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.ab-ic{font-size:30px;width:52px;height:52px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+#aboutBody{padding:4px 20px 20px}
+#aboutBody h3{margin:20px 0 8px;color:var(--deep);font-size:19px}
+.ab-lead{font-size:17px;margin:8px 0}
+.ab-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;counter-reset:s}
+.ab-steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:block}
+.ab-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;margin-inline-end:8px}
+.ab-steps b{display:inline}.ab-steps span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.ab-dept{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;margin-bottom:12px;background:#fff}
+.ab-dh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cs)}
+.ab-dh b{font-size:17px;color:var(--ink)}.ab-dh a{margin-inline-start:auto;color:var(--c);font-weight:700;text-decoration:none}
+.ab-svc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line)}
+.ab-svc .ai{font-size:24px;flex:none}.ab-svc div{flex:1}.ab-svc b{display:block}.ab-svc p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ab-svc .qa{flex:none;align-self:center;border-color:var(--c);color:var(--c);margin:0}
+.ab-st{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.ab-st li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.ab-st i{width:10px;height:10px;border-radius:50%;flex:none;margin-top:8px}
+@media (max-width:640px){.ab-svc{flex-wrap:wrap}.ab-svc .qa{width:100%}}
+html{-webkit-text-size-adjust:100%}
+header{padding-top:env(safe-area-inset-top)}
+footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
+.inst{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;border:2px solid var(--orange)}
+@media (display-mode:standalone){body{overscroll-behavior-y:none}}
+@media (max-width:720px){
+  .bar{padding:8px 12px;gap:6px}
+  .brand img{height:40px}.brand small{font-size:12px}
+  nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;flex:none;min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+  main{padding:14px 12px 60px}
+  .hero,.hero.cmp{padding:20px 16px}.hero.solo{padding:20px 16px}
+  .hero h1,.hero.cmp h1{font-size:22px}
+  input:not([type=checkbox]):not([type=radio]),select,textarea,.btn{min-height:46px}
+  .btn{padding:12px 20px}
+  h2{font-size:20px}
+  .about>summary{font-size:16px;padding:14px}
+  .tabs button{flex:1}
+  .rcs{grid-template-columns:1fr 1fr}
+  .req{flex-direction:column}
+}
+.rmb{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--mute)}
+.rmb:hover{border-color:var(--navy);color:var(--navy)}
+.tl{margin-top:10px}.tl summary{cursor:pointer;color:var(--mute);font-size:15px}
+.tl ul{list-style:none;margin:8px 0 0;padding:0;border-inline-start:3px solid var(--line)}
+.tl li{padding:4px 12px;font-size:14.5px}.tl li b{display:block;color:var(--deep);font-size:13.5px;font-weight:600}
+.pstep{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;padding:0;list-style:none}
+.pstep li{flex:1;min-width:130px;text-align:center;font-size:13.5px;padding:8px 6px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.pstep li.done{background:#e7f6ee;border-color:#9bd5b4;color:#065f46}
+.pstep li.cur{background:var(--soft);border-color:var(--orange);color:var(--deep);font-weight:700}
+.ped{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.councils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;margin-bottom:14px}
+.council{display:flex;flex-direction:column;gap:14px;background:linear-gradient(120deg,var(--deep),var(--navy));color:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 4px 14px rgba(1,75,170,.18)}
+.council.b{background:linear-gradient(120deg,#0a4fa0,var(--sky))}
+.council-top{display:flex;align-items:center;gap:14px}
+.council-ico{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.council-tx{flex:1;min-width:0}.council-k{font-size:12px;opacity:.78;letter-spacing:.2px}.council h3{margin:2px 0 0;font-size:19px;line-height:1.4;color:#fff}
+.council-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.cbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.1);border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;list-style:none}
+.cbtn.solid{max-width:380px;text-align:center;line-height:1.45;white-space:normal}.nw{white-space:nowrap}.cbtn::-webkit-details-marker{display:none}.cbtn:hover{background:rgba(255,255,255,.2)}.cbtn.solid{background:#fff;color:var(--navy);border-color:#fff}.cbtn.solid:hover{background:var(--soft)}
+.cdd{position:relative}.cdd[open] summary b{display:inline-block;transform:rotate(180deg)}
+.cdd-m{position:absolute;inset-inline-end:0;top:calc(100% + 6px);min-width:210px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(19,27,46,.2);padding:6px;z-index:20}
+.cdd-m a{white-space:nowrap;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.cdd-m a:hover{background:var(--soft);color:var(--navy)}.cdd-m a em{margin-inline-start:auto;font-style:normal;color:var(--mute)}
+@media(max-width:600px){.council{padding:14px}.council-act .cbtn{flex:1 1 100%;max-width:none;justify-content:center}.cdd{flex:1 1 100%}.cdd summary{justify-content:center;display:flex}.cdd-m{min-width:230px}}
+.wl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:2px 0 18px}
+.wl-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--deep),var(--navy));display:grid;place-items:center;font-size:28px;flex:none;box-shadow:0 4px 12px rgba(1,75,170,.28)}
+.wl-tx{flex:1;min-width:220px}.wl-k{color:var(--rust);font-weight:700;font-size:15px;line-height:1.4}
+.wl-h{margin:0;font-size:25px;line-height:1.45;color:var(--deep)}
+.wl-s{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:3px;color:var(--mute);font-size:15px}
+.wl-r{background:var(--soft);color:var(--navy);font-weight:700;border-radius:99px;padding:1px 14px;font-size:14px}
+.wl-d{margin-inline-start:auto;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 16px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.wl-av{width:50px;height:50px;font-size:24px}.wl-h{font-size:21px}.wl-d{margin-inline-start:0}}
+.hrc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--orange);border-radius:12px;padding:14px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(14,58,130,.06)}
+.hrc-ico{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.hrc-tx{flex:1;min-width:210px;line-height:1.55}.hrc-tx b{display:block;color:var(--deep);font-size:17px}.hrc-tx small{color:var(--mute);font-size:13.5px}
+.hrc-btn{background:var(--navy);color:#fff;border-radius:9px;padding:9px 20px;font-weight:700;text-decoration:none;white-space:nowrap}.hrc-btn:hover{filter:brightness(1.12)}
+@media(max-width:600px){.hrc-btn{width:100%;text-align:center}}
+.att{background:#f1f4fc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}.att .qa{margin-inline-start:8px}
+.pick label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#home"><img src="logo.gif" alt="شعار مدرسة تاونزة العلمية"><span>مدرسة تاونزة العلمية<small>المنصة الرقمية للخدمات</small></span></a>
+  <nav id="nav"></nav>
+</div></header>
+
+<main>
+<section id="home">
+  <div class="hero solo">
+    <div>
+      <span class="pill">المنصة الرقمية الموحدة - العام الدراسي 2026-2027</span>
+      <h1>مرحبًا بك في المنصة الرقمية لمدرسة تاونزة العلمية</h1>
+      <p>اختر الإدارة المعنية، وقدّم طلبك، وتابع حالته من مكان واحد: جاهز للاستلام، أو قيد التنفيذ، أو يحتاج مزيدًا من التفاصيل.</p>
+      <div class="row"><a class="btn ghost" href="#track">متابعة حالة طلباتي</a></div>
+    </div>
+  </div>
+  <div id="install" class="card inst" hidden><div><b>📲 ثبّت المنصة على هاتفك</b><div class="mute" id="instTxt">تُفتح كتطبيق من الشاشة الرئيسية، بسرعة ودون كتابة الرابط.</div></div><button class="btn" id="instBtn" type="button">تثبيت</button></div>
+  <details class="about" id="about">
+    <summary><span class="ab-ic" aria-hidden="true">💡</span><span>ما فكرة المنصة؟ تعرّف على خدماتها وطريقة استعمالها<small>اضغط هنا لعرض الشرح المبسّط</small></span></summary>
+    <div id="aboutBody"></div>
+  </details>
+  <h2>الإدارات والخدمات</h2>
+  <div class="dept-grid" id="deptCards"></div>
+  <h2>روابط المدرسة ومنصاتها</h2>
+  <div id="linkGroups"></div>
+</section>
+
+<section id="new" hidden>
+  <div id="fmHead"></div>
+  <div id="err" class="err" hidden></div>
+  <div class="card" id="fmCard"><form id="form" novalidate>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+    <div class="f" id="pickWrap"><label>نوع الخدمة</label><div class="pick" id="pick"></div></div>
+    <div class="two">
+      <div class="f"><label for="name">الاسم الكامل</label><select id="name" name="name" required></select><input id="name_o" placeholder="اكتب اسمك الكامل" hidden style="margin-top:6px"></div>
+      
+      <div class="f" id="fw_dept"><label for="sect">القسم أو المادة</label><input id="sect" name="dept" required placeholder="مثال: اللغة العربية"></div>
+      <div class="f" id="fw_title"><label for="title">عنوان الطلب</label><input id="title" name="title" required placeholder="مثال: اختبار الفصل الأول، 120 نسخة"></div>
+    </div>
+    <div class="f"><label style="color:var(--navy)" id="extraTitle">التفاصيل</label></div>
+    <div id="svcInfo" class="note" hidden style="margin-bottom:12px"></div>
+    <div class="two" id="extra"></div>
+    <div class="two">
+      <div class="f" id="fw_due"><label for="due">تاريخ التسليم المطلوب</label><input id="due" name="due" type="date" required></div>
+      <div class="f" id="fw_link"><label for="link">رابط الملفات (Google Drive أو غيره)</label><input id="link" name="link" type="url" placeholder="https://..."></div>
+      <div class="f" id="fw_file" hidden><label for="pfile" id="pfileLbl">أو أرفق الملف نفسه (PDF أو Word أو صورة، حتى 10 ميغابايت)</label><input id="pfile" type="file" accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp"><div class="mute" id="pfileHint" style="margin-top:4px">أرسل الرابط أو الملف (واحدًا منهما على الأقل).</div></div>
+    </div>
+    <div class="f"><label for="notes">ملاحظات إضافية (اختياري)</label><textarea id="notes" name="notes"></textarea></div>
+    <button class="btn" id="send" type="submit">إرسال الطلب</button>
+  </form>
+  <div id="done" class="ok" hidden></div></div>
+</section>
+
+<section id="card" hidden>
+  <div class="hero cmp"><div><span class="pill">🛑 نظام Stop Card</span><h1>بطاقة فليغيره</h1>
+    <p>ملاحظة بنّاءة تُوجَّه إلى من تختارهم من أعضاء المجلس التنفيذي، ويتولى كل منهم الإجابة عنها. الموسم الدراسي 2026/2027.</p></div>
+    <aside class="quick"><b>مبادئ النظام</b><ol class="steps">
+      <li>عدم التشكيك في النوايا والتركيز على الفعل.</li>
+      <li>البطاقة ملاحظة وليست حكمًا.</li>
+      <li>ملاحظة السلوك دون ذكر اسم الشخص.</li>
+      <li>يحتكم الجميع إلى الحق ولا يحتكم الحق إلى أحد.</li></ol></aside></div>
+  <details class="card cd" style="margin-bottom:14px"><summary><b>ما هو نظام Stop Card؟ أهدافه وأخلاقيات الملاحِظ والملاحَظ له</b></summary>
+    <p>هو نظام يحدد مواطن الخلل في أي مؤسسة، وهو إحدى الآليات المعتمدة في النسق المفتوح ضمن نظام المعلومات، ويقوم على أهم عامل وهو تقبّل أعضاء المؤسسة للنقد.</p>
+    <h4>أهداف النظام</h4><ol>
+      <li>التطوير والتحسين الفردي والجماعي دون التدخل الخارجي.</li>
+      <li>تنمية روح النقد وآدابها والتدرب على تقبل النقد.</li>
+      <li>ترصيص الجماعة وتمتين العلاقات: «إذا زادت الألفة زالت الكلفة».</li>
+      <li>تطوير الذات والعمل على تصحيح ما بالأنفس.</li>
+      <li>قياس مستوى التحسن وتفادي الوقوع في نفس الأخطاء.</li></ol>
+    <h4>أخلاق الملاحِظ</h4><ul>
+      <li>إخلاص النية لله.</li>
+      <li>يحترم أخلاق الحوار، ويوظف عبارات وألفاظًا لينة وواضحة.</li>
+      <li>يبتعد عن سوء الظن، وعن التعميم والأحكام المسبقة ما استطاع إلى ذلك سبيلًا.</li>
+      <li>يقصد من نقده النفع والتصويب لا الضر والتجريح.</li>
+      <li>أنا أنقد الفعل لا أنقد الشخص.</li></ul>
+    <h4>أخلاق الملاحَظ له</h4><ul>
+      <li>استجلاء سلبياته ونقاط ضعفه أكثر من حرصه على إبراز إيجابياته ومحاسنه.</li>
+      <li>يتعلم السماع إلى من ينقده دون تعصب أو تشنج.</li>
+      <li>يعلم أن كل ملاحظة قيلت عنه هي فرصة للسمو لا تعوّض، وهبة من السماء لا تشترى بمال الدنيا كلها.</li>
+      <li>تقبل النقد والاعتراف بالخطأ.</li></ul>
+    <p><b>«لا خير فيكم إن لم تقولوها، ولا خير فينا إن لم نقبلها»</b></p></details>
+  <div class="card">
+    <p class="mute" style="margin-top:0">في حال الصيانة: املأ <a href="#mt">طلب الصيانة</a> بدل البطاقة.</p>
+    <div id="cerr" class="err" hidden></div>
+    <form id="cform" novalidate>
+      <div class="f"><label for="cname">الاسم الكامل</label><select id="cname" required></select><input id="cname_o" placeholder="اكتب اسمك الكامل" hidden style="margin-top:6px"></div>
+      <div class="f"><label>إلى من توجّه البطاقة؟ (يمكنك اختيار أكثر من عضو)</label><div class="rcs" id="croles"></div></div>
+      <div class="f"><label for="cbody">الملاحظة (صف الفعل أو الموقف دون ذكر اسم أحد)</label><textarea id="cbody" required minlength="5" maxlength="2000"></textarea></div>
+      <div class="f"><label for="csug">اقتراحك للتحسين (اختياري)</label><textarea id="csug" maxlength="1000"></textarea></div>
+      <div class="f"><label class="chk"><input type="checkbox" id="cack" required><span>ألتزم بمبادئ نظام Stop Card: ملاحظة لا حكم، وفعلٌ لا شخص، دون ذكر أسماء.</span></label></div>
+      <button class="btn" id="csend" type="submit">إرسال البطاقة</button>
+    </form>
+    <div id="cdone" class="ok" hidden></div>
+  </div>
+</section>
+
+<section id="track" hidden>
+  <h2 style="margin-top:0">طلباتي</h2>
+  <div id="mine"></div>
+  <h2>بطاقاتي (Stop Card)</h2>
+  <div id="mycards"></div>
+  <h2>ابحث برقم الطلب</h2>
+  <div class="row"><input id="q" placeholder="TWZ-2026-AB12" aria-label="رقم الطلب" dir="ltr"><button class="btn" id="qbtn">عرض الحالة</button></div>
+  <div id="qres" style="margin-top:12px"></div>
+</section>
+
+<section id="admin" hidden></section>
+<div id="pres" hidden></div>
+</main>
+<footer><img src="logo.gif" alt="" height="56"><div>مدرسة تاونزة العلمية - المنصة الرقمية للخدمات</div><div class="flinks" id="flinks"></div>
+<div style="margin-top:6px"><a href="#admin" style="color:var(--mute)">دخول المسؤولين</a> · <a href="#" id="mdwho" style="color:var(--mute)" hidden>اختيار الاسم</a> · <a href="#" id="mdout" style="color:var(--mute)">إنهاء جلسة الموظف</a></div></footer>
+
+<script>
+/* ضع هنا بيانات مشروعك من Supabase: Project Settings ثم API */
+const SB_URL = "https://vzvkpobtsvofizagiraa.supabase.co";
+const SB_KEY = "sb_publishable_H7POoqOnaMziz9IZFMt0fQ_2f0SzbgJ";
+const CONFIGURED = !/YOUR-/.test(SB_URL + SB_KEY);
+const isJwt = t => /^eyJ/.test(t || "");
+function hdr(extra, token){
+  const h = Object.assign({apikey: SB_KEY, "Content-Type": "application/json"}, extra || {});
+  const t = token || (isJwt(SB_KEY) ? SB_KEY : "");
+  if (t) h.Authorization = "Bearer " + t;
+  return h;
+}
+async function sb(path, o){
+  o = o || {};
+  const r = await fetch(SB_URL + path, {method:o.method || "GET", headers:hdr(o.headers, o.token), body:o.body});
+  const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch {}
+  if (!r.ok) throw Object.assign(new Error((j && (j.message || j.msg || j.error_description)) || r.status), {status:r.status, data:j});
+  return j;
+}
+/* بوابة المدرسة: رمز واحد يدخل به الموظفون، والجلسة نفسها تخدم media.html */
+const MDT = () => { try { return sessionStorage.getItem("md_tok") || ""; } catch { return ""; } };
+function setMdt(t){ try { t ? sessionStorage.setItem("md_tok", t) : sessionStorage.removeItem("md_tok"); } catch {} }
+const needGate = () => !MDT() && !sessionStorage.getItem("twz_tok") && location.hash.slice(1) !== "admin";
+async function school(name, args){
+  try { return await sb("/rest/v1/rpc/" + name, {method:"POST", body:JSON.stringify(Object.assign({p_token: MDT()}, args || {}))}); }
+  catch (x) { if (/انتهت الجلسة/.test(x.message || "")) { setMdt(""); showGate("انتهت جلستك، أعد إدخال رمز المدرسة."); } throw x; }
+}
+function showGate(note){
+  if (document.getElementById("gate")) { if (note) { const e = document.getElementById("gerr"); e.textContent = note; e.hidden = false; } return; }
+  const g = document.createElement("div"); g.id = "gate";
+  g.style.cssText = "position:fixed;inset:0;z-index:9999;background:var(--bg,#f4f7fc);display:grid;place-items:center;padding:16px;overflow:auto";
+  g.innerHTML = `<form id="gf" class="card" style="max-width:420px;width:100%"><h2 style="margin:0 0 6px">مدرسة تاونزة العلمية</h2>
+    <p class="mute" style="margin:0 0 12px">هذه المنصة للعاملين في المدرسة. أدخل رمز المدرسة الذي سلّمته لك الإدارة.</p>
+    <label>رمز المدرسة<input id="gcode" type="password" dir="ltr" autocomplete="off" required style="width:100%"></label>
+    <div id="gerr" class="err" role="alert" ${note ? "" : "hidden"} style="margin:8px 0">${note ? note : ""}</div>
+    <button class="btn" id="gbtn" type="submit" style="margin-top:10px">دخول</button>
+    <p class="mute" style="margin:14px 0 0;font-size:14px">نسيت الرمز؟ تواصل مع إدارة المدرسة. · <a href="#admin" id="gadm">دخول المسؤولين</a></p></form>`;
+  document.body.appendChild(g);
+  document.getElementById("gadm").onclick = () => { g.remove(); };
+  document.getElementById("gf").onsubmit = async e => {
+    e.preventDefault();
+    const b = document.getElementById("gbtn"), er = document.getElementById("gerr"); b.disabled = true; er.hidden = true;
+    try {
+      const r = await sb("/rest/v1/rpc/md_login", {method:"POST", body:JSON.stringify({p_code:document.getElementById("gcode").value})});
+      if (r && r.ok) { setMdt(r.token); g.remove(); let nx = ""; try { nx = sessionStorage.getItem("md_next") || ""; sessionStorage.removeItem("md_next"); } catch {} if (nx === "media.html") { location.href = nx; return; } route(); return; }
+      er.textContent = r && r.locked ? "محاولات خاطئة كثيرة. انتظر عشر دقائق ثم حاول مجددًا." : r && r.unset ? "لم يُضبط رمز المدرسة بعد. تواصل مع الإدارة." : "رمز المدرسة غير صحيح.";
+    } catch (x) { er.textContent = "تعذّر الاتصال. تحقق من الشبكة وأعد المحاولة."; }
+    er.hidden = false; b.disabled = false;
+  };
+  document.getElementById("gcode").focus();
+}
+document.addEventListener("click", e => { if (e.target && e.target.id === "mdout") { e.preventDefault(); setMdt(""); setWho(""); location.hash = ""; location.reload(); } });
+/* هوية الموظف: يختار اسمه مرة واحدة فيُملأ تلقائيًا في كل النماذج، وتُشارَك مع media.html */
+const WHO = () => { try { return sessionStorage.getItem("md_who") || ""; } catch { return ""; } };
+const WHON = () => { try { return sessionStorage.getItem("md_who_name") || ""; } catch { return ""; } };
+function setWho(id, name){ try { if (id) { sessionStorage.setItem("md_who", id); sessionStorage.setItem("md_who_name", name || ""); sessionStorage.removeItem("md_who_skip"); } else { ["md_who", "md_who_name", "md_who_skip"].forEach(k => sessionStorage.removeItem(k)); } } catch {} }
+function applyWho(sel){
+  const n = WHON(); if (!sel || !n) return;
+  if (![...sel.options].some(o => o.value === n)) { const o = document.createElement("option"); o.textContent = n; sel.insertBefore(o, sel.options[1] || null); }
+  sel.value = n; sel.dispatchEvent(new Event("change", {bubbles:true}));
+}
+function refreshWho(){
+  ["#name", "#cname"].forEach(id => applyWho(document.querySelector(id)));
+  const a = document.getElementById("mdwho"); if (a) { a.hidden = !MDT(); a.textContent = WHON() ? "تغيير الاسم (" + WHON() + ")" : "اختيار الاسم"; }
+}
+async function askWho(){
+  if (document.getElementById("whogate")) return;
+  const g = document.createElement("div"); g.id = "whogate";
+  g.style.cssText = "position:fixed;inset:0;z-index:9998;background:var(--bg,#f4f7fc);display:grid;place-items:center;padding:16px;overflow:auto";
+  g.innerHTML = `<div class="card" style="max-width:520px;width:100%"><h2 style="margin:0 0 6px">من أنت؟</h2>
+    <p class="mute" style="margin:0 0 10px">اختر اسمك مرة واحدة، فيُملأ تلقائيًا في كل النماذج.</p>
+    <input id="wq" type="search" placeholder="ابحث عن اسمك…" autocomplete="off" style="width:100%;margin-bottom:8px">
+    <div id="wl" style="max-height:48vh;overflow:auto"><p class="mute">جارٍ التحميل…</p></div>
+    <p class="mute" style="margin:10px 0 0;font-size:14px"><a href="#" id="wskip">اسمي غير مدرج في القائمة / تخطي</a></p></div>`;
+  document.body.appendChild(g);
+  let rows = [];
+  try { rows = await school("md_staff_list", {}) || []; } catch { g.remove(); return; }
+  const draw = q => { document.getElementById("wl").innerHTML = rows.filter(r => !q || (r.full_name + " " + (r.title || "")).includes(q)).map(r => `<button type="button" class="btn" data-wid="${esc(r.id)}" data-wn="${esc(r.full_name)}" style="display:block;width:100%;text-align:start;margin:4px 0;background:#fff;color:inherit;border:1px solid var(--line,#d6e0f0)"><b>${esc(r.full_name)}</b><br><small>${esc(r.title || "")}</small></button>`).join("") || "<p class='mute'>لا نتائج.</p>"; };
+  draw("");
+  document.getElementById("wq").oninput = e => draw(e.target.value.trim());
+  document.getElementById("wl").onclick = e => { const b = e.target.closest("[data-wid]"); if (b) { setWho(b.dataset.wid, b.dataset.wn); g.remove(); refreshWho(); route(); } };
+  document.getElementById("wskip").onclick = e => { e.preventDefault(); try { sessionStorage.setItem("md_who_skip", "1"); } catch {} g.remove(); route(); };
+}
+document.addEventListener("click", e => { if (e.target && e.target.id === "mdwho") { e.preventDefault(); setWho(""); askWho(); } });
+
+
+
+const ST = {
+  new:   ["تم الاستلام", "#475569"],
+  replied: ["تم إرسال المعلومات - بانتظار المراجعة", "#0f766e"],
+  prog:  ["قيد التنفيذ", "#1d4ed8"],
+  info:  ["بانتظار مزيد من التفاصيل", "#b45309"],
+  ready: ["جاهز للاستلام", "#047857"],
+  done:  ["تم التسليم", "#334155"],
+  buy:   ["بانتظار الاقتناء", "#7c3aed"],
+  off:   ["ملغى", "#b91c1c"]
+};
+const DOCS = ["شهادة العمل","كشف الأجرة","كشف كل أجور فترة التصريح (RELEVE DES EMOLUMENTS)","كشف العمل والأجرة (ATS)","طلب منح عائلية","طلب تفعيل/استخراج بطاقة الشفاء","تصريح بإستئناف أو عدم إستئناف العمل","نموذج طلب تكوين","شهادة حسن السيرة","وصل خدمات طبية - تعاضدية البنائين","وصل استفادة - الفرابي للنظارات الطبية","سند التكفل بالعلاج - مصحة القصور","نموذج طلب استقالة"];
+/* الإدارات: لإضافة إدارة جديدة أضف عنصرًا هنا وخدماتها في SV، ثم أضف رمزها في قيود dept بملف SQL */
+const DEPTS = {
+  md: {n:"الإعلام والتسويق", s:"الإعلام والتسويق", i:"📣", col:"#c93b08", deep:"#8f2a05", soft:"#ffece4", glow:"rgba(1,156,226,.5)", c:"rust", d:"طباعة الأوراق والتصاميم الجرافيكية وتغطية الأحداث بالصور والفيديو.", svc:["print","design","cover"],
+    h1:"بوابة خدمات الإعلام والتسويق",
+    p:"اطلب طباعة الأوراق، أو تصميم الملصقات والمطويات والشهادات، أو تغطية فعالية بالصور والفيديو، وتابع حالة طلبك حتى الجاهزية.",
+    aside:`<span class="open" id="openNow">...</span><b>مكتب الاستقبال</b>
+      <p>يستقبل الفريق طلبات الطباعة والتصميم والتغطية الإعلامية.</p>
+      <div style="color:#d3e0fa;font-size:15px">أوقات العمل: السبت إلى الخميس، 08:00 - 13:00</div>
+      <div style="color:#d3e0fa;font-size:15px;margin-top:4px">استقبال المكتب يوميًا: 09:30 - 10:00 و11:20 - 11:40</div>`},
+  it: {n:"تقنية المعلومات", s:"تقنية المعلومات", i:"💻", col:"#0071bb", deep:"#014baa", soft:"#e3f1fb", c:"", d:"الأعطال التقنية وطلبات التكوين وشراء العتاد التقني.", svc:["fix","train","gear"],
+    h1:"بوابة خدمات تقنية المعلومات",
+    p:"أبلغ عن خلل تقني، أو اطلب تكوينًا، أو شراء عتاد تقني، وتابع حالة طلبك حتى الجاهزية.",
+    aside:`<span class="open" id="openNow">...</span><b>مكتب الاستجابة السريعة</b>
+      <p>فريق القسم جاهز لاستقبال طلبات الأعطال التقنية والتكوين وشراء العتاد.</p>
+      <div style="color:#d3e0fa;font-size:15px">أوقات العمل: السبت إلى الخميس، 08:00 - 13:00</div>
+      <div style="color:#d3e0fa;font-size:15px;margin-top:4px">استقبال المكتب يوميًا: 09:30 - 10:00 و11:20 - 11:40</div>`},
+  hr: {n:"الموارد البشرية", s:"الموارد البشرية", i:"👥", col:"#2b2e73", deep:"#1a1c4a", soft:"#e8e9f7", c:"rust", d:"طلب الوثائق الإدارية: شهادة العمل، كشف الأجرة، كشف ATS، بطاقة الشفاء وغيرها.", svc:["doc"],
+    h1:"بوابة خدمات الموارد البشرية",
+    p:"آلية رقمية موحدة ورسمية لطلب الوثائق الإدارية، تضمن التنظيم والشفافية وسرعة الاستجابة وحفظ الحقوق.",
+    aside:`<b>خطوات طلب الوثيقة</b><ol class="steps">
+      <li>حدّد الوثيقة التي تحتاجها، ثم أرسل الطلب.</li>
+      <li>انتظر المعالجة: تُعالج الموارد البشرية الطلب خلال 24 ساعة عمل، وقد تستغرق بعض الطلبات وقتًا إضافيًا.</li>
+      <li>إشعار الجاهزية: ستبلغك الموارد البشرية عند جاهزية الوثيقة (يظهر الإشعار في «طلباتي»)، وتوجّهك إلى مكتب الاستقبال لاستلامها.</li>
+      <li>أكّد الاستلام: وقّع في سجل الاستلام بمكتب الاستقبال.</li></ol>
+      <p style="font-size:14px;color:#d3e0fa">قد تتطلب بعض الطلبات تواصلًا معك أو حضورك إلى مكتب الموارد البشرية لاستكمال الإجراءات أو التوضيح. وإن طلبت الإدارة معلومات إضافية فستجد طلبها في «طلباتي» وتردّ عليه من هناك.</p>`},
+  mt: {n:"الصيانة", s:"الصيانة", i:"🔧", col:"#a8531a", deep:"#7a3510", soft:"#fdeedd", glow:"rgba(1,156,226,.45)", c:"", d:"طلبات صيانة القاعات والمرافق والتجهيزات، مع تتبع الحالة حتى التنفيذ.", svc:["maint"],
+    h1:"بوابة طلبات الصيانة 2026/2027",
+    p:"قدّم طلب الصيانة الخاص بقسمك أو قاعتك أو المكان المعني، وتابع حالته حتى التنفيذ.",
+    aside:`<b>معلومات مهمة عن الآجال</b><ol class="steps">
+      <li>أجل تنفيذ طلب الصيانة 5 أيام في حالته العادية.</li>
+      <li>15 يومًا للطلب الذي يحتاج إلى اقتناء، لأن طلبات الاقتناء تُقدَّم إلى المالية مرة في الأسبوع وتُحضَر في الأسبوع الموالي، فيتعطل الطلب حتى يتم الاقتناء.</li>
+      <li>يُجاب عن كل طلب اقتناء بالموافقة أو الرفض أو التأجيل حسب قدرات المؤسسة، من المقتصد أو المالية في الحالات العادية، ومن المدير في الاقتناءات الكبرى.</li></ol>`}
+};
+/* الخدمات: f = الحقول [الاسم، العنوان، النوع، الخيارات، إجباري] ؛ selo = قائمة مع خيار «أخرى» */
+const SV = {
+  print: {dept:"md", file:1, t:"طباعة وتصوير", info:"مسار طلب الطباعة: يصل طلبك أولًا إلى المدير البيداغوجي ليراجعه أو يطلب منك تعديله، ثم يحوّله إلى الإعلام للطباعة، وتؤكد استلامه من مكتب الإعلام. وسترى كل خطوة بتاريخها وساعتها في «طلباتي».", i:"🖨️", tag:"طباعة داخلية", c:"", d:"إعداد وسحب الاختبارات والفروض وأوراق العمل وشهادات النتائج، مع خيارات التغليف والتدبيس.",
+    ch:["الاختبارات والفروض","أوراق العمل والبطاقات","سحب ملوّن","تغليف وتدبيس"], f:[
+    ["copies","عدد النسخ","number"],["size","المقاس","select",["A4","A3","A5"]],
+    ["color","اللون","select",["أبيض وأسود","ملوّن"]],["sides","الوجه","select",["وجه واحد","وجهان"]],
+    ["finish","التدبيس أو التغليف","select",["بدون","تدبيس","تغليف","تجليد"]]]},
+  design: {dept:"md", t:"تصميم", i:"🎨", tag:"تصاميم بهوية المدرسة", c:"rust", d:"تصميم الملصقات والمطويات والبطاقات وشهادات التميز والتقدير والعروض التقديمية.",
+    ch:["شهادات التميز والتقدير","ملصقات وبوسترات","مطويات وبطاقات","عروض تقديمية"], f:[
+    ["kind","نوع التصميم","select",["شهادة","ملصق","مطوية","بطاقة","مجلة","عرض تقديمي","أخرى"]],
+    ["dims","المقاس المطلوب","text"],["content","النص المطلوب إدراجه","area"]]},
+  cover: {dept:"md", t:"تغطية الأحداث", i:"📷", tag:"صور وفيديو", c:"", d:"تصوير وتوثيق الأنشطة والمسابقات والاحتفالات والرحلات وحفظها في الأرشيف.",
+    ch:["الأنشطة والمسابقات","الاحتفالات","الرحلات والمعارض","توثيق أرشيفي"], f:[
+    ["event","اسم الفعالية","text"],["edate","تاريخ الفعالية","date"],["etime","الوقت","text"],
+    ["place","المكان","text"],["ckind","نوع التغطية","select",["تصوير فوتوغرافي","فيديو","الاثنان"]]]},
+  fix: {dept:"it", t:"خلل تقني", i:"🛠️", tag:"دعم تقني ميداني", c:"", d:"أبلغ عن أي خلل تقني في الحواسيب أو الطابعات أو أجهزة العرض أو السبورات الذكية أو الشبكة.",
+    ch:["الحواسيب","الطابعات","أجهزة العرض","الشبكة والإنترنت"], f:[
+    ["device","الجهاز","select",["حاسوب","طابعة","جهاز عرض","سبورة ذكية","شبكة أو إنترنت","أخرى"]],
+    ["room","القاعة أو المكان","text"],["problem","وصف العطل","area"],
+    ["urgency","الاستعجال","select",["عادي","عاجل","الجهاز متوقف عن العمل"]]]},
+  train: {dept:"it", t:"طلب تكوين", i:"🎓", tag:"تكوين تقني", c:"rust", d:"اطلب تكوينًا في الأدوات الرقمية والبرامج لك أو لفريق عملك.",
+    ch:["الأدوات الرقمية","البرامج المكتبية","التعليم الرقمي","فئات الطاقم"], f:[
+    ["topic","موضوع التكوين المطلوب","text",null,1],
+    ["audience","الفئة المستهدفة","selo",["أساتذة","إداريون","تلاميذ","الجميع"],1],
+    ["count","العدد التقريبي للمشاركين","number"],
+    ["when","التاريخ أو الفترة المقترحة","text"]]},
+  gear: {dept:"it", t:"شراء عتاد تقني", i:"🛒", tag:"اقتناء عتاد", c:"", d:"اطلب اقتناء عتاد تقني مع تحديد الكمية وسبب الحاجة.",
+    ch:["حواسيب وملحقات","طابعات وحبر","أجهزة عرض","معدات الشبكة"], f:[
+    ["item","العتاد المطلوب","text",null,1],
+    ["qty","الكمية","number",null,1],
+    ["place","القسم أو المكان المستفيد","text",null,1],
+    ["reason","سبب الحاجة والاستخدام","area",null,1],
+    ["urgency","الاستعجال","select",["عادي","عاجل"],1]]},
+  doc: {dept:"hr", t:"طلب وثيقة إدارية", i:"📄", tag:"وثائق إدارية", c:"rust", d:"اطلب شهادة العمل أو كشف الأجرة أو غيرها من الوثائق الإدارية، وتابع حالتها حتى الاستلام.",
+    ch:["شهادة العمل","كشف الأجرة","كشف العمل والأجرة (ATS)","بطاقة الشفاء"],
+    hideTitle:true, hideDept:true, noDue:true, titleFrom:"docname", f:[
+    ["job","اسم الوظيفة","text",null,1],
+    ["stage","الطور / مجال العمل","selo",["تحضيري","ابتدائي","متوسط","ثانوي","إدارة","خدمات"],1],
+    ["docname","اسم الوثيقة المطلوبة","selo",DOCS,1],
+    ["purpose","الغرض من الوثيقة المطلوبة","selo",["غرض إداري/سكن","غرض طبي","غرض بنكي","غرض اجتماعي (CNAS / تعويضات)","غرض تأشيرة/سفر","غرض مهني داخلي","غرض توظيف خارجي"],1]]},
+  maint: {dept:"mt", t:"طلب صيانة", i:"🔧", tag:"صيانة المرافق", c:"", d:"اطلب إصلاح أو صيانة في قسمك أو قاعتك أو أي مكان في المؤسسة، وحدّد أولوية الطلب.",
+    ch:["القاعات والأقسام","التجهيزات","الأولوية A / B / C","متابعة حتى التنفيذ"],
+    hideTitle:true, hideDept:true, noDue:true, file:1, photo:1, titleFrom:"kind", f:[
+    ["place","القسم أو القاعة أو المكان","text",null,1],
+    ["kind","نوع الطلب","text",null,1],
+    ["prio","الأولوية","select",["A","B","C"],1],
+    ["sugg","مقترحات حول طلب الصيانة (إن وجدت)","area"]]}
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+const isDept = h => Object.prototype.hasOwnProperty.call(DEPTS, h);
+
+/* التنقل */
+$("#nav").innerHTML = `<a href="#home" data-v="home">الرئيسية</a>` +
+  Object.entries(DEPTS).map(([k,D]) => `<a class="dp" href="${k === 'md' ? 'media.html' : '#' + k}" data-v="${k}" style="--c:${D.col};--cs:${D.soft}">${D.i} ${D.s}</a>`).join("") +
+  `<a class="dp" href="#card" data-v="card" style="--c:#c93b08;--cs:#ffece4">🛑 بطاقة فليغيره</a>` +
+  `<a href="#track" data-v="track">طلباتي</a>`;
+$("#nav").addEventListener("click", e => {   // الضغط على زر الإدارة نفسها يفتح نموذجًا جديدًا بعد الإرسال
+  const a = e.target.closest("a");
+  if (a && a.getAttribute("href") === location.hash) { if (!$("#done").hidden) CUR = null; route(); }
+});
+let WANT_TAB = "";
+const CARD_THEME = {col:"#c93b08", deep:"#014baa", soft:"#ffece4", glow:"rgba(0,0,0,0)"};
+function route(){
+  if (needGate()) { showGate(); return; }
+  if (MDT() && !WHO() && !sessionStorage.getItem("md_who_skip") && !sessionStorage.getItem("twz_tok")) askWho();
+  refreshWho();
+  let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
+  if (h === "md") { location.replace("media.html"); return; }
+  if (h === "admin-cards") { WANT_TAB = "cards"; h = "admin"; }   // رابط الإشعار يفتح تبويب البطاقات
+  const d = isDept(h);
+  document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== (d ? "new" : h));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === h));
+  const act = document.querySelector("#nav a.on"); if (act && act.scrollIntoView) act.scrollIntoView({inline:"center", block:"nearest"});
+  const R = document.documentElement.style, D = d ? DEPTS[h] : (h === "card" ? CARD_THEME : null);
+  if (D) { R.setProperty("--navy", D.col); R.setProperty("--deep", D.deep); R.setProperty("--soft", D.soft); R.setProperty("--glow", D.glow || "rgba(244,76,16,.55)"); }
+  else ["--navy","--deep","--soft","--glow"].forEach(v => R.removeProperty(v));
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = D ? D.col : "#014baa";
+  if (!d && !$("#done").hidden) CUR = null;
+  if (d) renderDept(h);
+  if (h === "track") { renderMine(); renderMyCards(); }
+  if (h === "admin") renderAdmin();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+/* الرئيسية: بطاقات الإدارات */
+$("#deptCards").innerHTML = Object.entries(DEPTS).map(([k,D]) =>
+  `<a class="dept" href="${k === 'md' ? 'media.html' : '#' + k}" style="--c:${D.col};--cs:${D.soft}"><span class="big" style="font-size:30px" aria-hidden="true">${D.i}</span><h3>${D.n}</h3><p>${D.d}</p><span class="go">الدخول إلى الإدارة</span></a>`).join("");
+$("#deptCards").insertAdjacentHTML("beforeend", `<a class="dept" href="#card" style="--c:#c93b08;--cs:#ffece4"><span class="big" style="font-size:30px" aria-hidden="true">🛑</span><h3>بطاقة فليغيره</h3><p>نظام Stop Card: ملاحظة بنّاءة تصل إلى أعضاء المجلس التنفيذي ويُجاب عنها.</p><span class="go">اكتب بطاقة</span></a>`);
+
+/* صفحة الإدارة = نموذجها مباشرة */
+let CUR = null;
+function renderDept(k){
+  const D = DEPTS[k];
+  $("#fmHead").innerHTML = `<div class="hero cmp"><div><span class="pill">${D.i} ${D.n}</span><h1>${D.h1}</h1><p>${D.p}</p></div><aside class="quick">${D.aside}</aside></div>`;
+  if (CUR !== k) {
+    $("#form").reset(); $("#form").hidden = false; $("#done").hidden = true; $("#err").hidden = true;
+    $("#pick").innerHTML = D.svc.map((x,n) => `<label><input type="radio" name="service" value="${x}" ${n ? "" : "checked"}>${SV[x].i} ${SV[x].t}</label>`).join("");
+    $("#pickWrap").hidden = D.svc.length < 2;
+    CUR = k; renderExtra();
+  }
+  const o = $("#openNow");
+  if (o) { const d = new Date(), m = d.getHours()*60 + d.getMinutes(), on = d.getDay() !== 5 && ((m >= 570 && m < 600) || (m >= 680 && m < 700));
+    o.textContent = on ? "المكتب يستقبل الآن" : "خارج أوقات الاستقبال"; o.classList.toggle("shut", !on); }
+}
+
+/* روابط المدرسة ومنصاتها: عدّل هذه القائمة لإضافة رابط أو تغييره */
+const LINKS = [
+  {g:"قنوات المدرسة", items:[
+    {t:"الموقع الرسمي للمدرسة", i:"🌐", u:"http://tawenza-school.org/"},
+    {t:"قناة المدرسة على تيليغرام", i:"✈️", u:"https://t.me/tawenzaschool"}]},
+  {g:"المنصات البيداغوجية", items:[
+    {t:"منصة الأستاذ البيداغوجية", d:"نسخة الويب", i:"👨‍🏫", u:"https://ichraf-education.com/prof/"},
+    {t:"منصة الإشراف الأبوي", d:"نسخة الويب", i:"👪", u:"https://ichraf-education.com/parent/"}]},
+  {g:"أدوات المؤسسة", items:[
+    {t:"رزنامة المواعيد لمختلف الفعاليات", d:"جدول Google", i:"📅", u:"https://docs.google.com/spreadsheets/d/1O3Q2BVWYulZOXzO_cXd6XdDINTWPFXpsMHa5s0UZIuw/edit?gid=1821854798#gid=1821854798"}]}
+];
+$("#linkGroups").innerHTML = LINKS.map(g => `<div class="lkh">${g.g}</div><div class="links">${g.items.map(l =>
+  `<a class="lk" href="${l.u}" target="_blank" rel="noopener noreferrer"><span class="ic" aria-hidden="true">${l.i}</span><span><b>${l.t}</b><small>${l.d ? l.d + " - " : ""}${new URL(l.u).host}</small></span></a>`).join("")}</div>`).join("");
+$("#flinks").innerHTML = LINKS.flatMap(g => g.items).map(l => `<a href="${l.u}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join("");
+
+/* قائمة الموظفين (من استبيان الموارد البشرية): عدّلها لإضافة اسم أو حذفه */
+const STAFF = ["أبانو عائشة بنت محمد", "أوجانه بابا بن علي", "إبن صالح إبراهيم بن محمد", "احماني ياسين بن باله", "احماني يونس بن باله", "الحاج عشور عيسى بن الحاج", "الحاج مسعود نور الدين بن يوسف", "الحاج موسى لقمان بن حمو", "الشيخ دحمان رمضان بن إبراهيم", "باباعمي صالح بن عيسى", "بابكر مختار بن إبراهيم", "باحريز عيسى البشير بن عمر", "باسعيد والحاج خضير بن بكير", "بافلح عيسى بن باحمد", "باكلي احمد ياسين بن ابراهيم", "باموسى موسى بن ابراهيم", "بكوش آدم أبو بكر بن سعيد", "بليدي بوكامل أمين بن كمال", "بن سعدون نسيمة بنت محمد", "بن عبد الله لخضر بن إبراهيم", "بوسريح فاتح بن موسى", "بوشلاغم داود بن يوسف", "تفارت ياسين بن يحي", "ثمينة يحي بن عبد العزيز", "حراث سارة بنت حمو", "حمادة حسن بن بشير", "خرازي أبي بكر الصديق بن أحمد", "دادة الحاج عمر بن عبد الله", "دادي حمو سليمان بن محمّد", "دودو بشير بن إبراهيم بن داود", "دودو عمر بن باحمد", "رويجي صبرينة بنت محمد", "سليمان بوعصبانة ياسين بن قاسم", "شرع الله عمر بن علي", "شعلان أسامة بن بالحاج", "صدقي عبد الله بن بكير", "طلاي يحي بن مصطفى", "عاقب نسرين بنت عمر", "عباس بالحاج بن عيسى", "عباس محمد بن داود", "عبد الجبار الحاج امحمد بن مختار", "عشو رستم بن عيسى", "فرطاس محمد صالح بن حمو", "قريشي أحلام بنت قريشي", "كعبوش عقيلة بنت باحمد", "كوزي عائشة بنت بنت أحمد", "كوزي حسان بن مصطفى", "كومني محمد بن صالح", "بامون لمين بن مصطفى", "مرابط عزيزة بنت فريد محمد", "مسن يمينة بنت محمد", "بوراس منير بن داود", "منصوري لحسن بن بكير", "نجار زكرياء بن مصطفى", "نعلوفي سعيد بن عيسى", "هرادة نانة بنت أمحمد", "عشو أسمهان بنت بكير", "بن الناصر عائشة بنت صالح", "داودي بكير بن قاسم", "قارة عبد الله طه ياسين بن صالح", "يعقوب موسى بن محمد"];
+function initNameSelect(selId, othId, formSel){
+  const sel = $(selId), oth = $(othId);
+  sel.innerHTML = `<option value="">اختر اسمك من القائمة...</option>` + [...STAFF].sort((a,b) => a.localeCompare(b, "ar")).map(n => `<option>${esc(n)}</option>`).join("") + `<option value="__other">اسمي غير مدرج في القائمة</option>`;
+  const sync = () => { const on = sel.value === "__other"; oth.hidden = !on; oth.required = on; };
+  sel.addEventListener("change", sync);
+  $(formSel).addEventListener("reset", () => setTimeout(() => { applyWho(sel); sync(); }));
+  applyWho(sel);
+}
+initNameSelect("#name", "#name_o", "#form"); initNameSelect("#cname", "#cname_o", "#cform");
+const cardName = () => $("#cname").value === "__other" ? $("#cname_o").value.trim() : $("#cname").value;
+const nameVal = () => $("#name").value === "__other" ? $("#name_o").value.trim() : $("#name").value;
+
+/* شرح المنصة في الرئيسية */
+const EXPLAIN = {
+  print:"تحتاج نسخًا من اختبار أو ورقة عمل أو شهادة؟ حدّد عدد النسخ والمقاس واللون والتدبيس. يمرّ الطلب أولًا على المدير البيداغوجي ليعدّله أو يطلب منك تعديله، ثم يطبعه الإعلام وتؤكد استلامه من مكتب الإعلام.",
+  design:"تريد ملصقًا أو مطوية أو بطاقة أو شهادة تقدير أو عرضًا تقديميًا بهوية المدرسة؟ اشرح المطلوب واكتب النص المراد إدراجه.",
+  cover:"عندك فعالية أو نشاط أو رحلة تريد توثيقها بالصور أو الفيديو؟ حدّد اليوم والوقت والمكان ونوع التغطية.",
+  fix:"جهاز لا يعمل (حاسوب، طابعة، جهاز عرض، سبورة ذكية، إنترنت)؟ صِف العطل والمكان، وحدّد درجة الاستعجال.",
+  train:"تريد أن تتعلم أداة أو برنامجًا رقميًا لك أو لفريقك؟ اذكر موضوع التكوين والفئة المستهدفة والفترة المقترحة.",
+  gear:"تحتاج جهازًا أو ملحقًا تقنيًا؟ حدّد العتاد والكمية وسبب الحاجة، ويبقى الطلب «بانتظار الاقتناء» حتى يُبَتّ فيه.",
+  doc:"شهادة العمل، كشف الأجرة، بطاقة الشفاء وغيرها: اختر الوثيقة والغرض منها. تُعالج الطلبات خلال 24 ساعة عمل، وحين تجهز تتوجّه إلى مكتب الاستقبال وتوقّع في سجل الاستلام.",
+  maint:"إصلاح في قسم أو قاعة (نافذة، مصباح، تجهيزات...)؟ حدّد المكان ونوع الطلب والأولوية A أو B أو C. أجل التنفيذ 5 أيام، و15 يومًا إن لزم اقتناء."
+};
+const STATUS_HELP = {
+  new:"وصل طلبك وينتظر أن تبدأ الإدارة معالجته.",
+  replied:"أرسلتَ المعلومات المطلوبة وهي بانتظار مراجعة الإدارة.",
+  prog:"الإدارة تعمل على طلبك الآن.",
+  info:"طلبت منك الإدارة معلومات إضافية: افتح «طلباتي» واقرأ طلبها وردّ عليه.",
+  buy:"طلبك يحتاج شراءً أو اقتناءً، فينتظر القرار والتنفيذ.",
+  ready:"طلبك جاهز: توجّه إلى مكتب الاستقبال للاستلام.",
+  done:"استلمتَ طلبك وانتهى.",
+  off:"أُلغي الطلب."
+};
+function goSvc(k){
+  const d = SV[k].dept; CUR = null;
+  if (d === "md") { location.href = "media.html"; return; }
+  if (location.hash === "#" + d) route(); else location.hash = d;
+  setTimeout(() => { const r = document.querySelector(`#pick input[value="${k}"]`); if (r) { r.checked = true; renderExtra(); } window.scrollTo(0, 0); }, 80);
+}
+function buildAbout(){
+  const steps = [["اختر الإدارة","من الأزرار في أعلى الصفحة."],["املأ النموذج","واختر اسمك من القائمة. لا حاجة إلى حساب ولا كلمة مرور."],["احتفظ برقم طلبك","يظهر بعد الإرسال ويحفظه جهازك تلقائيًا."],["تابع الحالة","من «طلباتي»، وردّ هناك إن طلبت الإدارة معلومات."]];
+  $("#aboutBody").innerHTML = `<p class="ab-lead">المنصة بوابة واحدة تجمع طلباتك وملاحظاتك إلى إدارات المدرسة في مكان واحد. بدل الورق والمراسلات المتفرقة، تقدّم طلبك إلكترونيًا وتتابع حالته خطوةً بخطوة حتى يُنجَز، وتصلك إجابة الإدارة في المنصة نفسها.</p>
+    <h3>كيف تعمل؟</h3><ol class="ab-steps">${steps.map(([a,b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol>
+    <h3>خدمات الإدارات</h3>${Object.entries(DEPTS).map(([k,D]) => `<div class="ab-dept" style="--c:${D.col};--cs:${D.soft}"><div class="ab-dh"><span aria-hidden="true">${D.i}</span><b>${D.n}</b><a href="${k === 'md' ? 'media.html' : '#' + k}">فتح الإدارة</a></div>
+      ${D.svc.map(x => `<div class="ab-svc"><span class="ai" aria-hidden="true">${SV[x].i}</span><div><b>${SV[x].t}</b><p>${EXPLAIN[x] || SV[x].d}</p></div><button type="button" class="qa" data-go="${x}">اطلب الآن</button></div>`).join("")}</div>`).join("")}
+    <div class="ab-dept" style="--c:#c93b08;--cs:#ffece4"><div class="ab-dh"><span aria-hidden="true">🛑</span><b>بطاقة فليغيره (Stop Card)</b><a href="#card">اكتب بطاقة</a></div>
+      <div class="ab-svc"><span class="ai" aria-hidden="true">📝</span><div><b>ملاحظة بنّاءة إلى المجلس التنفيذي</b><p>تصف فيها فعلًا أو موقفًا (لا شخصًا ولا اسمًا) وتوجّهها إلى من تختارهم من أعضاء المجلس التنفيذي. يجيب عنها كل من وصلته، ويمكنه تحويلها إلى عضو آخر إن كانت تخصه. تجد الردود في «طلباتي» تحت «بطاقاتي».</p></div></div></div>
+    <h3>«طلباتي»</h3><p>تجد فيها كل طلباتك وبطاقاتك التي أرسلتها من هذا الجهاز مع حالة كل منها وردود الإدارة. ومن جهاز آخر اكتب رقم الطلب في خانة البحث. <a href="#track">افتح «طلباتي»</a></p>
+    <h3>ماذا تعني حالة الطلب؟</h3><ul class="ab-st">${Object.keys(STATUS_HELP).map(k => `<li><i style="background:${ST[k][1]}"></i><span><b>${ST[k][0]}:</b> ${STATUS_HELP[k]}</span></li>`).join("")}</ul>
+    <h3>ثبّت المنصة على هاتفك</h3><p>على <b>أندرويد</b> (Chrome): من القائمة ⋮ اختر «تثبيت التطبيق». وعلى <b>آيفون</b> (Safari): اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». فيظهر رمز المنصة بين تطبيقاتك وتُفتح بملء الشاشة.</p>
+    <h3>روابط المدرسة ومنصاتها</h3><p>تجد في أسفل هذه الصفحة وفي أسفل كل صفحة روابط الموقع الرسمي وقناة المدرسة والمنصات البيداغوجية ورزنامة المواعيد.</p>`;
+  $("#aboutBody").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) goSvc(b.dataset.go); });
+}
+buildAbout();
+
+/* أعضاء المجلس التنفيذي */
+const ROLES = [["gm","المدير العام"],["fin","المدير المالي"],["it","مدير التقنية"],["md","مدير الإعلام"],["kg","مديرة التحضيري"],["mt","مدير الصيانة"],["adm","المدير الإداري"],["ped","المدير البيداغوجي"],["qa","مدير الجودة والأمانة"],["hr","مدير الموارد البشرية"],["act","مسؤول الأنشطة"],["sup_p","مشرف بيداغوجي الابتدائي"],["sup_m","مشرف بيداغوجي المتوسط"],["sup_s","مشرف بيداغوجي الثانوي"],["photo","مسؤول التصوير والمونتاج"]];
+const roleName = c => (ROLES.find(r => r[0] === c) || [c, "عضو المجلس"])[1];
+$("#croles").innerHTML = ROLES.map(([k,n]) => `<label class="rc"><input type="checkbox" name="to" value="${k}">${n}</label>`).join("");
+
+/* النموذج */
+function renderExtra(){
+  const k = document.querySelector("#pick input:checked").value, s = SV[k];
+  $("#extraTitle").textContent = "تفاصيل: " + s.t;
+  const si = $("#svcInfo"); si.hidden = !s.info; si.textContent = s.info || "";
+  $("#fw_title").hidden = !!s.hideTitle; $("#title").required = !s.hideTitle;
+  $("#fw_dept").hidden = !!s.hideDept; $("#sect").required = !s.hideDept;
+  $("#fw_due").hidden = $("#fw_link").hidden = !!s.noDue; $("#due").required = !s.noDue;
+  $("#fw_file").hidden = !s.file;
+  { const ph = !!s.photo, pf = $("#pfile"); pf.value = "";
+    pf.accept = ph ? "image/jpeg,image/png,image/webp" : ".pdf,.doc,.docx,image/jpeg,image/png,image/webp";
+    $("#pfileLbl").textContent = ph ? "📷 صوّر العطب أو الشيء المكسور (اختياري)" : "أو أرفق الملف نفسه (PDF أو Word أو صورة، حتى 10 ميغابايت)";
+    $("#pfileHint").textContent = ph ? "التقط صورة واضحة أو اختر صورة من هاتفك، لتصل إلى مسؤول الصيانة." : "أرسل الرابط أو الملف (واحدًا منهما على الأقل)."; }
+  $("#extra").innerHTML = s.f.map(([n,l,t,o,r]) => {
+    const id = "x_" + n, rq = r ? " required" : "", lab = l + (r ? " *" : "");
+    let inp;
+    if (t === "select" || t === "selo")
+      inp = `<select id="${id}" name="${n}"${rq}>${t === "selo" ? '<option value="">اختر...</option>' : ""}${[...o, ...(t === "selo" ? ["أخرى"] : [])].map(x => `<option>${x}</option>`).join("")}</select>` +
+        (t === "selo" ? `<input id="${id}_o" placeholder="اذكر ما تريد" hidden style="margin-top:6px">` : "");
+    else if (t === "area") inp = `<textarea id="${id}" name="${n}"${rq}></textarea>`;
+    else inp = `<input id="${id}" name="${n}" type="${t}"${rq} ${t === "number" ? 'min="1" value="1"' : ""}>`;
+    return `<div class="f"><label for="${id}">${lab}</label>${inp}</div>`;
+  }).join("");
+}
+$("#extra").addEventListener("change", e => {
+  const o = document.getElementById(e.target.id + "_o");
+  if (o) { const on = e.target.value === "أخرى"; o.hidden = !on; o.required = on; }
+});
+$("#pick").addEventListener("change", renderExtra);
+$("#due").min = new Date().toISOString().slice(0,10);
+
+/* رفع ملفات الطباعة (PDF / Word / صورة) إلى مخزن Supabase الخاص */
+const FILE_TYPES = {pdf:"application/pdf", doc:"application/msword", docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document", jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", webp:"image/webp"};
+const fileExt = f => { const m = /\.([A-Za-z0-9]{1,5})$/.exec((f && f.name) || ""); return m ? m[1].toLowerCase() : ""; };
+const fileProblem = f => {
+  if (!FILE_TYPES[fileExt(f)]) return "نوع الملف غير مدعوم. المسموح: PDF أو Word (doc أو docx) أو صورة (jpg أو png أو webp).";
+  if (!f.size) return "الملف فارغ.";
+  if (f.size > 10 * 1024 * 1024) return "حجم الملف أكبر من 10 ميغابايت. ضع رابطه بدل رفعه.";
+  return "";
+};
+const uuid4 = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+async function shrinkImage(f){
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type || "")) return f;
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
+    if (!blob || blob.size >= f.size) return f;
+    return new File([blob], String(f.name || "photo").replace(/\.\w+$/, "") + ".jpg", {type:"image/jpeg"});
+  } catch { return f; }
+}
+async function uploadPrintFile(file, prefix, withAuth){
+  const ext = fileExt(file), seg = withAuth ? uuid4() : await school("school_upload_ticket"), path = prefix + "/" + seg + "/file." + ext;
+  const go = () => fetch(SB_URL + "/storage/v1/object/print-files/" + path, {method:"POST", body:file,
+    headers:Object.assign({apikey:SB_KEY, "Content-Type":FILE_TYPES[ext], "x-upsert":"false"}, withAuth && tok() ? {Authorization:"Bearer " + tok()} : {})});
+  let r = await go();
+  if (r.status === 401 && withAuth && sessionStorage.getItem("twz_rt")) { await refreshTok(); r = await go(); }
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message || ""; } catch {} throw new Error("تعذّر رفع الملف" + (m ? " (" + m + ")" : " (" + r.status + ")")); }
+  return {path, name:String(file.name || "ملف").slice(0, 200)};
+}
+async function openFile(path){
+  const w = window.open("", "_blank");
+  try {
+    const j = await authed("/storage/v1/object/sign/print-files/" + path, {method:"POST", body:JSON.stringify({expiresIn:600})});
+    const u = SB_URL + "/storage/v1" + j.signedURL;
+    if (w) w.location = u; else location.href = u;
+  } catch (x) { if (w) w.close(); alert("تعذّر فتح الملف: " + x.message); }
+}
+
+/* الإرسال إلى Supabase */
+const newId = () => "TWZ-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, err = $("#err"); err.hidden = true;
+  if (f._gotcha.value) return;
+  if (!CONFIGURED) { err.hidden = false; err.textContent = "لم يُضبط الربط بقاعدة البيانات بعد."; return; }
+  if (!f.reportValidity()) return;
+  const S = SV[f.service.value], svc = S.t, dp = S.dept;
+  const fd = new FormData(f), det = [];
+  S.f.forEach(([n,l,t]) => {
+    let v = fd.get(n);
+    if (t === "selo" && v === "أخرى") { v = ($("#x_" + n + "_o").value || "").trim(); }
+    if (v) det.push(l + ": " + v);
+    if (n === S.titleFrom) fd.set(n, v);
+  });
+  const nt = (fd.get("notes") || "").trim(); if (nt) det.push("ملاحظات: " + nt);
+  const lk = (fd.get("link") || "").trim(); if (lk && !S.noDue) det.push("رابط الملفات: " + lk);
+  let file = S.file ? ($("#pfile").files[0] || null) : null;
+  if (file && S.photo) { if (!/^(jpe?g|png|webp)$/.test(fileExt(file))) { err.hidden = false; err.textContent = "أرفق صورة فقط (jpg أو png أو webp)."; err.scrollIntoView({block:"center"}); return; } file = await shrinkImage(file); }
+  if (S.file && !S.photo && !lk && !file) { err.hidden = false; err.textContent = "أرفق ملف الطباعة، أو ضع رابطه (Google Drive أو غيره)."; err.scrollIntoView({block:"center"}); return; }
+  if (file) { const bad = fileProblem(file); if (bad) { err.hidden = false; err.textContent = bad; err.scrollIntoView({block:"center"}); return; } }
+  if (!S.noDue && fd.get("due")) det.push("التسليم المطلوب: " + fd.get("due"));
+  const title = S.hideTitle ? (fd.get(S.titleFrom) || svc) : f.title.value;
+  const btn = $("#send"); btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
+  try {
+    let up = null;
+    if (file) { btn.textContent = "جارٍ رفع الملف..."; up = await uploadPrintFile(file, "req", false); btn.textContent = "جارٍ الإرسال..."; }
+    const id = await school("school_submit_request", {p_row:{dept:dp, name:nameVal(), section:f.dept.value.trim(), service:svc, title:String(title).slice(0,300), details:det.join("\n"), file_path:up ? up.path : null, file_name:up ? up.name : null}});
+    const mine = load("twz_mine", []);
+    mine.unshift({id, svc, title, dept:dp, who:nameVal(), at:new Date().toISOString()});
+    save("twz_mine", mine);
+    f.hidden = true;
+    const d = $("#done"); d.hidden = false;
+    d.innerHTML = `<h2 style="margin:0 0 6px">وصل طلبك</h2>
+      <p>رقم الطلب: <b dir="ltr" style="font-size:20px">${id}</b></p>
+      <p class="mute">احتفظ بالرقم. ستجد حالة الطلب في صفحة «طلباتي».</p>
+      <button class="btn" id="again">طلب آخر</button> <a class="btn alt" style="text-decoration:none;display:inline-block" href="#track">متابعة طلباتي</a>`;
+    $("#again").onclick = () => { f.reset(); renderExtra(); f.hidden = false; d.hidden = true; };
+  } catch (x) {
+    err.hidden = false;
+    err.textContent = "تعذّر إرسال الطلب (" + x.message + "). تحقق من الاتصال وأعد المحاولة. لم يُحفظ شيء.";
+    err.scrollIntoView({block:"center"});
+  } finally { btn.disabled = false; btn.textContent = "إرسال الطلب"; }
+});
+
+/* بطاقة فليغيره: كتابة بطاقة */
+const newCardId = () => "SC-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6, "0");
+$("#cform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, err = $("#cerr"); err.hidden = true;
+  if (!CONFIGURED) { err.hidden = false; err.textContent = "لم يُضبط الربط بقاعدة البيانات بعد."; return; }
+  if (!f.reportValidity()) return;
+  const to = [...f.querySelectorAll("input[name=to]:checked")].map(x => x.value);
+  if (!to.length) { err.hidden = false; err.textContent = "اختر عضوًا واحدًا على الأقل ليستلم البطاقة."; err.scrollIntoView({block:"center"}); return; }
+  const btn = $("#csend"); btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
+  try {
+    const code = await school("school_submit_card", {p_row:{code:newCardId(), author:cardName(), body:$("#cbody").value.trim(), suggestion:$("#csug").value.trim() || null, to_roles:to}});
+    const mine = load("twz_cards", []); mine.unshift({code, roles:to, text:$("#cbody").value.trim().slice(0, 80), at:new Date().toISOString()}); save("twz_cards", mine);
+    f.hidden = true; const d = $("#cdone"); d.hidden = false;
+    d.innerHTML = `<h2 style="margin:0 0 6px">وصلت بطاقتك</h2><p>رقم البطاقة: <b dir="ltr" style="font-size:20px">${code}</b></p>
+      <p class="mute">أُرسلت إلى: ${esc(to.map(roleName).join("، "))}. ستجد ردودهم في «طلباتي» تحت «بطاقاتي».</p>
+      <button class="btn" id="cagain">بطاقة أخرى</button> <a class="btn alt" style="text-decoration:none;display:inline-block" href="#track">بطاقاتي</a>`;
+    $("#cagain").onclick = () => { f.reset(); f.hidden = false; d.hidden = true; };
+  } catch (x) { err.hidden = false; err.textContent = "تعذّر إرسال البطاقة (" + x.message + "). أعد المحاولة. لم يُحفظ شيء."; err.scrollIntoView({block:"center"}); }
+  finally { btn.disabled = false; btn.textContent = "إرسال البطاقة"; }
+});
+async function renderMyCards(){
+  const mine = load("twz_cards", []), box = $("#mycards");
+  if (!mine.length) { box.innerHTML = `<div class="card mute">لم تكتب بطاقات من هذا الجهاز. <a href="#card">اكتب بطاقة</a></div>`; return; }
+  let st = null;
+  try { const a = await school("school_card_status", {codes:mine.map(c => c.code)}); st = {}; (a || []).forEach(x => st[x.code] = {rs:x.replies || [], tr:x.transfers || []}); } catch {}
+  box.innerHTML = (st === null ? `<p class="mute">تعذّر جلب الردود الآن.</p>` : "") + mine.map(c => { const rs = (st && st[c.code] && st[c.code].rs) || [], trs = (st && st[c.code] && st[c.code].tr) || [];
+    return `<div class="card" style="margin-bottom:10px"><div class="req"><div><b dir="ltr">${esc(c.code)}</b><div>${esc(c.text)}</div><div class="mute">إلى: ${esc(c.roles.map(roleName).join("، "))}</div><div class="mute">أُرسلت في: ${esc(fdate(c.at))}</div></div>
+      <span class="badge" style="color:${rs.length ? "#047857" : "#b45309"};border-color:${rs.length ? "#047857" : "#b45309"}">${rs.length ? "أُجيب عنها (" + rs.length + ")" : "بانتظار الرد"}</span></div>
+      ${trs.map(t => `<div class="mute">↪ حُوّلت من ${esc(roleName(t.from))} إلى ${esc(t.to.map(roleName).join("، "))} - ${esc(fdate(t.at))}</div>`).join("")}
+      ${rs.map(r => `<div class="note" style="background:#e7f6ee"><b>${esc(roleName(r.role))}:</b> ${esc(r.body)}<br><small class="mute">${esc(fdate(r.at))}</small></div>`).join("")}<div style="margin-top:8px"><button type="button" class="rmb" data-rmc="${esc(c.code)}">إزالة من قائمتي</button></div></div>`; }).join("");
+}
+
+/* الحالات */
+async function getStatuses(ids){
+  if (!CONFIGURED) return null;
+  try {
+    const a = await school("school_request_status", {ids:ids || []}), m = {};
+    (a || []).forEach(r => m[r.code] = {s:r.status, n:r.note, r:r.reply, d:r.dept, ev:r.events || [], route:r.route, step:r.step});
+    return m;
+  } catch { return null; }
+}
+const badge = c => { const [t,col] = ST[c] || ST.new; return `<span class="badge" style="color:${col};border-color:${col};background:${col}1a">${t}</span>`; };
+const staffOpts = () => { const l = [...STAFF]; if (WHON() && !l.includes(WHON())) l.push(WHON()); return `<option value="">اختر اسمك...</option>` + l.sort((a,b) => a.localeCompare(b, "ar")).map(n => `<option${n === WHON() ? " selected" : ""}>${esc(n)}</option>`).join("") + `<option value="__other">اسمي غير مدرج في القائمة</option>`; };
+const replyForm = (id, who) => `<form class="rf" data-code="${esc(id)}" ${who ? `data-who="${esc(who)}"` : ""}>
+  <div class="f"><label>أرسل المعلومات المطلوبة</label><textarea name="body" required maxlength="1500" placeholder="اكتب هنا ما طُلب منك..."></textarea></div>
+  <div class="f"><label>رابط ملف (اختياري)</label><input name="link" type="url" placeholder="https://..."></div>
+  ${who ? "" : `<div class="f"><label>اسمك كما سجّلتَه في الطلب</label><select name="who" required>${staffOpts()}</select><input name="who_o" placeholder="اكتب اسمك كما سجّلتَه" hidden style="margin-top:6px"></div>`}
+  <button class="btn" type="submit">إرسال الرد</button> <span class="mute msg"></span></form>`;
+const readyNotice = who => {
+  const t = who ? (/\sبنت\s/.test(" " + who + " ") ? "سيدتي " : "سيدي ") + esc(who) + " " : "";
+  return `<div class="note" style="background:#e7f6ee;line-height:2"><b>السلام عليكم، تحية طيبة وبعد؛</b><br>نُعلمكم ${t}بأن وثيقتكم المطلوبة أصبحت جاهزة.<br>يرجى التوجّه إلى مكتب الاستقبال لاستلامها والتوقيع بالاستلام.<br>تسعدنا خدمتكم وراحتكم. 🌹<br><small class="mute">#مدير_الموارد_البشرية</small></div>`;
+};
+const evLabel = e => ({submitted:"أُرسل الطلب", edited:"عدّل بيانات الطلب", forwarded:"حُوّل إلى الإعلام لإكمال الطباعة", reply:"ردّ صاحب الطلب"}[e.kind]) || (ST[e.status] ? ST[e.status][0] : e.status);
+const tlHtml = (evs, open) => evs && evs.length ? `<details class="tl" ${open ? "open" : ""}><summary>سجل الطلب بالتاريخ والساعة (${evs.length})</summary><ul>${evs.map(e => `<li><b>${esc(fdate(e.at || e.created_at))}</b>${esc(evLabel(e))}${e.actor ? ` <span class="mute">- ${esc(e.actor)}</span>` : ""}${e.note ? `<div class="mute">${esc(e.note)}</div>` : ""}</li>`).join("")}</ul></details>` : "";
+const printSteps = s => { const cur = s.step === "ped" ? 1 : (s.s === "done" ? 4 : (s.s === "ready" ? 3 : 2));
+  const names = ["إرسال الطلب","مراجعة المدير البيداغوجي","الطباعة في الإعلام","الاستلام من مكتب الإعلام"];
+  return `<ol class="pstep">${names.map((n,i) => `<li class="${i < cur ? "done" : i === cur ? "cur" : ""}">${i < cur ? "✔ " : ""}${n}</li>`).join("")}</ol>`; };
+const reqCard = (id, title, svc, s, who, rm) => {
+  const st = s && s.s; let extra = "";
+  if (st === "info") extra = `<div class="note"><b>${s.route === "print" && s.step === "ped" ? "طلب المدير البيداغوجي منك" : "طلبت الإدارة منك"}:</b> ${esc(s.n || "تفاصيل إضافية")}</div>` + replyForm(id, who);
+  else if (st === "replied") extra = (s.n ? `<div class="note">${esc(s.n)}</div>` : "") + (s.r ? `<div class="note" style="background:#e7f6ee">ردّك المرسل: ${esc(s.r)}</div>` : "") +
+    `<p class="mute" style="margin:6px 0">أُرسل ردّك وهو بانتظار مراجعة الإدارة.</p><details><summary class="mute" style="cursor:pointer">إضافة معلومات أخرى</summary>${replyForm(id, who)}</details>`;
+  else if (st === "ready" && s.d === "hr") extra = readyNotice(who) + (s.n ? `<div class="note">${esc(s.n)}</div>` : "");
+  else if (s && s.n) extra = `<div class="note">${esc(s.n)}</div>`;
+  return `<div class="card" style="margin-bottom:10px"><div class="req">
+    <div><b dir="ltr">${esc(id)}</b><div>${esc(title||"")}</div><div class="mute">${esc(svc||"")}</div>${(() => { const e0 = s && s.ev && s.ev.find(e => e.kind === "submitted"); return e0 ? `<div class="mute">أُرسل في: ${esc(fdate(e0.at))}</div>` : ""; })()}</div>${badge(st)}</div>${s && s.route === "print" ? printSteps(s) : ""}${extra}${tlHtml(s && s.ev)}${rm ? `<div style="margin-top:8px"><button type="button" class="rmb" data-rm="${esc(id)}">إزالة من قائمتي</button></div>` : ""}</div>`;
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest ? e.target.closest("[data-rm],[data-rmc]") : null; if (!a) return;
+  if (!confirm("ستُزال من قائمة هذا الجهاز فقط، ويبقى لدى الإدارة. احتفظ برقمه إن أردتَ متابعته لاحقًا من خانة البحث. متابعة؟")) return;
+  if (a.dataset.rm) { save("twz_mine", load("twz_mine", []).filter(m => m.id !== a.dataset.rm)); renderMine(); }
+  else { save("twz_cards", load("twz_cards", []).filter(x => x.code !== a.dataset.rmc)); renderMyCards(); }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches && t.matches("form.rf select[name=who]")) { const o = t.form.who_o; o.hidden = t.value !== "__other"; o.required = t.value === "__other"; }
+});
+document.addEventListener("submit", async e => {
+  const f = e.target.closest ? e.target.closest("form.rf") : null; if (!f) return;
+  e.preventDefault();
+  const msg = f.querySelector(".msg"), btn = f.querySelector("button[type=submit]"), code = f.dataset.code;
+  const who = f.dataset.who || (f.who ? (f.who.value === "__other" ? f.who_o.value.trim() : f.who.value) : "");
+  if (!who) { msg.textContent = "اختر اسمك أولًا."; return; }
+  btn.disabled = true; msg.textContent = "جارٍ الإرسال...";
+  try {
+    const r = await school("school_request_reply", {p_code:code, p_name:who, p_body:f.body.value.trim(), p_link:f.link.value.trim()});
+    if (r === "ok") {
+      const m = load("twz_mine", []), x = m.find(y => y.id === code); if (x && !x.who) { x.who = who; save("twz_mine", m); }
+      msg.textContent = "تم إرسال ردّك."; if (f.closest("#qres")) $("#qbtn").onclick(); else renderMine();
+    } else msg.textContent = {not_found:"تعذّر التحقق: تأكد من أن الاسم هو نفسه الذي سجّلتَ به الطلب.", not_waiting:"هذا الطلب لا ينتظر معلومات منك الآن.", empty:"اكتب الرد أولًا."}[r] || "تعذّر الإرسال.";
+  } catch (x) { msg.textContent = "تعذّر الإرسال: " + x.message; }
+  finally { btn.disabled = false; }
+});
+async function renderMine(){
+  const mine = load("twz_mine", []), box = $("#mine");
+  if (!mine.length) { box.innerHTML = `<div class="card">لا توجد طلبات على هذا الجهاز بعد. <a href="#home">اختر إدارة وقدّم طلبًا</a></div>`; return; }
+  box.innerHTML = `<p class="mute">جارٍ جلب الحالات...</p>`;
+  const st = await getStatuses(mine.map(m => m.id));
+  box.innerHTML = (st === null ? `<p class="mute">تعذّر جلب الحالات الآن. الحالة المعروضة هي «تم الاستلام» حتى تتحدّث الصفحة.</p>` : "") +
+    mine.map(m => reqCard(m.id, m.title, (DEPTS[m.dept || "it"].n) + " - " + m.svc, st && st[m.id], m.who, true)).join("");
+}
+$("#qbtn").onclick = async () => {
+  const id = $("#q").value.trim().toUpperCase(), out = $("#qres");
+  if (!id) { out.innerHTML = `<div class="err">اكتب رقم الطلب أولًا.</div>`; return; }
+  const st = await getStatuses([id]);
+  const m = load("twz_mine", []).find(x => x.id === id);
+  if (st && st[id]) out.innerHTML = reqCard(id, m && m.title, m && m.svc, st[id], m && m.who);
+  else if (m) out.innerHTML = reqCard(id, m.title, m.svc, null, m.who);
+  else if (st === null) out.innerHTML = `<div class="err">تعذّر جلب الحالات. حاول لاحقًا.</div>`;
+  else out.innerHTML = `<div class="card">لا يوجد طلب مسجّل بالرقم <b dir="ltr">${esc(id)}</b> على هذا الجهاز، ولا حالة مسجّلة له. تأكد من كتابة الرقم، أو راسل الإدارة المعنية.</div>`;
+};
+
+/* لوحة المسؤولين: الرابط #admin */
+const tok = () => sessionStorage.getItem("twz_tok");
+const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k));
+const logout = () => { clearSess(); renderAdmin(); };
+async function refreshTok(){
+  const j = await sb("/auth/v1/token?grant_type=refresh_token", {method:"POST", body:JSON.stringify({refresh_token:sessionStorage.getItem("twz_rt")})});
+  sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token);
+}
+async function authed(path, o){
+  o = Object.assign({}, o || {});
+  try { return await sb(path, Object.assign(o, {token:tok()})); }
+  catch (x) {
+    if (x.status === 401 && sessionStorage.getItem("twz_rt")) { await refreshTok(); return await sb(path, Object.assign(o, {token:tok()})); }
+    throw x;
+  }
+}
+function renderAdmin(){
+  const box = $("#admin");
+  if (!tok()) {
+    box.innerHTML = `<h2 style="margin-top:0">دخول المسؤولين</h2><form id="lg" class="card" style="max-width:420px">
+      <div id="lgerr" class="err" hidden></div>
+      <div class="f"><label for="lm">البريد الإلكتروني</label><input id="lm" type="email" required autocomplete="username"></div>
+      <div class="f"><label for="lp">كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
+      <button class="btn" type="submit">دخول</button></form>`;
+    $("#lg").onsubmit = async ev => {
+      ev.preventDefault();
+      const e2 = $("#lgerr"); e2.hidden = true;
+      try {
+        const j = await sb("/auth/v1/token?grant_type=password", {method:"POST", body:JSON.stringify({email:$("#lm").value.trim(), password:$("#lp").value})});
+        const m = await sb("/rest/v1/managers?select=dept,role", {token:j.access_token});
+        if (!m || !m.length) throw new Error("not-manager");
+        sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", m[0].dept); sessionStorage.setItem("twz_role", m[0].role || (["it","md","hr","mt"].includes(m[0].dept) ? m[0].dept : ""));
+        renderAdmin();
+      } catch (x) { e2.hidden = false; e2.textContent = x.message === "not-manager" ? "هذا الحساب غير مخوّل بإدارة الطلبات." : "تعذّر الدخول. تحقق من البريد وكلمة المرور."; }
+    };
+    return;
+  }
+  const dept = sessionStorage.getItem("twz_who"), role = sessionStorage.getItem("twz_role") || "", seeAll = dept === "all" || role === "gm";
+  box.innerHTML = `<div id="welcome"></div><div class="tabs" id="atabs"><button data-t="req" class="on">الطلبات</button><button data-t="cards">بطاقات فليغيره</button>${seeAll ? `<button data-t="meet">عرض الاجتماع الشهري</button>` : ""}</div>
+    <div id="mgrLinks"></div><div id="hrLink"></div><div id="cnLink"></div><div id="mdLink"></div><div id="tabReq"></div><div id="tabCards" hidden></div><div id="tabMeet" hidden></div>`;
+  $("#atabs").onclick = e => {
+    const b = e.target.closest("button[data-t]"); if (!b) return;
+    document.querySelectorAll("#atabs button").forEach(x => x.classList.toggle("on", x === b));
+    ["req","cards","meet"].forEach(t => { const el = $("#tab" + t[0].toUpperCase() + t.slice(1)); if (el) el.hidden = t !== b.dataset.t; });
+    if (b.dataset.t === "cards") loadCards();
+    if (b.dataset.t === "meet") renderMeet();
+  };
+  loadWelcome(); loadMgrLinks(); loadHrLink(); loadCnLink(); loadMdLink(); loadAdmin();
+  if (WANT_TAB === "cards") { WANT_TAB = ""; $('#atabs button[data-t="cards"]').click(); }
+}
+const ROLE_ICON = {gm:"🏛️", fin:"💰", it:"💻", md:"📣", kg:"🧸", mt:"🔧", adm:"🗂️", ped:"🎓", qa:"✅", hr:"👥"};
+const ROLE_UNIT = {gm:"جميع الإدارات", fin:"الإدارة المالية", kg:"قسم التحضيري", adm:"الإدارة الإدارية", ped:"الإدارة البيداغوجية", qa:"إدارة الجودة والأمانة"};
+function welcomeHtml(name){
+  const role = myRole(), dept = sessionStorage.getItem("twz_who") || "", title = (ROLES.find(r => r[0] === role) || [])[1] || "",
+    unit = ROLE_UNIT[role] || (DEPTS[dept] ? "إدارة " + DEPTS[dept].n : ""), now = new Date(), greet = now.getHours() < 12 ? "صباح الخير" : "مساء الخير";
+  let dt = ""; try { dt = now.toLocaleDateString("ar-DZ-u-nu-latn", {weekday:"long", day:"numeric", month:"long", year:"numeric"}); } catch {}
+  return `<div class="wl"><div class="wl-av" aria-hidden="true">${ROLE_ICON[role] || "👤"}</div>
+    <div class="wl-tx"><div class="wl-k">${greet}</div><h2 class="wl-h">${name ? "مرحبًا، " + esc(name) : "مرحبًا بك"}</h2>
+    <div class="wl-s">${title ? `<span class="wl-r">${esc(title)}</span>` : ""}${unit ? `<span>${esc(unit)}</span>` : ""}</div></div>
+    ${dt ? `<div class="wl-d">${esc(dt)}</div>` : ""}</div>`;
+}
+async function loadWelcome(){
+  const el = $("#welcome"); if (!el) return;
+  let nm = sessionStorage.getItem("twz_nm"); el.innerHTML = welcomeHtml(nm || "");
+  if (nm === null) {
+    try { const m = await authed("/rest/v1/managers?select=full_name&limit=1"); nm = (m && m[0] && m[0].full_name) || ""; sessionStorage.setItem("twz_nm", nm); el.innerHTML = welcomeHtml(nm); } catch {}
+  }
+}
+async function loadHrLink(){
+  const el = $("#hrLink"); if (!el) return;
+  try {
+    const lv = await authed("/rest/v1/rpc/hr_level", {method:"POST", body:"{}"});
+    el.innerHTML = lv ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🧾</div><div class="hrc-tx"><b>سندات الاستفادة من الجهات المتعاقدة</b><small>إدارة الموارد البشرية · إصدار السندات وتسجيلها وأرشفتها ومتابعتها</small></div><a class="hrc-btn" href="hr-vouchers.html">فتح الأداة ←</a></div><div class="hrc"><div class="hrc-ico" aria-hidden="true">✉️</div><div class="hrc-tx"><b>سجل المراسلات ودليل الملفات الإدارية</b><small>إدارة الموارد البشرية · رسائل جاهزة للنسخ وقوائم الوثائق المطلوبة</small></div><a class="hrc-btn" href="hr-docs.html">فتح الأداة ←</a></div>` : "";
+  } catch { el.innerHTML = ""; }
+}
+async function loadMdLink(){
+  const el = $("#mdLink"); if (!el) return;
+  try {
+    const r = await authed("/rest/v1/rpc/md_role", {method:"POST", body:"{}"});
+    el.innerHTML = r ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">📣</div><div class="hrc-tx"><b>منصة طلبات الإعلام والتسويق</b><small>مراجعة الطلبات وإحالتها ومتابعتها</small></div><a class="hrc-btn" href="media.html">الدخول إلى المنصة ←</a></div>` : "";
+  } catch { el.innerHTML = ""; }
+}
+async function loadCnLink(){
+  const el = $("#cnLink"); if (!el) return;
+  try {
+    const m = await authed("/rest/v1/rpc/cn_me", {method:"POST", body:"{}"});
+    el.innerHTML = m ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">📋</div><div class="hrc-tx"><b>إشكالات المجلس التنفيذي</b><small>تدوين الإشكالات وتقييمها · جدول الأعمال · التكليفات</small></div><a class="hrc-btn" href="council.html">الدخول إلى الإشكالات ←</a></div>` : "";
+  } catch { el.innerHTML = ""; }
+}
+async function loadMgrLinks(){
+  const el = $("#mgrLinks"); if (!el) return;
+  try {
+    const ls = (await authed("/rest/v1/manager_links?select=icon,title,label,url,kind,grp,heading&order=sort.asc,id.asc")).filter(l => safeUrl(l.url));
+    const groups = []; ls.forEach(l => { const k = l.grp || "program"; let g = groups.find(x => x.id === k); if (!g) { g = {id:k, items:[]}; groups.push(g); } g.items.push(l); });
+    const nw = t => esc(t).replace(/(\d{4})\s*-\s*(\d{4})/, "<bdi class=\"nw\">$1-$2</bdi>");
+    const btn = l => `<a class="cbtn solid" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.title)} <span aria-hidden="true">↗</span></a>`;
+    const item = l => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" role="menuitem"><span>${esc(l.icon || "🔗")}</span>${esc(l.label || l.title)}<em>↗</em></a>`;
+    const card = (g, i) => {
+      const mains = g.items.filter(l => l.kind === "main"), menu = g.items.filter(l => l.kind !== "main"), head = mains[0] || g.items[0];
+      return `<div class="council${i % 2 ? " b" : ""}"><div class="council-top"><div class="council-ico" aria-hidden="true">${esc(head.icon || "🔗")}</div>
+        <div class="council-tx"><div class="council-k">للمدراء فقط</div><h3>${nw(head.heading || head.title || head.label)}</h3></div></div>
+        <div class="council-act">${mains.map(btn).join("")}${menu.length ? `<details class="cdd"><summary class="cbtn">الإشكالات <b>▾</b></summary><div class="cdd-m" role="menu">${menu.map(item).join("")}</div></details>` : ""}</div></div>`;
+    };
+    el.innerHTML = groups.length ? `<div class="councils">${groups.map(card).join("")}</div>` : "";
+    if (!window.__ddClose) { window.__ddClose = 1; document.addEventListener("click", e => document.querySelectorAll("details.cdd[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open"); })); }
+  } catch { el.innerHTML = ""; }
+}
+let ADM = [], AF = "", AQ = "", AD = "", OPEN = null, LAST = null, REP = {};
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+const linkify = v => /^https?:\/\/\S+$/i.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(v)} ↗</a>` : esc(v);
+const fileBlock = r => (r.file_path ? `<div class="att">${r.route === "print" ? "📎 <b>ملف صاحب الطلب:</b>" : "📷 <b>صورة من صاحب الطلب:</b>"} ${esc(r.file_name || "ملف")} <button type="button" class="qa" data-openf="${esc(r.file_path)}">فتح / تنزيل</button></div>` : "") +
+  (r.ped_file_path ? `<div class="att">✏️ <b>النسخة المعدّلة من المدير البيداغوجي:</b> ${esc(r.ped_file_name || "ملف")} <button type="button" class="qa" data-openf="${esc(r.ped_file_path)}">فتح / تنزيل</button></div>` : "") +
+  (r.files_purged_at && !r.file_path && !r.ped_file_path ? `<div class="att mute">🗑️ حُذف المرفق تلقائيًا بعد إتمام الطلب (${esc(fdate(r.files_purged_at))})</div>` : "");
+async function loadReplies(){
+  try {
+    const rs = await authed("/rest/v1/request_replies?select=request_id,body,link,created_at&order=created_at.asc&limit=1000");
+    REP = {}; rs.forEach(x => (REP[x.request_id] = REP[x.request_id] || []).push(x));
+  } catch { REP = {}; }
+}
+const repHtml = r => (REP[r.id] || []).length ? `<h3 style="margin-top:14px">ردود صاحب الطلب</h3>` + REP[r.id].map(x =>
+  `<div class="note" style="background:#e7f6ee"><div>${esc(x.body)}</div>${safeUrl(x.link) ? `<div><a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener noreferrer">فتح الرابط المرفق</a></div>` : ""}<small class="mute">${esc(fdate(x.created_at))}</small></div>`).join("") : "";
+const needsAction = r => r.status === "new" || r.status === "replied";
+const ago = d => {
+  try {
+    const s = (new Date(d) - Date.now()) / 1000, a = Math.abs(s), rtf = new Intl.RelativeTimeFormat("ar-DZ-u-nu-latn", {numeric:"auto"});
+    if (a < 60) return "الآن";
+    if (a < 3600) return rtf.format(Math.round(s / 60), "minute");
+    if (a < 86400) return rtf.format(Math.round(s / 3600), "hour");
+    return rtf.format(Math.round(s / 86400), "day");
+  } catch { return ""; }
+};
+const fdate = d => new Date(d).toLocaleString("ar-DZ-u-nu-latn", {dateStyle:"medium", timeStyle:"short"});
+const parseDet = t => String(t || "").split("\n").map(l => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0,i).trim(), l.slice(i+1).trim()] : ["", l.trim()]; }).filter(x => x[1]);
+let EV = {};
+async function loadEvents(){
+  try { const rs = await authed("/rest/v1/request_events?select=request_id,kind,status,note,actor,created_at&order=created_at.asc&limit=5000");
+    EV = {}; rs.forEach(x => (EV[x.request_id] = EV[x.request_id] || []).push(x)); } catch { EV = {}; }
+}
+const adminTitle = who => who === "all" ? "طلبات كل الإدارات" : (DEPTS[who] ? "طلبات " + DEPTS[who].n : (myRole() === "ped" ? "طلبات الطباعة للمراجعة" : "الطلبات"));
+const QA = {prog:"بدء التنفيذ", info:"طلب تفاصيل", buy:"بانتظار الاقتناء", ready:"جاهز للاستلام", done:"تم التسليم", off:"إلغاء الطلب"};
+async function loadAdmin(){
+  const box = $("#tabReq");
+  box.innerHTML = `<p class="mute">جارٍ التحميل...</p>`;
+  try {
+    ADM = await authed("/rest/v1/requests?select=*&order=created_at.desc&limit=500");
+  } catch (x) { if (x.status === 401 || x.status === 403) return logout(); box.innerHTML = `<div class="err">تعذّر تحميل الطلبات: ${esc(x.message)}</div>`; return; }
+  await loadReplies(); await loadEvents();
+  const who = sessionStorage.getItem("twz_who");
+  box.innerHTML = `<div class="req"><h2 style="margin:0">${esc(adminTitle(who))}</h2>
+    <div class="row"><button class="btn alt" id="ax">تصدير Excel</button><button class="btn alt" id="ar">تحديث</button><button class="btn alt" id="ao">خروج</button></div></div>
+    <div class="kpis" id="ak"></div>
+    <div class="row" style="margin-bottom:12px"><input id="aq" type="search" placeholder="ابحث بالرقم أو الاسم أو عنوان الطلب" aria-label="بحث" style="flex:2;min-width:220px" value="${esc(AQ)}">
+      ${who === "all" ? `<select id="ad" aria-label="الإدارة" style="flex:1;min-width:180px"><option value="">كل الإدارات</option>${Object.entries(DEPTS).map(([k,D]) => `<option value="${k}" ${AD === k ? "selected" : ""}>${D.n}</option>`).join("")}</select>` : ""}</div>
+    <div id="al"></div>`;
+  $("#ar").onclick = loadAdmin; $("#ao").onclick = logout; $("#ax").onclick = exportXlsx;
+  $("#aq").oninput = e => { AQ = e.target.value; drawAdmin(); };
+  if ($("#ad")) $("#ad").onchange = e => { AD = e.target.value; drawAdmin(); };
+  $("#ak").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { AF = b.dataset.f; drawAdmin(); } };
+  $("#al").onclick = onAdminClick;
+  drawAdmin(); startPoll();
+}
+function rowHtml(r){
+  const det = parseDet(r.details), m = Object.fromEntries(det), open = OPEN === r.id;
+  const urgent = ["عاجل", "الجهاز متوقف عن العمل"].includes(m["الاستعجال"]) || m["الأولوية"] === "A";
+  const dn = (DEPTS[r.dept] || {}).n || r.dept;
+  const isPrint = r.route === "print", atPed = isPrint && r.step === "ped";
+  const qlabel = k => isPrint ? ({info:"طلب تعديل من صاحب الطلب", ready:"الطباعة جاهزة للاستلام", done:"تأكيد الاستلام من مكتب الإعلام"}[k] || QA[k]) : QA[k];
+  const qkeys = Object.keys(QA).filter(k => k !== r.status && (k !== "buy" || r.dept === "mt" || r.service === "شراء عتاد تقني") && (!atPed || ["info","off"].includes(k)));
+  const pedPanel = atPed ? `<div class="ped"><b>مسار الطباعة: الطلب عندك للمراجعة</b><p class="mute" style="margin:4px 0 8px">عدّل بيانات الطباعة بنفسك، أو اطلب من صاحب الطلب تعديلها (اكتب ما تريد في «الرسالة» ثم اضغط «طلب تعديل»)، ثم حوّله إلى الإعلام لإكمال الطباعة.</p>
+    ${safeUrl(m["رابط الملفات"]) ? `<div class="att">🔗 <b>رابط الملفات:</b> <a class="btn alt" style="text-decoration:none;display:inline-block;padding:4px 14px" href="${esc(safeUrl(m["رابط الملفات"]))}" target="_blank" rel="noopener noreferrer">افتح الرابط ↗</a></div>` : ""}
+    <div class="f"><label>بيانات الطباعة (يمكنك تعديلها)</label><textarea data-pd rows="6" maxlength="3000">${esc(r.details || "")}</textarea></div>
+    <div class="f"><label>إن عدّلتَ الملف بنفسك: ارفع النسخة المعدّلة هنا (PDF أو Word أو صورة) لتُطبع بدل الأصل</label><input type="file" data-pfile accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp"></div>
+    <button class="btn alt" data-pedit type="button">حفظ تعديلي</button> <button class="btn" data-pfwd type="button">تحويل إلى الإعلام للطباعة ←</button></div>` : "";
+  const head = `<button class="rqh" data-t="${esc(r.id)}" aria-expanded="${open}">
+    <span><b dir="ltr">${esc(r.code)}</b><small>${esc(fdate(r.created_at))}</small><small>${esc(ago(r.created_at))}</small></span>
+    <span><b>${esc(r.name)}</b><small>${esc(r.section || dn)}</small></span>
+    <span>${esc(r.title)}<small>${esc(dn)} - ${esc(r.service)}</small></span>
+    <span>${urgent ? '<span class="urg">عاجل</span> ' : ""}${r.route === "print" && r.step === "ped" ? '<span class="urg" style="background:#fff7ed;color:#9a3412;border-color:#fdba74">للمراجعة</span> ' : ""}${badge(r.status)}</span></button>`;
+  if (!open) return `<div class="rq ${needsAction(r) ? "isnew" : ""}">${head}</div>`;
+  const msg = LAST && LAST.id === r.id ? LAST.text : "";
+  return `<div class="rq ${needsAction(r) ? "isnew" : ""}" data-id="${esc(r.id)}">${head}
+    <div class="rqb"><div><h3>تفاصيل الطلب</h3>
+      ${isPrint ? printSteps({s:r.status, step:r.step}) : ""}<dl class="kv">${det.length ? det.map(([k,v]) => `<dt>${esc(k || "ملاحظة")}</dt><dd>${linkify(v)}</dd>`).join("") : "<dt>التفاصيل</dt><dd>لا توجد</dd>"}</dl>${fileBlock(r)}
+      <p class="mute" style="margin:0">مقدّم الطلب: <b>${esc(r.name)}</b>${r.email ? ` - <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}<br>وصل الطلب: ${esc(fdate(r.created_at))}</p>${repHtml(r)}${tlHtml(EV[r.id], true)}</div>
+    <div><h3>الإجراء</h3>${pedPanel}
+      <div class="qa">${qkeys.map(k => `<button data-q="${k}">${qlabel(k)}</button>`).join("")}</div>
+      <div class="f"><label>${atPed ? "رسالة (لصاحب الطلب عند طلب التعديل، وللإعلام عند التحويل)" : "رسالة للموظف (تظهر له مع الحالة)"}</label><input data-n value="${esc(r.note)}" maxlength="500" placeholder="مثال: جاهز في مكتب الاستقبال"></div>
+      ${atPed ? "" : `<div class="f"><label>الحالة</label><select data-s>${Object.entries(ST).map(([k,v]) => `<option value="${k}" ${k === r.status ? "selected" : ""}>${v[0]}</option>`).join("")}</select></div>
+      <button class="btn" data-save>حفظ</button>`} <span class="mute">${esc(msg)}</span>
+      <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:12px"><button class="btn alt" data-del type="button" style="color:#b91c1c;border-color:#b91c1c">🗑 حذف الطلب نهائيًا</button></div></div></div></div>`;
+}
+function drawAdmin(){
+  const q = AQ.trim().toLowerCase();
+  const base = ADM.filter(r => (!AD || r.dept === AD) && (!q || [r.code, r.name, r.title, r.service, r.section, r.email].join(" ").toLowerCase().includes(q)));
+  const cnt = k => base.filter(r => r.status === k).length;
+  $("#ak").innerHTML = [["", "الكل", base.length], ...Object.entries(ST).map(([k,v]) => [k, v[0], cnt(k)])]
+    .filter(([k,,n]) => k === "" || n > 0 || k === AF)
+    .map(([k,l,n]) => `<button class="kpi ${AF === k ? "on" : ""}" data-f="${k}"><b>${n}</b><span>${l}</span></button>`).join("");
+  const rows = base.filter(r => !AF || r.status === AF)
+    .sort((a,b) => (needsAction(a) ? 0 : 1) - (needsAction(b) ? 0 : 1) || new Date(b.created_at) - new Date(a.created_at));
+  $("#al").innerHTML = rows.length ? rows.map(rowHtml).join("") : `<div class="card">لا توجد طلبات مطابقة.</div>`;
+}
+/* ===== تبويب بطاقات فليغيره ===== */
+let CARDS = [], CREP = {}, CTR = {}, OPENC = null;
+const myRole = () => sessionStorage.getItem("twz_role") || "";
+const canDelCards = () => sessionStorage.getItem("twz_who") === "all" || myRole() === "gm";
+const canReply = c => myRole() === "gm" || c.to_roles.includes(myRole());
+async function fetchCards(){
+  const cards = await authed("/rest/v1/cards?select=*&order=created_at.desc&limit=1000");
+  const rs = await authed("/rest/v1/card_replies?select=id,card_id,role,body,created_at&order=created_at.asc&limit=3000");
+  let trs = []; try { trs = await authed("/rest/v1/card_transfers?select=id,card_id,from_role,to_roles,note,created_at&order=created_at.asc&limit=2000"); } catch {}
+  const rep = {}, tr = {}; rs.forEach(x => (rep[x.card_id] = rep[x.card_id] || []).push(x)); trs.forEach(x => (tr[x.card_id] = tr[x.card_id] || []).push(x));
+  return {cards, rep, tr};
+}
+async function loadCards(){
+  const box = $("#tabCards"); box.innerHTML = `<p class="mute">جارٍ التحميل...</p>`;
+  try { const d = await fetchCards(); CARDS = d.cards; CREP = d.rep; CTR = d.tr; }
+  catch (x) { if (x.status === 401 || x.status === 403) return logout(); box.innerHTML = `<div class="err">تعذّر تحميل البطاقات. هل شغّلتَ ملف supabase_cards.sql؟</div>`; return; }
+  const noRole = !myRole() && sessionStorage.getItem("twz_who") !== "all";
+  box.innerHTML = (noRole ? `<div class="err">حسابك غير مرتبط بدور في المجلس التنفيذي، لذلك لا تصلك بطاقات. اطلب من مسؤول النظام تعيين دورك بالأمر add_manager (الموجود في آخر ملف supabase_cards.sql).</div>` : "") + `<div class="adh"><div><h2 style="margin:0">بطاقات فليغيره</h2><div class="mute">${CARDS.length} بطاقة موجّهة إليك${myRole() ? " (" + esc(roleName(myRole())) + ")" : ""}</div></div>
+    <button class="btn alt" id="cr">تحديث</button></div><div id="cl"></div>`;
+  $("#cr").onclick = loadCards; $("#cl").onclick = onCardClick; drawCards();
+}
+const tags = rs => rs.map(r => `<span class="rtag">${esc(roleName(r))}</span>`).join("");
+function drawCards(){
+  const el = $("#cl"); if (!el) return; const me = myRole();
+  el.innerHTML = CARDS.length ? CARDS.map(c => { const rs = CREP[c.id] || [], trs = CTR[c.id] || [], mine = c.to_roles.includes(me), others = c.to_roles.filter(r => r !== me);
+    const who = mine ? (others.length ? "أُرسلت أيضًا إلى: " + tags(others) : "موجَّهة إليك وحدك") : "إلى: " + tags(c.to_roles);
+    const avail = ROLES.filter(r => !c.to_roles.includes(r[0]));
+    return `<details class="rq ${rs.length ? "" : "isnew"}" data-id="${esc(c.id)}" ${OPENC === c.id ? "open" : ""}><summary class="rqh">
+      <span class="c1"><b dir="ltr">${esc(c.code)}</b><small>${esc(fdate(c.created_at))}</small><small>${esc(ago(c.created_at))}</small></span>
+      <span class="c2"><b>${esc(c.body.slice(0, 90))}${c.body.length > 90 ? "…" : ""}</b><small>${who}</small></span>
+      <span class="c3">من: ${esc(c.author)}</span>
+      <span class="badge" style="color:${rs.length ? "#047857" : "#b91c1c"};border-color:${rs.length ? "#047857" : "#b91c1c"}">${rs.length ? "أُجيب عنها (" + rs.length + ")" : "بلا ردّ"}</span></summary>
+      <div class="rqb"><div><h3>الملاحظة</h3><p style="white-space:pre-wrap">${esc(c.body)}</p>
+        ${c.suggestion ? `<h3>الاقتراح</h3><p style="white-space:pre-wrap">${esc(c.suggestion)}</p>` : ""}
+        <p class="mute">كتبها: <b>${esc(c.author)}</b> - ${esc(fdate(c.created_at))}</p>
+        <h3>المستلمون</h3><p>${c.to_roles.map(r => `<span class="rtag">${esc(roleName(r))}${r === me ? " (أنت)" : ""}</span>`).join("")}</p>
+        ${trs.length ? `<h3>التحويلات</h3>` + trs.map(t => `<div class="note">↪ حوّلها <b>${esc(roleName(t.from_role))}</b> إلى ${tags(t.to_roles)}${t.note ? `<br>${esc(t.note)}` : ""}<br><small class="mute">${esc(fdate(t.created_at))}</small></div>`).join("") : ""}</div>
+        <div><h3>الردود</h3>${rs.length ? rs.map(r => `<div class="note" style="background:#e7f6ee"><b>${esc(roleName(r.role))}:</b> ${esc(r.body)}<br><small class="mute">${esc(fdate(r.created_at))}</small></div>`).join("") : `<p class="mute">لم يُرسل أي رد بعد.</p>`}
+          ${canReply(c) ? `<div class="f" style="margin-top:10px"><label>ردّك على صاحب البطاقة</label><textarea data-cr maxlength="2000"></textarea></div><button class="btn" data-csend type="button">إرسال الرد</button> <span class="mute" data-cmsg></span>
+            ${avail.length ? `<details style="margin-top:14px"><summary class="mute" style="cursor:pointer">تحويل البطاقة إلى عضو آخر ليجيب عنها</summary>
+              <div class="rcs" style="margin:8px 0">${avail.map(([k,n]) => `<label class="rc"><input type="checkbox" name="fw" value="${k}">${n}</label>`).join("")}</div>
+              <div class="f"><label>ملاحظة للمحوَّل إليه (اختياري)</label><input data-fn maxlength="500"></div>
+              <button class="btn alt" data-fwd type="button">تحويل البطاقة</button> <span class="mute" data-fmsg></span></details>` : ""}` : `<p class="mute">الرد متاح لمن وُجّهت إليهم البطاقة.</p>`}
+          ${canDelCards() ? `<div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:12px"><button class="btn alt" data-cdel type="button" style="color:#b91c1c;border-color:#b91c1c">🗑 حذف البطاقة نهائيًا</button> <span class="mute" data-cdmsg></span></div>` : ""}</div></div></details>`; }).join("")
+    : `<div class="card">لا توجد بطاقات موجّهة إليك.</div>`;
+}
+async function onCardClick(e){
+  const d = e.target.closest("details.rq"); if (!d) return;
+  if (e.target.closest("[data-cdel]")) {
+    const c = CARDS.find(x => x.id === d.dataset.id), m = d.querySelector("[data-cdmsg]"); if (!c) return;
+    if (!confirm("حذف البطاقة " + c.code + " وكل ردودها نهائيًا؟ لا يمكن التراجع.")) return;
+    try {
+      const res = await authed("/rest/v1/cards?id=eq." + encodeURIComponent(c.id), {method:"DELETE", headers:{Prefer:"return=representation"}});
+      if (!res || !res.length) throw new Error("لا صلاحية (المدير العام فقط، أو لم تشغّل supabase_delete.sql)");
+      CARDS = CARDS.filter(x => x.id !== c.id); delete CREP[c.id]; delete CTR[c.id]; OPENC = null; drawCards();
+    } catch (x) { m.textContent = "تعذّر الحذف: " + x.message; }
+    return;
+  }
+  if (e.target.closest("[data-fwd]")) {
+    const m = d.querySelector("[data-fmsg]"), to = [...d.querySelectorAll("input[name=fw]:checked")].map(x => x.value);
+    if (!to.length) { m.textContent = "اختر عضوًا واحدًا على الأقل."; return; }
+    m.textContent = "جارٍ التحويل...";
+    try {
+      const r = await authed("/rest/v1/rpc/forward_card", {method:"POST", body:JSON.stringify({p_card:d.dataset.id, p_to:to, p_note:d.querySelector("[data-fn]").value.trim()})});
+      if (r === "ok") { OPENC = d.dataset.id; await loadCards(); return; }
+      m.textContent = {denied:"ليس لك صلاحية تحويل هذه البطاقة.", already:"البطاقة موجّهة إليهم أصلًا.", bad_role:"اختيار غير صحيح."}[r] || "تعذّر التحويل.";
+    } catch (x) { m.textContent = "تعذّر التحويل: " + x.message; }
+    return;
+  }
+  const b = e.target.closest("[data-csend]"); if (!b) return;
+  const t = d.querySelector("[data-cr]"), m = d.querySelector("[data-cmsg]");
+  if (!t.value.trim()) { m.textContent = "اكتب الرد أولًا."; return; }
+  b.disabled = true; m.textContent = "جارٍ الإرسال...";
+  try {
+    const r = await authed("/rest/v1/card_replies", {method:"POST", headers:{Prefer:"return=representation"}, body:JSON.stringify({card_id:d.dataset.id, body:t.value.trim()})});
+    (CREP[d.dataset.id] = CREP[d.dataset.id] || []).push(r[0]); OPENC = d.dataset.id; drawCards();
+  } catch (x) { m.textContent = "تعذّر الإرسال: " + x.message; b.disabled = false; }
+}
+
+/* ===== تبويب الاجتماع الشهري: عرض تلقائي + PowerPoint ===== */
+const LIBS = {pptx:"https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"};
+const loadLib = (src, test) => test() ? Promise.resolve() : new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = () => no(new Error("load")); document.head.appendChild(t); });
+function renderMeet(){
+  const box = $("#tabMeet"), now = new Date(), ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  box.innerHTML = `<div class="card"><h2 style="margin-top:0">عرض الاجتماع الشهري للمجلس التنفيذي</h2>
+    <p class="mute">تُعدّ المنصة تلقائيًا عرضًا بكل طلبات الشهر وما تم فيها، وبطاقات فليغيره وردودها. اختر الشهر ثم اعرضه مباشرة في الاجتماع أو نزّله كملف PowerPoint.</p>
+    <div class="row"><input id="mm" type="month" value="${ym}" style="max-width:220px" aria-label="الشهر"><button class="btn" id="mshow">عرض الاجتماع</button><button class="btn alt" id="mppt">تنزيل PowerPoint</button></div>
+    <p id="mmsg" class="mute" style="margin-top:10px"></p></div>`;
+  const go = async mode => {
+    const msg = $("#mmsg"); msg.textContent = "جارٍ إعداد العرض...";
+    try {
+      const reqs = await authed("/rest/v1/requests?select=*&order=created_at.asc&limit=2000");
+      let d = {cards:[], rep:{}}; try { d = await fetchCards(); } catch {}
+      const sl = buildSlides($("#mm").value, reqs, d.cards, d.rep, d.tr);
+      msg.textContent = sl.length + " شريحة جاهزة.";
+      if (mode === "show") openPres(sl); else await exportPptx(sl, $("#mm").value);
+    } catch (x) { msg.textContent = x.message === "load" ? "تعذّر تحميل أداة PowerPoint (تحتاج اتصالًا بالإنترنت). يمكنك استعمال «عرض الاجتماع»." : "تعذّر الإعداد: " + x.message; }
+  };
+  $("#mshow").onclick = () => go("show"); $("#mppt").onclick = () => go("ppt");
+}
+function buildSlides(ym, reqs, cards, creps, ctr){
+  ctr = ctr || {};
+  const [Y, M] = ym.split("-").map(Number), from = new Date(Y, M - 1, 1), to = new Date(Y, M, 1);
+  const inM = d => { const t = new Date(d); return t >= from && t < to; };
+  const R = reqs.filter(r => inM(r.created_at)), C = cards.filter(c => inM(c.created_at));
+  const label = from.toLocaleDateString("ar-DZ-u-nu-latn", {month:"long", year:"numeric"});
+  const G = {done:["ready","done"], prog:["new","prog","replied"], wait:["info","buy"], off:["off"]}, cnt = (a, g) => a.filter(r => G[g].includes(r.status)).length;
+  const lbl = r => (ST[r.status] || ST.new)[0], cut = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n) + "…" : t; };
+  const older = reqs.filter(r => !inM(r.created_at) && new Date(r.created_at) < from && (G.prog.includes(r.status) || G.wait.includes(r.status))).length;
+  const answered = C.filter(c => (creps[c.id] || []).length).length;
+  const out = [{k:"title", t:"اجتماع المجلس التنفيذي", sub:label + " - مدرسة تاونزة العلمية"}];
+  out.push({t:"ملخص الشهر", lines:[
+    "الطلبات الواردة: " + R.length,
+    "منجزة (جاهزة أو سُلّمت): " + cnt(R, "done"),
+    "قيد المعالجة: " + cnt(R, "prog"),
+    "بانتظار تفاصيل أو اقتناء: " + cnt(R, "wait"),
+    "ملغاة: " + cnt(R, "off"),
+    "طلبات مفتوحة من أشهر سابقة: " + older,
+    "بطاقات فليغيره: " + C.length + " (أُجيب عنها: " + answered + "، بلا ردّ: " + (C.length - answered) + ")"]});
+  const rows = Object.entries(DEPTS).map(([k, D]) => { const a = R.filter(r => r.dept === k); return [D.n, a.length, cnt(a, "done"), cnt(a, "prog"), cnt(a, "wait"), cnt(a, "off")]; });
+  out.push({t:"الطلبات حسب الإدارة", table:{head:["الإدارة","الواردة","منجزة","قيد المعالجة","بانتظار","ملغاة"], rows}});
+  Object.entries(DEPTS).forEach(([k, D]) => { const a = R.filter(r => r.dept === k); if (!a.length) return;
+    const top = a.slice(0, 10).map(r => [r.code, fdate(r.created_at), cut(r.title, 40), lbl(r), cut(r.note, 40)]);
+    out.push({t:"طلبات " + D.n, sub:a.length + " طلب" + (a.length > 10 ? " (أول 10)" : ""), table:{head:["الرقم","أُرسل في","الطلب","الحالة","إجراء الإدارة"], rows:top}}); });
+  out.push({t:"بطاقات فليغيره", lines:["عدد البطاقات هذا الشهر: " + C.length, "أُجيب عنها: " + answered, "بلا ردّ بعد: " + (C.length - answered), "تُعرض البطاقات في الشرائح التالية بالنص والردود."]});
+  C.forEach(c => { const rs = creps[c.id] || [];
+    out.push({t:"بطاقة " + c.code, sub:"من: " + c.author + " - إلى: " + c.to_roles.map(roleName).join("، "), lines:[
+      "أُرسلت في: " + fdate(c.created_at), "الملاحظة: " + cut(c.body, 600), ...(c.suggestion ? ["الاقتراح: " + cut(c.suggestion, 300)] : []),
+      ...(ctr[c.id] || []).map(t => "حُوّلت من " + roleName(t.from_role) + " إلى " + t.to_roles.map(roleName).join("، ") + " (" + fdate(t.created_at) + ")"),
+      ...(rs.length ? rs.map(r => roleName(r.role) + " (" + fdate(r.created_at) + "): " + cut(r.body, 300)) : ["لم يصل أي رد بعد."])]}); });
+  const open = C.filter(c => !(creps[c.id] || []).length);
+  if (open.length) out.push({t:"بطاقات بلا ردّ", lines:open.map(c => c.code + " - إلى: " + c.to_roles.map(roleName).join("، "))});
+  out.push({t:"قرارات الاجتماع والمتابعة", lines:["........................................","........................................","........................................"]});
+  return out;
+}
+let PS = [], PI = 0;
+function slideHtml(sl){
+  if (sl.k === "title") return `<div class="sl" style="text-align:center"><img src="logo.gif" alt="" style="height:18vh;margin:0 auto 3vh;display:block"><h1>${esc(sl.t)}</h1><div class="sub">${esc(sl.sub)}</div></div>`;
+  return `<div class="sl"><h1>${esc(sl.t)}</h1>${sl.sub ? `<div class="sub">${esc(sl.sub)}</div>` : ""}
+    ${sl.table ? `<table><tr>${sl.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${sl.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
+    ${sl.lines ? `<ul>${sl.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+function openPres(slides){
+  PS = slides; PI = 0; const p = $("#pres"); p.hidden = false;
+  p.innerHTML = `<div id="psl"></div><div class="ct"><button id="pn">التالي</button><span id="pc"></span><button id="pp">السابق</button><button id="px">إغلاق</button></div>`;
+  p.style.display = "flex"; $("#psl").style.cssText = "flex:1;display:flex;flex-direction:column;min-height:0";
+  const draw = () => { $("#psl").innerHTML = slideHtml(PS[PI]); $("#pc").textContent = (PI + 1) + " / " + PS.length; };
+  window.pgo = d => { PI = Math.max(0, Math.min(PS.length - 1, PI + d)); draw(); };
+  $("#pn").onclick = () => pgo(1); $("#pp").onclick = () => pgo(-1); $("#px").onclick = closePres; draw();
+  document.addEventListener("keydown", presKey);
+}
+function presKey(e){
+  if ($("#pres").hidden) { document.removeEventListener("keydown", presKey); return; }
+  if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); pgo(1); }
+  else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); pgo(-1); }
+  else if (e.key === "Escape") closePres();
+}
+function closePres(){ $("#pres").hidden = true; document.removeEventListener("keydown", presKey); }
+async function exportPptx(slides, ym){
+  await loadLib(LIBS.pptx, () => window.PptxGenJS);
+  const p = new PptxGenJS(), BLUE = "014BAA", F = "Tahoma"; p.layout = "LAYOUT_WIDE"; p.rtlMode = true;
+  slides.forEach(sl => {
+    const s = p.addSlide();
+    if (sl.k === "title") {
+      s.background = {color:BLUE}; s.addShape(p.ShapeType.rect, {x:0, y:6.9, w:13.33, h:0.6, fill:{color:"F44C10"}});
+      s.addText(sl.t, {x:0.6, y:2.3, w:12.1, h:1.3, fontSize:44, bold:true, color:"FFFFFF", align:"center", rtlMode:true, fontFace:F});
+      s.addText(sl.sub, {x:0.6, y:3.7, w:12.1, h:0.8, fontSize:24, color:"CFDCF7", align:"center", rtlMode:true, fontFace:F}); return;
+    }
+    s.addShape(p.ShapeType.rect, {x:0, y:0, w:13.33, h:1.1, fill:{color:BLUE}}); s.addShape(p.ShapeType.rect, {x:0, y:1.1, w:13.33, h:0.08, fill:{color:"F44C10"}});
+    s.addText(sl.t, {x:0.5, y:0.15, w:12.3, h:0.8, fontSize:28, bold:true, color:"FFFFFF", align:"right", rtlMode:true, fontFace:F});
+    let y = 1.35;
+    if (sl.sub) { s.addText(sl.sub, {x:0.5, y, w:12.3, h:0.5, fontSize:16, color:"555555", align:"right", rtlMode:true, fontFace:F}); y += 0.6; }
+    if (sl.table) {
+      const rows = [sl.table.head.map(h => ({text:h, options:{bold:true, color:"FFFFFF", fill:{color:BLUE}, align:"center"}})), ...sl.table.rows.map(r => r.map(c => ({text:String(c), options:{align:"center"}})))];
+      s.addTable(rows, {x:0.5, y, w:12.3, fontSize:14, fontFace:F, border:{type:"solid", color:"BBBBBB", pt:1}, rtlMode:true, valign:"middle"});
+    }
+    if (sl.lines) s.addText(sl.lines.map(l => ({text:l, options:{bullet:true, breakLine:true}})), {x:0.5, y, w:12.3, h:7.2 - y, fontSize:20, color:"222222", align:"right", valign:"top", rtlMode:true, fontFace:F});
+  });
+  await p.writeFile({fileName:"اجتماع-المجلس-" + ym + ".pptx"});
+}
+
+/* تحديث تلقائي كل دقيقة أثناء فتح اللوحة، مع عدّاد في عنوان التبويب للطلبات الجديدة */
+const BASE_TITLE = document.title; let POLL = null, NEWN = 0;
+function startPoll(){ clearInterval(POLL); POLL = setInterval(pollAdmin, 60000); }
+async function pollAdmin(){
+  if (!tok() || !location.hash.startsWith("#admin")) return;
+  const a = document.activeElement; if (a && a.closest && a.closest("#al")) return;   // لا نقاطع من يكتب رسالة
+  try {
+    const rows = await authed("/rest/v1/requests?select=*&order=created_at.desc&limit=500");
+    const old = new Map(ADM.map(r => [r.id, r.status])), fresh = rows.filter(r => !old.has(r.id) || (r.status === "replied" && old.get(r.id) !== "replied"));
+    ADM = rows; if (fresh.length) { await loadReplies(); await loadEvents(); }
+    if (fresh.length) { NEWN += fresh.length; if (document.hidden) document.title = "(" + NEWN + ") طلب جديد - " + BASE_TITLE; drawAdmin(); }
+  } catch {}
+}
+addEventListener("focus", () => { NEWN = 0; document.title = BASE_TITLE; });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { NEWN = 0; document.title = BASE_TITLE; } });
+/* تصدير إلى Excel (.xlsx): تُحمَّل مكتبة SheetJS عند أول ضغطة فقط */
+const XLSX_SRC = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+function loadXlsx(){
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, no) => { const t = document.createElement("script"); t.src = XLSX_SRC; t.onload = ok; t.onerror = () => no(new Error("load")); document.head.appendChild(t); });
+}
+async function exportXlsx(){
+  const btn = $("#ax"), txt = btn.textContent; btn.disabled = true; btn.textContent = "جارٍ التجهيز...";
+  try {
+    await loadXlsx();
+    const q = AQ.trim().toLowerCase();
+    const rows = ADM.filter(r => (!AD || r.dept === AD) && (!AF || r.status === AF) &&
+      (!q || [r.code, r.name, r.title, r.service, r.section, r.email].join(" ").toLowerCase().includes(q)));
+    const head = ["الرقم","التاريخ","الإدارة","الاسم","القسم أو المادة","الخدمة","العنوان","الحالة","آخر إجراء","رسالة للموظف","التفاصيل"];
+    const data = [head, ...rows.map(r => [r.code, new Date(r.created_at), (DEPTS[r.dept] || {}).n || r.dept, r.name, r.section || "",
+      r.service, r.title, (ST[r.status] || ST.new)[0], new Date(r.updated_at || r.created_at), r.note || "", String(r.details || "").replace(/\n/g, "\n")])];
+    const ws = XLSX.utils.aoa_to_sheet(data, {cellDates:true});
+    ws["!cols"] = [16,18,24,20,18,22,32,20,18,30,60].map(w => ({wch:w}));
+    for (let i = 1; i < data.length; i++) { const c = ws["B" + (i + 1)]; if (c) c.z = "yyyy-mm-dd hh:mm"; const c2 = ws["I" + (i + 1)]; if (c2) c2.z = "yyyy-mm-dd hh:mm"; }
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "الطلبات");
+    wb.Workbook = {Views:[{RTL:true}]};
+    XLSX.writeFile(wb, "طلبات-" + new Date().toISOString().slice(0,10) + ".xlsx");
+  } catch (x) {
+    if (confirm("تعذّر تحميل أداة Excel (تحتاج اتصالًا بالإنترنت). هل تريد تنزيل الطلبات بصيغة CSV بدلًا منها؟")) exportCsv();
+  } finally { btn.disabled = false; btn.textContent = txt; }
+}
+function exportCsv(){
+  const q = AQ.trim().toLowerCase();
+  const rows = ADM.filter(r => (!AD || r.dept === AD) && (!AF || r.status === AF) &&
+    (!q || [r.code, r.name, r.title, r.service, r.section, r.email].join(" ").toLowerCase().includes(q)));
+  const cell = v => '"' + String(v ?? "").replace(/"/g, '""').replace(/\n/g, " | ") + '"';
+  const head = ["الرقم","التاريخ","الإدارة","الاسم","الخدمة","العنوان","الحالة","آخر إجراء","رسالة للموظف","التفاصيل"];
+  const lines = [head, ...rows.map(r => [r.code, fdate(r.created_at), (DEPTS[r.dept] || {}).n || r.dept, r.name, r.service, r.title, (ST[r.status] || ST.new)[0], fdate(r.updated_at || r.created_at), r.note, r.details])];
+  const blob = new Blob(["\ufeff" + lines.map(l => l.map(cell).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "طلبات-" + new Date().toISOString().slice(0,10) + ".csv"; a.click();
+}
+async function saveReq(id, status, note){
+  try {
+    const res = await authed("/rest/v1/requests?id=eq." + encodeURIComponent(id), {method:"PATCH", headers:{Prefer:"return=representation"},
+      body:JSON.stringify({status, note})});
+    const u = res && res[0]; if (!u) throw new Error("لا صلاحية لتعديل هذا الطلب");
+    const i = ADM.findIndex(x => x.id === u.id); if (i > -1) ADM[i] = u;
+    LAST = {id, text:"تم الحفظ"};
+  } catch (x) { LAST = {id, text:"تعذّر الحفظ: " + x.message}; }
+  drawAdmin();
+}
+async function pedAct(c, kind){
+  const id = c.dataset.id, note = c.querySelector("[data-n]").value.trim(), fin = c.querySelector("[data-pfile]"), file = (fin && fin.files[0]) || null;
+  const rq = ADM.find(x => x.id === id), nd = c.querySelector("[data-pd]").value, changed = !!rq && nd !== (rq.details || "");
+  if (kind === "fwd" && !confirm("تحويل الطلب إلى الإعلام لإكمال الطباعة؟")) return;
+  const fail = {denied:"ليس لك صلاحية", empty:"بيانات الطباعة فارغة", not_found:"الطلب غير موجود", bad_file:"تعذّر اعتماد الملف المرفوع"};
+  try {
+    if (file) {
+      const bad = fileProblem(file); if (bad) throw new Error(bad);
+      const up = await uploadPrintFile(file, "ped", true);
+      const a = await authed("/rest/v1/rpc/ped_attach_file", {method:"POST", body:JSON.stringify({p_request:id, p_path:up.path, p_name:up.name, p_note:note || null})});
+      if (a !== "ok") throw new Error(fail[a] || a);
+    }
+    if (changed || (kind === "edit" && !file)) {   // حفظ تعديل النص (وعند التحويل لا يضيع تعديل لم يُحفظ بعد)
+      const e = await authed("/rest/v1/rpc/ped_edit_print", {method:"POST", body:JSON.stringify({p_request:id, p_details:nd, p_note:note || null})});
+      if (e !== "ok") throw new Error(fail[e] || e);
+    }
+    if (kind === "fwd") {
+      const r = await authed("/rest/v1/rpc/forward_print", {method:"POST", body:JSON.stringify({p_request:id, p_note:note || null})});
+      if (r !== "ok") throw new Error(fail[r] || r);
+    }
+    LAST = {id, text: kind === "edit" ? "تم حفظ التعديل" : "حُوّل الطلب إلى الإعلام"}; await loadAdmin();
+  } catch (x) { LAST = {id, text:"تعذّر الإجراء: " + x.message}; drawAdmin(); }
+}
+async function delReq(id){
+  const r = ADM.find(x => x.id === id); if (!r) return;
+  if (!confirm("حذف الطلب " + r.code + " نهائيًا؟ لا يمكن التراجع، وسيختفي من الإحصاءات ومن عرض الاجتماع.")) return;
+  try {
+    const res = await authed("/rest/v1/requests?id=eq." + encodeURIComponent(id), {method:"DELETE", headers:{Prefer:"return=representation"}});
+    if (!res || !res.length) throw new Error("لا صلاحية لحذف هذا الطلب (أو لم تشغّل supabase_delete.sql)");
+    ADM = ADM.filter(x => x.id !== id); OPEN = null; LAST = null;
+  } catch (x) { LAST = {id, text:"تعذّر الحذف: " + x.message}; }
+  drawAdmin();
+}
+function onAdminClick(e){
+  const t = e.target.closest("[data-t]");
+  if (t) { OPEN = OPEN === t.dataset.t ? null : t.dataset.t; LAST = null; drawAdmin(); return; }
+  const of = e.target.closest("[data-openf]"); if (of) return openFile(of.dataset.openf);
+  const c = e.target.closest(".rq[data-id]"); if (!c) return;
+  if (e.target.closest("[data-del]")) return delReq(c.dataset.id);
+  if (e.target.closest("[data-pedit]")) return pedAct(c, "edit");
+  if (e.target.closest("[data-pfwd]")) return pedAct(c, "fwd");
+  const note = c.querySelector("[data-n]").value.trim();
+  const q = e.target.closest("[data-q]");
+  if (q) {
+    if (q.dataset.q === "info" && !note) { LAST = {id:c.dataset.id, text:"اكتب في خانة الرسالة ما تريد تعديله أو توضيحه."}; return drawAdmin(); }
+    return saveReq(c.dataset.id, q.dataset.q, note);
+  }
+  if (e.target.closest("[data-save]")) saveReq(c.dataset.id, c.querySelector("[data-s]").value, note);
+}
+if (!CONFIGURED) document.querySelector("main").insertAdjacentHTML("afterbegin", '<div class="err">لم يُضبط الربط بقاعدة البيانات بعد: ضع SB_URL وSB_KEY في أعلى كود الصفحة.</div>');
+/* التطبيق: عامل الخدمة وزر التثبيت */
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+let DEFERRED = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent), PHONE = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+const showInstall = () => { if (!standalone()) $("#install").hidden = false; };
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); DEFERRED = e; showInstall(); });
+addEventListener("appinstalled", () => { $("#install").hidden = true; DEFERRED = null; });
+if (PHONE) showInstall();
+$("#instBtn").onclick = async () => {
+  if (DEFERRED) { DEFERRED.prompt(); await DEFERRED.userChoice.catch(() => {}); DEFERRED = null; $("#install").hidden = true; return; }
+  $("#instTxt").textContent = IOS ? "في Safari: اضغط زر المشاركة (المربع والسهم) ثم «إضافة إلى الشاشة الرئيسية»." : "من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+};
+route();
+</script>
+</body>
+</html>
