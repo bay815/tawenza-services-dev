@@ -2044,7 +2044,7 @@ document.addEventListener('submit', e => {
 function refreshTable() { const tb = $('#tbl'); if (!tb) return; const base = VIEW === 'inbox' ? mine().filter(r => ['submitted', 'under_study', 'needs_info'].includes(r.status)) : role() === 'photographer' ? myTasks() : mine().filter(r => r.requesterId === ME || r.reviewerId === ME); tb.innerHTML = reqTable(applyF(base), { src: VIEW === 'inbox', own: VIEW === 'mine' && role() !== 'photographer', empty: 'لا توجد نتائج' }) }
 
 /* ===== ربط النموذج بقاعدة بيانات المنصة (المرحلة 1: واجهة الموظف) ===== */
-const SB_URL = 'https://vzvkpobtsvofizagiraa.supabase.co', SB_KEY = 'sb_publishable_H7POoqOnaMziz9IZFMt0fQ_2f0SzbgJ';
+const SB_URL = 'https://qfdsapkueavwkhchxijl.supabase.co', SB_KEY = 'sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F';
 let TOKEN = ''; try { TOKEN = sessionStorage.getItem('md_tok') || '' } catch (e) {}
 let STAFF_OK = false;
 const setTok = t => { TOKEN = t; STAFF_OK = false; try { t ? sessionStorage.setItem('md_tok', t) : sessionStorage.removeItem('md_tok') } catch (e) {} };
