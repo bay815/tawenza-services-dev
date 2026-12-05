@@ -272,6 +272,7 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
     <summary><span class="ab-ic" aria-hidden="true">💡</span><span>ما فكرة المنصة؟ تعرّف على خدماتها وطريقة استعمالها<small>اضغط هنا لعرض الشرح المبسّط</small></span></summary>
     <div id="aboutBody"></div>
   </details>
+  <div id="managerHomeLinks" hidden></div>
   <h2>الإدارات والخدمات</h2>
   <div class="dept-grid" id="deptCards"></div>
   <h2>روابط المدرسة ومنصاتها</h2>
@@ -472,7 +473,7 @@ function showGate(note){
             sessionStorage.setItem("twz_who", result.dept);
             sessionStorage.setItem("twz_role", result.role || (["it","md","hr","mt"].includes(result.dept) ? result.dept : ""));
             g.remove();
-            if (location.hash !== "#admin") location.hash = "admin";
+            if (location.hash !== "#home") location.hash = "home";
             route();
             return;
           }
@@ -493,7 +494,7 @@ function showGate(note){
         setMdt(staff.token); setWho(staff.staff_id, staffName);
         try { sessionStorage.setItem("twz_staff_auth_v","2"); sessionStorage.setItem("twz_staff_role",staff.role || "employee"); } catch {}
         g.remove();
-        location.replace("media.html");
+        location.replace("index.html#home");
       } catch (error) {
         errorBox.textContent = error.message || "تعذر تسجيل الدخول. تحقق من بياناتك.";
         errorBox.hidden = false;
@@ -523,7 +524,7 @@ function showGate(note){
         await sb("/rest/v1/rpc/md_staff_change_password", {method:"POST", body:JSON.stringify({p_token:token, p_new_password:p})});
         setMdt(token); setWho(staffId, staffName);
         try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", staffRole || "employee"); } catch {}
-        g.remove(); location.replace("media.html");
+        g.remove(); location.replace("index.html#home");
       } catch (x) { er.textContent = x.message || "تعذر تغيير كلمة المرور."; er.hidden = false; b.disabled = false; }
     };
     document.getElementById("staff-new-password").focus();
@@ -694,10 +695,12 @@ function route(){
   if (needGate()) { showGate(); return; }
   if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
-  if (MDT()) { location.replace("media.html"); return; }
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
-  if (sessionStorage.getItem("twz_tok")) h = "admin";
-  $("#nav").hidden = !!sessionStorage.getItem("twz_tok");
+  const isCouncilManager = !!sessionStorage.getItem("twz_tok");
+  $("#nav").hidden = false;
+  const managerNav = $("#nav a[data-v=\"admin\"]");
+  if (isCouncilManager && !managerNav) $("#nav").insertAdjacentHTML("beforeend", '<a href="#admin" data-v="admin">لوحة المجلس</a>');
+  if (!isCouncilManager && managerNav) managerNav.remove();
   if (h === "md") { location.replace("media.html"); return; }
   if (h === "admin-cards") { WANT_TAB = "cards"; h = "admin"; }   // رابط الإشعار يفتح تبويب البطاقات
   const d = isDept(h);
@@ -712,6 +715,7 @@ function route(){
   if (d) renderDept(h);
   if (h === "track") { renderMine(); renderMyCards(); }
   if (h === "admin") renderAdmin();
+  if (h === "home" && isCouncilManager) loadManagerHomeLinks();
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
@@ -810,7 +814,7 @@ function buildAbout(){
 buildAbout();
 
 /* أعضاء المجلس التنفيذي */
-const ROLES = [["gm","المدير العام"],["fin","المدير المالي"],["it","مدير التقنية"],["md","مدير الإعلام"],["kg","مديرة التحضيري"],["mt","مدير الصيانة"],["adm","المدير الإداري"],["ped","المدير البيداغوجي"],["qa","مدير الجودة والأمانة"],["hr","مدير الموارد البشرية"],["act","مسؤول الأنشطة"],["sup_p","مشرف بيداغوجي الابتدائي"],["sup_m","مشرف بيداغوجي المتوسط"],["sup_s","مشرف بيداغوجي الثانوي"],["photo","مسؤول التصوير والمونتاج"]];
+const ROLES = [["gm","المدير العام"],["fin","المدير المالي"],["it","مدير التقنية"],["md","مدير الإعلام"],["kg","مديرة التحضيري"],["mt","مدير الصيانة"],["adm","المدير الإداري"],["ped","المدير البيداغوجي"],["qa","مدير الجودة والأمانة"],["hr","مدير الموارد البشرية"],["par","مدير شؤون الأولياء ونائب المدير العام"],["act","مسؤول الأنشطة"],["sup_p","مشرف بيداغوجي الابتدائي"],["sup_m","مشرف بيداغوجي المتوسط"],["sup_s","مشرف بيداغوجي الثانوي"],["photo","مسؤول التصوير والمونتاج"]];
 const roleName = c => (ROLES.find(r => r[0] === c) || [c, "عضو المجلس"])[1];
 $("#croles").innerHTML = ROLES.map(([k,n]) => `<label class="rc"><input type="checkbox" name="to" value="${k}">${n}</label>`).join("");
 
@@ -1117,8 +1121,8 @@ function renderAdmin(){
   loadWelcome(); loadMgrLinks(); loadHrLink(); loadCnLink(); loadMdLink(); loadAdmin();
   if (WANT_TAB === "cards") { WANT_TAB = ""; $('#atabs button[data-t="cards"]').click(); }
 }
-const ROLE_ICON = {gm:"🏛️", fin:"💰", it:"💻", md:"📣", kg:"🧸", mt:"🔧", adm:"🗂️", ped:"🎓", qa:"✅", hr:"👥"};
-const ROLE_UNIT = {gm:"جميع الإدارات", fin:"الإدارة المالية", kg:"قسم التحضيري", adm:"الإدارة الإدارية", ped:"الإدارة البيداغوجية", qa:"إدارة الجودة والأمانة"};
+const ROLE_ICON = {gm:"🏛️", fin:"💰", it:"💻", md:"📣", kg:"🧸", mt:"🔧", adm:"🗂️", ped:"🎓", qa:"✅", hr:"👥", par:"👪"};
+const ROLE_UNIT = {gm:"جميع الإدارات", fin:"الإدارة المالية", kg:"قسم التحضيري", adm:"الإدارة الإدارية", ped:"الإدارة البيداغوجية", qa:"إدارة الجودة والأمانة", par:"شؤون الأولياء ونائب المدير العام"};
 function welcomeHtml(name){
   const role = myRole(), dept = sessionStorage.getItem("twz_who") || "", title = (ROLES.find(r => r[0] === role) || [])[1] || "",
     unit = ROLE_UNIT[role] || (DEPTS[dept] ? "إدارة " + DEPTS[dept].n : ""), now = new Date(), greet = now.getHours() < 12 ? "صباح الخير" : "مساء الخير";
@@ -1141,6 +1145,18 @@ async function loadHrLink(){
     const lv = await authed("/rest/v1/rpc/hr_level", {method:"POST", body:"{}"});
     el.innerHTML = lv ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🧾</div><div class="hrc-tx"><b>سندات الاستفادة من الجهات المتعاقدة</b><small>إدارة الموارد البشرية · إصدار السندات وتسجيلها وأرشفتها ومتابعتها</small></div><a class="hrc-btn" href="hr-vouchers.html">فتح الأداة ←</a></div><div class="hrc"><div class="hrc-ico" aria-hidden="true">✉️</div><div class="hrc-tx"><b>سجل المراسلات ودليل الملفات الإدارية</b><small>إدارة الموارد البشرية · رسائل جاهزة للنسخ وقوائم الوثائق المطلوبة</small></div><a class="hrc-btn" href="hr-docs.html">فتح الأداة ←</a></div>` : "";
   } catch { el.innerHTML = ""; }
+}
+async function loadManagerHomeLinks(){
+  const box = $("#managerHomeLinks"); if (!box) return;
+  box.hidden = false;
+  box.innerHTML = `<div class="card"><p class="mute" style="margin:0">جارٍ تحميل روابط المجلس...</p></div>`;
+  await Promise.all([loadMgrLinks(), loadHrLink(), loadCnLink(), loadMdLink()]);
+  const parts = ["#mgrLinks", "#hrLink", "#cnLink", "#mdLink"].map(id => $(id)).filter(x => x && x.innerHTML.trim()).map(x => x.innerHTML);
+  box.innerHTML = parts.join("");
+  if (sessionStorage.getItem("twz_role") === "it" || sessionStorage.getItem("twz_who") === "it") {
+    box.insertAdjacentHTML("afterbegin", `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🔐</div><div class="hrc-tx"><b>إدارة حسابات الموظفين</b><small>إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها</small></div><a class="hrc-btn" href="staff-accounts.html">فتح إدارة الحسابات ←</a></div>`);
+  }
+  box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد على البطاقات الموجّهة إليك ومتابعة الطلبات.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
 }
 async function loadMdLink(){
   const el = $("#mdLink"); if (!el) return;
