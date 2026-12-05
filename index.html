@@ -264,7 +264,7 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
       <span class="pill">المنصة الرقمية الموحدة - العام الدراسي 2026-2027</span>
       <h1>مرحبًا بك في المنصة الرقمية لمدرسة تاونزة العلمية</h1>
       <p>اختر الإدارة المعنية، وقدّم طلبك، وتابع حالته من مكان واحد: جاهز للاستلام، أو قيد التنفيذ، أو يحتاج مزيدًا من التفاصيل.</p>
-      <div class="row"><a class="btn ghost" href="#track">متابعة حالة طلباتي</a></div>
+      <div class="row"><a class="btn ghost" href="#track">متابعة حالة طلباتي</a><a class="btn" href="#admin">دخول المسؤولين</a></div>
     </div>
   </div>
   <div id="install" class="card inst" hidden><div><b>📲 ثبّت المنصة على هاتفك</b><div class="mute" id="instTxt">تُفتح كتطبيق من الشاشة الرئيسية، بسرعة ودون كتابة الرابط.</div></div><button class="btn" id="instBtn" type="button">تثبيت</button></div>
@@ -361,7 +361,7 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
 <div id="pres" hidden></div>
 </main>
 <footer><img src="logo.gif" alt="" height="56"><div>مدرسة تاونزة العلمية - المنصة الرقمية للخدمات</div><div class="flinks" id="flinks"></div>
-<div style="margin-top:6px"><a href="#admin" style="color:var(--mute)">دخول المسؤولين</a> · <a href="#" id="mdwho" style="color:var(--mute)" hidden>اختيار الاسم</a> · <a href="#" id="mdout" style="color:var(--mute)">إنهاء جلسة الموظف</a></div></footer>
+<div style="margin-top:6px"><a href="#" id="mdwho" style="color:var(--mute)" hidden>اختيار الاسم</a> · <a href="#" id="mdout" style="color:var(--mute)">إنهاء جلسة الموظف</a></div></footer>
 
 <script>
 /* ضع هنا بيانات مشروعك من Supabase: Project Settings ثم API */
@@ -435,9 +435,8 @@ function showGate(note){
         <div id="gerr" class="gt-err" role="alert" ${note ? "" : "hidden"}>${note ? note : ""}</div>
         <button class="btn gt-btn" id="gbtn" type="submit">دخول</button>
         <p class="gt-foot">إذا لم تستلم كلمة المرور أو نسيتها، تواصل مع مدير التقنية أو مدير الإعلام والتسويق.</p>
-        <p class="gt-foot"><a href="#admin" id="gadm">دخول المسؤولين</a></p>
+        
       </form>`);
-    document.getElementById("gadm").onclick = () => { g.remove(); };
     document.getElementById("staff-login-show").onclick = () => { const i = document.getElementById("staff-login-password"), sh = i.type === "password"; i.type = sh ? "text" : "password"; document.getElementById("staff-login-show").textContent = sh ? "إخفاء" : "إظهار"; };
     document.getElementById("staff-login-form").onsubmit = async e => {
       e.preventDefault();
@@ -1035,20 +1034,21 @@ function renderAdmin(){
   if (!tok()) {
     box.innerHTML = `<h2 style="margin-top:0">دخول المسؤولين</h2><form id="lg" class="card" style="max-width:420px">
       <div id="lgerr" class="err" hidden></div>
-      <div class="f"><label for="lm">الاسم الكامل</label><input id="lm" type="text" required maxlength="160" autocomplete="username"></div>
-      <div class="f"><label for="lp">كلمة المرور</label><input id="lp" type="password" required autocomplete="current-password"></div>
+      <div class="f"><label for="lm">البريد الإلكتروني أو اسم المستخدم</label><input id="lm" type="text" required maxlength="254" autocomplete="username" placeholder="أدخل البريد أو اسم المستخدم"></div>
+      <div class="f"><label for="lp">كلمة المرور</label><div class="row" style="align-items:center;gap:8px"><input id="lp" type="password" required autocomplete="current-password" style="flex:1"><button class="btn alt" id="lpToggle" type="button" aria-pressed="false">إظهار</button></div></div>
       <button class="btn" type="submit">دخول</button></form>`;
+    $("#lpToggle").onclick = () => { const p=$("#lp"),show=p.type==="password";p.type=show?"text":"password";$("#lpToggle").textContent=show?"إخفاء":"إظهار";$("#lpToggle").setAttribute("aria-pressed",String(show)); };
     $("#lg").onsubmit = async ev => {
       ev.preventDefault();
       const e2 = $("#lgerr"); e2.hidden = true;
       try {
-        const response = await fetch(SB_URL + "/functions/v1/manager-login", {method:"POST", headers:{apikey:SB_KEY,"Content-Type":"application/json"}, body:JSON.stringify({full_name:$("#lm").value.trim(),password:$("#lp").value})});
+        const response = await fetch(SB_URL + "/functions/v1/manager-login", {method:"POST", headers:{apikey:SB_KEY,"Content-Type":"application/json"}, body:JSON.stringify({identifier:$("#lm").value.trim(),password:$("#lp").value})});
         const j = await response.json();
         if (!response.ok || !j.success) throw new Error(j.error || "بيانات الدخول غير صحيحة.");
         ["md_tok","md_who","md_who_name","md_who_skip","twz_staff_role","twz_staff_auth_v"].forEach(k => sessionStorage.removeItem(k));
         sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", j.dept); sessionStorage.setItem("twz_role", j.role || (["it","md","hr","mt"].includes(j.dept) ? j.dept : ""));
         renderAdmin();
-      } catch (x) { e2.hidden = false; e2.textContent = x.message === "not-manager" ? "هذا الحساب غير مخوّل بإدارة الطلبات." : "تعذّر الدخول. تحقق من البريد وكلمة المرور."; }
+      } catch (x) { e2.hidden = false; e2.textContent = x.message || "تعذّر الدخول. تحقق من الاسم وكلمة المرور."; }
     };
     return;
   }
