@@ -477,10 +477,10 @@ function showGate(note){
             return;
           }
           managerFailure = new Error(result.error || "بيانات المسؤول غير صحيحة.");
-          if (response.status >= 500) throw managerFailure;
+          if (response.status >= 500) { managerFailure.isServiceFailure = true; throw managerFailure; }
         } catch (managerError) {
           if (managerError && managerError.message && !managerFailure) managerFailure = managerError;
-          if (managerError && managerError.name === "TypeError") throw new Error("تعذر الاتصال بخدمة الدخول. حاول مجددًا.");
+          if ((managerError && managerError.isServiceFailure) || (managerError && managerError.name === "TypeError")) throw new Error("تعذر الاتصال بخدمة الدخول. حاول مجددًا.");
         }
         const staff = await sb("/rest/v1/rpc/md_staff_login", {
           method:"POST",
