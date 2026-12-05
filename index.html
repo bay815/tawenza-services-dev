@@ -814,7 +814,7 @@ function buildAbout(){
 buildAbout();
 
 /* أعضاء المجلس التنفيذي */
-const ROLES = [["gm","المدير العام"],["fin","المدير المالي"],["it","مدير التقنية"],["md","مدير الإعلام"],["kg","مديرة التحضيري"],["mt","مدير الصيانة"],["adm","المدير الإداري"],["ped","المدير البيداغوجي"],["qa","مدير الجودة والأمانة"],["hr","مدير الموارد البشرية"],["act","مسؤول الأنشطة"],["sup_p","مشرف بيداغوجي الابتدائي"],["sup_m","مشرف بيداغوجي المتوسط"],["sup_s","مشرف بيداغوجي الثانوي"],["photo","مسؤول التصوير والمونتاج"]];
+const ROLES = [["gm","المدير العام"],["fin","المدير المالي"],["it","مدير التقنية"],["md","مدير الإعلام"],["kg","مديرة التحضيري"],["mt","مدير الصيانة"],["adm","المدير الإداري"],["ped","المدير البيداغوجي"],["qa","مدير الجودة والأمانة"],["hr","مدير الموارد البشرية"],["par","مدير شؤون الأولياء ونائب المدير العام"],["act","مسؤول الأنشطة"],["sup_p","مشرف بيداغوجي الابتدائي"],["sup_m","مشرف بيداغوجي المتوسط"],["sup_s","مشرف بيداغوجي الثانوي"],["photo","مسؤول التصوير والمونتاج"]];
 const roleName = c => (ROLES.find(r => r[0] === c) || [c, "عضو المجلس"])[1];
 $("#croles").innerHTML = ROLES.map(([k,n]) => `<label class="rc"><input type="checkbox" name="to" value="${k}">${n}</label>`).join("");
 
@@ -1121,8 +1121,8 @@ function renderAdmin(){
   loadWelcome(); loadMgrLinks(); loadHrLink(); loadCnLink(); loadMdLink(); loadAdmin();
   if (WANT_TAB === "cards") { WANT_TAB = ""; $('#atabs button[data-t="cards"]').click(); }
 }
-const ROLE_ICON = {gm:"🏛️", fin:"💰", it:"💻", md:"📣", kg:"🧸", mt:"🔧", adm:"🗂️", ped:"🎓", qa:"✅", hr:"👥"};
-const ROLE_UNIT = {gm:"جميع الإدارات", fin:"الإدارة المالية", kg:"قسم التحضيري", adm:"الإدارة الإدارية", ped:"الإدارة البيداغوجية", qa:"إدارة الجودة والأمانة"};
+const ROLE_ICON = {gm:"🏛️", fin:"💰", it:"💻", md:"📣", kg:"🧸", mt:"🔧", adm:"🗂️", ped:"🎓", qa:"✅", hr:"👥", par:"👪"};
+const ROLE_UNIT = {gm:"جميع الإدارات", fin:"الإدارة المالية", kg:"قسم التحضيري", adm:"الإدارة الإدارية", ped:"الإدارة البيداغوجية", qa:"إدارة الجودة والأمانة", par:"شؤون الأولياء ونائب المدير العام"};
 function welcomeHtml(name){
   const role = myRole(), dept = sessionStorage.getItem("twz_who") || "", title = (ROLES.find(r => r[0] === role) || [])[1] || "",
     unit = ROLE_UNIT[role] || (DEPTS[dept] ? "إدارة " + DEPTS[dept].n : ""), now = new Date(), greet = now.getHours() < 12 ? "صباح الخير" : "مساء الخير";
@@ -1153,7 +1153,10 @@ async function loadManagerHomeLinks(){
   await Promise.all([loadMgrLinks(), loadHrLink(), loadCnLink(), loadMdLink()]);
   const parts = ["#mgrLinks", "#hrLink", "#cnLink", "#mdLink"].map(id => $(id)).filter(x => x && x.innerHTML.trim()).map(x => x.innerHTML);
   box.innerHTML = parts.join("");
-  box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد عليها ومتابعة حالتها.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
+  if (sessionStorage.getItem("twz_role") === "it" || sessionStorage.getItem("twz_who") === "it") {
+    box.insertAdjacentHTML("afterbegin", `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🔐</div><div class="hrc-tx"><b>إدارة حسابات الموظفين</b><small>إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها</small></div><a class="hrc-btn" href="staff-accounts.html">فتح إدارة الحسابات ←</a></div>`);
+  }
+  box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد على البطاقات الموجّهة إليك ومتابعة الطلبات.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
 }
 async function loadMdLink(){
   const el = $("#mdLink"); if (!el) return;
