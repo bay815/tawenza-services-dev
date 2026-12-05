@@ -84,7 +84,7 @@ summary{cursor:pointer;font-weight:800;color:var(--bd)}
 <div id="app"></div><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SB_URL='https://vzvkpobtsvofizagiraa.supabase.co',SB_KEY='sb_publishable_H7POoqOnaMziz9IZFMt0fQ_2f0SzbgJ';
+const SB_URL='https://qfdsapkueavwkhchxijl.supabase.co',SB_KEY='sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F';
 const tok=()=>sessionStorage.getItem('twz_tok'),toPlatform=()=>location.replace('index.html#admin');
 async function refresh(){const rt=sessionStorage.getItem('twz_rt');if(!rt)return false;
  try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:rt})});
