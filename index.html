@@ -446,6 +446,7 @@ function showGate(note){
         const r = await sb("/rest/v1/rpc/md_staff_login", {method:"POST", body:JSON.stringify({p_full_name:document.getElementById("staff-login-name").value.trim(), p_code:document.getElementById("staff-login-password").value})});
         if (!r || !r.token || !r.staff_id) throw new Error("تعذر تسجيل الدخول. تحقق من الاسم وكلمة المرور.");
         const staffName = r.full_name || document.getElementById("staff-login-name").value.trim();
+        try { ["twz_tok","twz_rt","twz_who","twz_role","twz_nm"].forEach(k => sessionStorage.removeItem(k)); } catch {}
         if (r.must_change_password) { changePassword(r.token, r.staff_id, staffName, r.role); return; }
         setMdt(r.token); setWho(r.staff_id, staffName);
         try { sessionStorage.setItem("twz_staff_auth_v", "2"); sessionStorage.setItem("twz_staff_role", r.role || "employee"); } catch {}
