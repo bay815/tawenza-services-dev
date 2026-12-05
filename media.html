@@ -2239,7 +2239,7 @@ async function bootAll() {
   } else needCode();
 }
 function needCode() { try { sessionStorage.setItem('md_next', 'media.html') } catch (e) {} location.replace('index.html') }
-document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); location.href = 'index.html' } }, true);
+document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); if (STAFF_SESSION_ROLE) { setTok(''); ['md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v'].forEach(k => sessionStorage.removeItem(k)); } location.href = 'index.html' } }, true);
 
 async function loadPrices() { const j = ISMGR ? await mrpc('md_prices_get', {}) : await rpc('md_prices_get', { p_token: TOKEN }); S.prices = { table: j.table || {}, papers: j.papers || {}, sizes: j.sizes || {}, updatedAt: j.updatedAt || null, by: null } }
 /* ----- إدارة الموظفين: بلا بريد ولا كود ولا أدوار (الأدوار من حسابات المنصة) ----- */
