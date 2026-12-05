@@ -694,7 +694,10 @@ function route(){
   if (needGate()) { showGate(); return; }
   if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
+  if (MDT()) { location.replace("media.html"); return; }
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
+  if (sessionStorage.getItem("twz_tok")) h = "admin";
+  $("#nav").hidden = !!sessionStorage.getItem("twz_tok");
   if (h === "md") { location.replace("media.html"); return; }
   if (h === "admin-cards") { WANT_TAB = "cards"; h = "admin"; }   // رابط الإشعار يفتح تبويب البطاقات
   const d = isDept(h);
@@ -1064,7 +1067,7 @@ $("#qbtn").onclick = async () => {
 /* لوحة المسؤولين: الرابط #admin */
 const tok = () => sessionStorage.getItem("twz_tok");
 const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm","twz_staff_role"].forEach(k => sessionStorage.removeItem(k));
-const logout = () => { clearSess(); renderAdmin(); };
+const logout = () => { clearSess(); location.hash = ""; route(); };
 async function refreshTok(){
   const j = await sb("/auth/v1/token?grant_type=refresh_token", {method:"POST", body:JSON.stringify({refresh_token:sessionStorage.getItem("twz_rt")})});
   sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token);
