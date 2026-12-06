@@ -14,7 +14,7 @@ header{background:var(--bd);color:#fff;padding:12px 16px;display:flex;justify-co
 header b{font-size:1.15rem;font-weight:800;display:block}
 header small,.who{font-size:.85rem;opacity:.9}
 nav{background:#fff;display:flex;gap:4px;padding:6px 12px;overflow-x:auto;border-bottom:1px solid var(--ln)}
-nav a{padding:8px 14px;border-radius:8px;color:var(--bd);text-decoration:none;white-space:nowrap;font-weight:600}
+nav a{padding:6px 10px;border-radius:8px;color:var(--bd);text-decoration:none;white-space:nowrap;font-weight:600;font-size:.9rem}
 nav a.on{background:var(--b);color:#fff}
 main{max-width:880px;margin:0 auto;padding:16px}
 h2{margin:8px 0 14px;color:var(--bd);font-weight:800}
@@ -37,7 +37,7 @@ h2{margin:8px 0 14px;color:var(--bd);font-weight:800}
 .btn,button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 18px;background:var(--b);color:#fff;font-weight:600;text-decoration:none;display:inline-block}
 .btn.o{background:var(--o);color:#fff}
 .btn.g{background:var(--gr);color:var(--ink)}
-.link{background:none;color:#fff;text-decoration:underline;padding:0 8px;display:inline}
+.link{display:inline-flex;align-items:center;margin-inline-start:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;padding:5px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;font-size:.82rem}.link:hover{text-decoration:none;background:rgba(255,255,255,.2)}
 :focus-visible{outline:3px solid var(--o);outline-offset:2px}
 label{display:block;margin:12px 0 4px;font-weight:600}
 input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:#fff}
@@ -117,7 +117,7 @@ const mname=r=>(members.find(m=>m.role===r)||{}).name||r;
 async function boot(){
  if(!tok())return toPlatform();
  try{me=await call('cn_me')}catch(e){return toPlatform()}
- if(!me){app.innerHTML='<div class="login"><h1>لا صلاحية</h1><p>حسابك غير مرتبط بعضوية في المجلس التنفيذي.</p><a class="btn" href="index.html#admin">العودة للمنصة</a></div>';return}
+ if(!me){app.innerHTML='<div class="login"><h1>لا صلاحية</h1><p>حسابك غير مرتبط بعضوية في المجلس التنفيذي.</p><a class="btn" href="index.html#home">العودة للمنصة</a></div>';return}
  const[{data:s},{data:m}]=await Promise.all([sb.from('cn_settings').select('data').eq('id',1).single(),sb.from('cn_members').select('role,name,position,party').order('sort')]);
  cfg=s.data;members=m;shell();render();
 }
