@@ -1141,12 +1141,12 @@ function render() {
     '<nav class="nav" aria-label="القائمة">' + nav.map(n => n[0] === '#' ? '<div class="navsec">' + esc(n[1]) + '</div>' : '<button data-go="' + n[0] + '"' + (VIEW === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + esc(n[1]) + (c[n[0]] ? '<span class="cnt">' + c[n[0]] + '</span>' : '') + '</button>').join('') + '</nav>' +
     '<a class="out platform-back" href="index.html#home">' + ic('home') + 'العودة إلى المنصة</a>' +
     '<div class="motto">نخطط بعناية، ننتج بإبداع، ننشر بمسؤولية، ونوثق باحتراف.</div>' +
-    '<div class="me"><b>' + esc(uName(ME)) + '</b>' + esc(uTitle(u)) + '<div class="small" style="opacity:.75" dir="ltr">' + esc(u.email) + '</div><button class="out" data-logout>' + ic('out') + 'تسجيل الخروج</button></div></aside>' +
+    '<div class="me"><b>' + esc(uName(ME)) + '</b>' + esc(uTitle(u)) + '<div class="small" style="opacity:.75" dir="ltr">' + esc(u.email) + '</div></div></aside>' +
     '<div class="main">' + (IMP ? '<div class="imp" role="status">' + ic('eye') + '<span>تعرض الآن واجهة <b>' + esc(uName(ME)) + '</b> (' + esc(uTitle(u)) + ' · ' + esc(CAT[u.cat]) + (u.active ? '' : ' · حساب معطّل') + ') للتجربة. ما تفعله يُسجَّل باسمه مع الإشارة إليك.</span><span class="sp"></span><button data-impexit>' + ic('out') + 'العودة إلى حسابي</button></div>' : '') + '' +
     '<header class="top' + (IMP ? ' is-imp' : '') + '"><button class="menu-btn" data-menu aria-label="القائمة">' + ic('menu') + '</button><div><h1>' + esc(title) + '</h1><div class="sub">' + esc(uName(ME)) + ' · ' + esc(CAT[u.cat]) + '</div></div><span class="sp"></span>' +
     (typesFor(u).length && VIEW !== 'new' ? '<button class="btn pri" data-go="new">' + ic('plus') + 'طلب جديد</button>' : '') +
     (u.role === 'photographer' && VIEW !== 'plan' ? '<button class="btn" data-go="plan" aria-label="معاينة الأنشطة المخططة" title="معاينة الأنشطة المخططة واقتراح تعديلات">' + ic('eye') + '<span class="hide-sm">الأنشطة المخططة</span></button>' : '') +
-    (IMP ? '<button class="btn" data-impexit title="العودة إلى حساب مدير الإعلام" aria-label="العودة إلى حسابي">' + ic('out') + '<span class="hide-sm">حسابي</span></button>' : '') + '<a class="btn platform-back" href="index.html#home" aria-label="العودة إلى المنصة" title="العودة إلى المنصة">' + ic('home') + '<span class="hide-sm">المنصة</span></a>' + '<button class="bell" data-bell aria-label="الإشعارات">' + ic('bell') + (c.unread ? '<span class="dot">' + c.unread + '</span>' : '') + '</button></header>' +
+    '<button class="btn logout-top" data-logout title="تسجيل الخروج">تسجيل الخروج</button>' + (IMP ? '<button class="btn" data-impexit title="العودة إلى حساب مدير الإعلام" aria-label="العودة إلى حسابي">' + ic('out') + '<span class="hide-sm">حسابي</span></button>' : '') + '<a class="btn platform-back" href="index.html#home" aria-label="العودة إلى المنصة" title="العودة إلى المنصة">' + ic('home') + '<span class="hide-sm">المنصة</span></a>' + '<button class="bell" data-bell aria-label="الإشعارات">' + ic('bell') + (c.unread ? '<span class="dot">' + c.unread + '</span>' : '') + '</button></header>' +
     '<main class="content" id="view">' + (VIEWS[VIEW] || VIEWS.home)() + '</main></div>';
   { const o = $('#drw'); if (o) o.remove() }  // لا يبقى درج طلب مفتوحًا بعد تبديل المستخدم أو الصفحة
   if (SEL) drawer(SEL);
@@ -2264,7 +2264,7 @@ async function bootAll() {
   } else needCode();
 }
 function needCode() { try { sessionStorage.setItem('md_next', 'media.html') } catch (e) {} location.replace('index.html') }
-document.addEventListener('click', e => { if (ISMGR && e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); if (STAFF_SESSION_ROLE) { setTok(''); ['md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v'].forEach(k => sessionStorage.removeItem(k)); } location.href = 'index.html' } }, true);
+document.addEventListener('click', e => { if (e.target.closest('[data-logout]')) { e.stopImmediatePropagation(); e.preventDefault(); ['md_tok','md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v','twz_tok','twz_rt','twz_who','twz_role','twz_nm'].forEach(k => sessionStorage.removeItem(k)); location.replace('index.html'); } }, true);
 
 async function loadPrices() { const j = ISMGR ? await mrpc('md_prices_get', {}) : await rpc('md_prices_get', { p_token: TOKEN }); S.prices = { table: j.table || {}, papers: j.papers || {}, sizes: j.sizes || {}, updatedAt: j.updatedAt || null, by: null } }
 /* ----- إدارة الموظفين: بلا بريد ولا كود ولا أدوار (الأدوار من حسابات المنصة) ----- */
