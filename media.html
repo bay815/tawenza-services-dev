@@ -389,6 +389,19 @@ table.staff{min-width:980px}
   .hb{grid-template-columns:100px 1fr 30px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* وضع مقدم الطلب لمسؤول التقنية: داخل media.html وبصلاحيات الطلبات الشخصية فقط */
+.rq-layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:#f4f6fb}
+.rq-side{background:#182a61;color:#e8eefb;padding:20px 14px;display:flex;flex-direction:column;gap:16px}
+.rq-brand{display:flex;align-items:center;gap:10px;padding:4px 5px 16px;border-bottom:1px solid #ffffff20}.rq-brand .logo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.rq-brand img{width:40px;height:40px;object-fit:contain}.rq-brand b{display:block;font-size:15px}.rq-brand small{color:#9fb0d8;font-size:12px}
+.rq-nav{display:grid;gap:5px}.rq-nav button{border:0;border-radius:9px;background:transparent;color:#e8eefb;text-align:right;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer}.rq-nav button.on,.rq-nav button:hover{background:#ffffff18;box-shadow:inset -3px 0 #f06124}
+.rq-side-back{margin-top:auto;color:#e8eefb;text-decoration:none;border:1px solid #ffffff35;border-radius:9px;padding:9px 12px;font-weight:700}
+.rq-main{min-width:0;display:flex;flex-direction:column}.rq-top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #d8e0ee;padding:13px 20px;display:flex;align-items:center;gap:10px}.rq-top h1{margin:0;color:#182a61;font-size:20px}.rq-top .sub{color:#64748b;font-size:13px}.rq-top .sp{flex:1}.rq-top a,.rq-top button{font:inherit;text-decoration:none;border:1px solid #d8e0ee;border-radius:9px;background:#fff;color:#182a61;padding:8px 13px;font-weight:700;cursor:pointer}
+.rq-content{max-width:1320px;width:100%;margin:0 auto;padding:22px 20px 34px}.rq-welcome{background:linear-gradient(115deg,#182a61,#2054a1);border-radius:14px;color:#fff;padding:20px 22px;margin-bottom:18px}.rq-welcome h2{margin:0 0 4px;color:#fff;font-size:23px}.rq-welcome p{margin:0;opacity:.9}
+.rq-panel{background:#fff;border:1px solid #d8e0ee;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px #14213f0f,0 6px 18px #14213f0f}.rq-panel h2{font-size:19px;color:#182a61;margin:0 0 14px}.rq-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.rq-type{border:1px solid #d8e0ee;background:#fff;border-radius:11px;padding:12px;text-align:right;font:inherit;cursor:pointer;color:#334155}.rq-type b{display:block;color:#014baa}.rq-type span{font-size:13px;color:#64748b}.rq-type.on{border:2px solid #014baa;background:#f2f7ff}
+.rq-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.rq-field{display:flex;flex-direction:column;gap:5px}.rq-field.full{grid-column:1/-1}.rq-field label{font-weight:700;font-size:14px;color:#344054}.rq-field input,.rq-field select,.rq-field textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:#1d2939}.rq-field textarea{min-height:88px;resize:vertical}.rq-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.rq-btn{border:0;border-radius:9px;background:#014baa;color:#fff;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}.rq-btn:disabled{opacity:.55;cursor:wait}.rq-btn.alt{background:#fff;color:#014baa;border:1px solid #d8e0ee}.rq-error{background:#fff2f0;border:1px solid #f3b7b0;color:#b42318;padding:10px 12px;border-radius:9px;margin-bottom:12px}.rq-success{background:#effaf3;border:1px solid #b6e2c5;color:#17663b;padding:10px 12px;border-radius:9px;margin-bottom:12px}.rq-list{display:grid;gap:12px}.rq-request{border:1px solid #d8e0ee;border-right:4px solid #f06124;border-radius:11px;padding:14px;background:#fff}.rq-request h3{margin:3px 0;color:#182a61;font-size:17px}.rq-meta{display:flex;gap:8px;flex-wrap:wrap;color:#64748b;font-size:13px}.rq-pill{display:inline-block;padding:2px 9px;border-radius:30px;background:#edf4ff;color:#014baa;font-size:12px;font-weight:700}.rq-empty{text-align:center;padding:30px 12px;color:#64748b;border:1px dashed #d8e0ee;border-radius:10px}.rq-details{margin-top:10px}.rq-details summary{color:#014baa;font-weight:700;cursor:pointer}.rq-details dl{display:grid;grid-template-columns:140px 1fr;gap:5px 12px;font-size:14px}.rq-details dt{color:#64748b}.rq-details dd{margin:0;overflow-wrap:anywhere}.rq-footer{margin-top:12px;padding:18px 10px;border-top:1px solid #d8e0ee;text-align:center;color:#64748b;font-size:12px}
+@media(max-width:850px){.rq-layout{grid-template-columns:1fr}.rq-side{padding:10px 12px;gap:8px}.rq-brand{padding:2px 4px 8px}.rq-content{padding:14px 12px 24px}.rq-top{padding:10px 12px;flex-wrap:wrap}.rq-top h1{font-size:17px}}
+@media(max-width:650px){.rq-top .sub{display:none}.rq-top a,.rq-top button{padding:7px 9px;font-size:13px}.rq-types{grid-template-columns:1fr}.rq-form{grid-template-columns:1fr}.rq-field.full{grid-column:auto}.rq-panel{padding:14px}.rq-welcome{padding:17px}.rq-details dl{grid-template-columns:1fr;gap:0}.rq-details dd{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -2254,8 +2267,70 @@ async function reloadStaffReviewer() {
   const rows = await rpc('md_staff_review_list', { p_token: TOKEN, p_staff: staffAccountId() });
   S.reqs = (rows || []).map(j => Object.assign(mapReq(j), { requesterId: j.requester_id, forwardedAt: j.forwarded_at }));
 }
+
+/* ===== وضع مسؤول التقنية: تقديم طلباته الإعلامية ومتابعتها فقط ===== */
+let RQ_PROFILE=null, RQ_TYPE='coverage', RQ_ROWS=[];
+const RQ_TYPES={coverage:'تغطية إعلامية',design:'تصميم',print:'طباعة بالألوان'};
+const RQ_STATUS={submitted:'جديد',in_review:'بانتظار المراجعة والإحالة',needs_info:'يحتاج استكمال',under_study:'قيد الدراسة',rejected:'مرفوض',accepted:'مقبول',scheduled:'مبرمج',assigned:'محوّل للمصوّر',in_production:'قيد التنفيذ',awaiting_review:'ينتظر المراجعة',revision:'معاد للتعديل',approved:'معتمد',pub_scheduled:'مبرمج للنشر',published:'منشور',in_design:'قيد التصميم',design_approval:'بانتظار الاعتماد',printing:'قيد الطباعة',ready:'جاهز للتسليم',delivered:'مُسلَّم',archived:'مؤرشف',withdrawn:'ملغى'};
+const rqEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rqInput=(name,label,kind='text',required=true,extra='')=>'<div class="rq-field"><label for="rqf_'+name+'">'+label+(required?' *':'')+'</label><input id="rqf_'+name+'" name="'+name+'" type="'+kind+'" '+(required?'required':'')+' '+extra+'></div>';
+const rqSelect=(name,label,options,required=true)=>'<div class="rq-field"><label for="rqf_'+name+'">'+label+(required?' *':'')+'</label><select id="rqf_'+name+'" name="'+name+'" '+(required?'required':'')+'>'+options.map(x=>'<option value="'+rqEsc(x)+'">'+rqEsc(x)+'</option>').join('')+'</select></div>';
+const rqArea=(name,label,required=true)=>'<div class="rq-field full"><label for="rqf_'+name+'">'+label+(required?' *':'')+'</label><textarea id="rqf_'+name+'" name="'+name+'" '+(required?'required':'')+'></textarea></div>';
+function rqRenderFields(){
+ let h=rqInput('title','عنوان الطلب');
+ if(RQ_TYPE==='coverage')h+=rqSelect('nature','طبيعة النشاط',['نشاط صفي','نشاط لاصفي','تجربة علمية','فعالية إدارية','نشاط بيداغوجي','نشاط تعريفي أو تسويقي','أخرى'])+rqSelect('cover','نوع التغطية',['تصوير فوتوغرافي','فيديو','صور وفيديو','مقابلات وتصريحات','تغطية شاملة'])+rqArea('desc','وصف النشاط وأهدافه')+rqInput('place','المكان')+rqInput('date','تاريخ النشاط','date')+rqInput('from','من الساعة','time')+rqInput('to','إلى الساعة','time')+rqArea('notes','ملاحظات إضافية',false);
+ if(RQ_TYPE==='design')h+=rqSelect('purpose','الغرض',['لنشاط مدرسي','لعمل إداري','للتسويق والتعريف'])+rqSelect('dtype','نوع التصميم',['ملصق','إعلان','شهادة','منشور','لافتة','دعوة','بطاقة تعريفية','أخرى'])+rqArea('texts','النصوص والمعلومات المطلوب إدراجها')+rqSelect('size','المقاس',['A5','A4','A3','مخصص'])+rqSelect('orient','الاتجاه',['عمودي','أفقي'])+rqInput('colors','الألوان المفضلة','text',false)+rqInput('needed','تاريخ الحاجة','date')+rqArea('notes','ملاحظات إضافية',false);
+ if(RQ_TYPE==='print')h+=rqSelect('purpose','الغرض',['للدرس','لنشاط مدرسي','لعمل إداري','طباعة شخصية'])+rqArea('pdetail','تفاصيل المطبوعات')+rqInput('copies','عدد النسخ','number',true,'min="1" step="1"')+rqInput('pages','عدد الصفحات','number',true,'min="1" step="1"')+rqSelect('size','المقاس',['A5','A4','A3'])+rqSelect('paper','نوع الورق',['ورق عادي','ورق لامع','ورق مطفي','ورق مقوّى','ورق لاصق','ورق صور'])+rqSelect('sides','وجه الطباعة',['وجه واحد','وجهان'])+rqInput('needed','تاريخ الحاجة','date')+rqInput('file','رابط الملف (إن وجد)','url',false,'placeholder="https://"')+rqArea('notes','ملاحظات إضافية',false);
+ $('#rq-fields').innerHTML=h;
+}
+function rqFmtDate(v){if(!v)return '—';try{return new Date(v).toLocaleDateString('ar-DZ')}catch{return v}}
+function rqRenderRequests(){
+ const el=$('#rq-requests'); if(!el)return;
+ if(!RQ_ROWS.length){el.innerHTML='<div class="rq-empty">لم تقدّم أي طلب إعلامي بعد.</div>';return}
+ el.innerHTML=RQ_ROWS.map(r=>{
+  const d=r.details||{},labels={nature:'طبيعة النشاط',cover:'نوع التغطية',desc:'الوصف',place:'المكان',date:'تاريخ النشاط',from:'من',to:'إلى',purpose:'الغرض',pdetail:'تفاصيل الطباعة',dtype:'نوع التصميم',texts:'النصوص',size:'المقاس',orient:'الاتجاه',colors:'الألوان',needed:'تاريخ الحاجة',copies:'عدد النسخ',pages:'عدد الصفحات',paper:'نوع الورق',sides:'وجه الطباعة',file:'رابط الملف',notes:'ملاحظات'};
+  const detail=Object.keys(labels).filter(k=>d[k]).map(k=>'<dt>'+labels[k]+'</dt><dd>'+rqEsc(d[k])+'</dd>').join('');
+  const notes=(r.notes||[]).map(n=>'<p><b>'+rqEsc(n.by_name)+'</b>: '+rqEsc(n.text)+'</p>').join('');
+  return '<article class="rq-request"><div class="rq-meta"><span>'+rqEsc(r.number)+'</span><span>'+rqFmtDate(r.created_at)+'</span><span class="rq-pill">'+rqEsc(RQ_STATUS[r.status]||r.status)+'</span></div><h3>'+rqEsc(r.title)+'</h3><div class="rq-meta">'+rqEsc(RQ_TYPES[r.type]||r.type)+' · آخر تحديث '+rqFmtDate(r.updated_at)+'</div><details class="rq-details"><summary>تفاصيل الطلب والتحديثات</summary><dl>'+detail+'</dl>'+notes+'</details></article>';
+ }).join('');
+}
+async function rqLoadMine(){
+ const el=$('#rq-requests'); if(el)el.innerHTML='<div class="rq-empty">جارٍ تحميل الطلبات…</div>';
+ RQ_ROWS=await mrpc('md_manager_requester_my_requests',{}); rqRenderRequests();
+}
+function rqShowError(e){const el=$('#rq-notice');if(!el)return;el.hidden=false;el.className='rq-error';el.textContent=e.message||'حدث خطأ غير متوقع.'}
+async function rqSubmit(e){
+ e.preventDefault();const form=e.target,btn=$('#rq-submit');btn.disabled=true;$('#rq-notice').hidden=true;
+ try{
+  const fd=new FormData(form),d={};for(const [k,v] of fd.entries())d[k]=String(v).trim();
+  if(!d.title||d.title.length<3)throw new Error('يرجى إدخال عنوان واضح للطلب.');
+  if(RQ_TYPE==='coverage'&&d.to<=d.from)throw new Error('وقت النهاية يجب أن يكون بعد وقت البداية.');
+  if(RQ_TYPE==='print'&&(!Number.isInteger(+d.copies)||+d.copies<1||!Number.isInteger(+d.pages)||+d.pages<1))throw new Error('عدد النسخ والصفحات يجب أن يكون عددًا صحيحًا موجبًا.');
+  if(d.file&&!/^https:\/\//i.test(d.file))throw new Error('رابط الملف يجب أن يبدأ بـ https://');
+  const result=await mrpc('md_manager_requester_submit',{p_type:RQ_TYPE,p_title:d.title,p_details:d,p_needed:d.needed||null});
+  form.reset();const notice=$('#rq-notice');notice.hidden=false;notice.className='rq-success';notice.textContent='تم إرسال طلبك بنجاح. رقم الطلب: '+result.number;
+  await rqLoadMine();rqSwitchTab('mine');
+ }catch(err){rqShowError(err)}finally{btn.disabled=false}
+}
+function rqSwitchTab(tab){
+ document.querySelectorAll('[data-rq-tab]').forEach(x=>x.classList.toggle('on',x.dataset.rqTab===tab));
+ $('#rq-new-panel').hidden=tab!=='new';$('#rq-mine-panel').hidden=tab!=='mine';
+ if(tab==='mine')rqLoadMine().catch(rqShowError);
+}
+async function enterRequesterMode(){
+ RQ_PROFILE=await mrpc('md_manager_requester_profile',{});
+ const app=$('#app');app.className='app rq-mode';
+ app.innerHTML='<div class="rq-layout"><aside class="rq-side"><div class="rq-brand"><span class="logo"><img src="logo.gif" alt="شعار مدرسة تاونزة"></span><div><b>منصة الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div><nav class="rq-nav" aria-label="القائمة"><button class="on" data-rq-tab="new">✚ طلب جديد</button><button data-rq-tab="mine">▤ طلباتي ومتابعتها</button></nav><a class="rq-side-back" href="index.html#home">⌂ العودة إلى المنصة</a></aside><div class="rq-main"><header class="rq-top"><div><h1>طلبات الإعلام والتسويق</h1><div class="sub" id="rq-greeting">فضاء تقديم الطلبات</div></div><span class="sp"></span><a href="index.html#home">العودة إلى المنصة</a><button type="button" data-logout>تسجيل الخروج</button></header><main class="rq-content"><section class="rq-welcome"><h2>فضاء تقديم طلبات الإعلام</h2><p>قدّم طلب التغطية أو التصميم أو الطباعة، وتابع حالة طلباتك وردودها من مكان واحد.</p></section><section id="rq-new-panel" class="rq-panel"><h2>تقديم طلب إعلامي</h2><div id="rq-notice" hidden></div><div class="rq-types"><button type="button" class="rq-type on" data-rq-type="coverage"><b>📷 تغطية إعلامية</b><span>تصوير نشاط أو فعالية</span></button><button type="button" class="rq-type" data-rq-type="design"><b>🎨 تصميم</b><span>ملصق أو إعلان أو منشور</span></button><button type="button" class="rq-type" data-rq-type="print"><b>🖨️ طباعة بالألوان</b><span>وثائق ومطبوعات</span></button></div><form id="rq-form"><div id="rq-fields" class="rq-form"></div><div class="rq-actions"><button class="rq-btn" id="rq-submit">إرسال الطلب</button></div></form></section><section id="rq-mine-panel" class="rq-panel" hidden><h2>طلباتي ومتابعتها</h2><div class="rq-actions" style="margin-top:0;margin-bottom:12px"><button type="button" class="rq-btn alt" id="rq-refresh">تحديث القائمة</button></div><div id="rq-requests" class="rq-list"><div class="rq-empty">جارٍ تحميل الطلبات…</div></div></section><footer class="rq-footer">تظهر هنا طلباتك أنت فقط، ولا تملك هذه الواجهة صلاحيات إدارة الإعلام أو الاطلاع على طلبات الآخرين.</footer></main></div></div>';
+ $('#rq-greeting').textContent='مرحبًا، '+(RQ_PROFILE.full_name||'');
+ rqRenderFields();
+ document.querySelectorAll('[data-rq-tab]').forEach(b=>b.addEventListener('click',()=>rqSwitchTab(b.dataset.rqTab)));
+ document.querySelectorAll('[data-rq-type]').forEach(b=>b.addEventListener('click',()=>{RQ_TYPE=b.dataset.rqType;document.querySelectorAll('[data-rq-type]').forEach(x=>x.classList.toggle('on',x===b));rqRenderFields()}));
+ $('#rq-form').addEventListener('submit',rqSubmit);
+ $('#rq-refresh').addEventListener('click',()=>rqLoadMine().catch(rqShowError));
+}
+
 async function bootAll() {
-  if (mtok()) { try { const role = await mrpc('md_role'); if (role === 'it') { location.replace('media-requester.html'); return; } if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
+  if (mtok()) { try { const role = await mrpc('md_role'); if (role === 'it') { await enterRequesterMode(); return; } if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
   if (TOKEN) {
     let staffRole = ''; try { staffRole = sessionStorage.getItem('twz_staff_role') || ''; } catch (e) {}
     if (staffRole === 'photo') { try { await enterStaffPhoto(); return } catch (e) { setTok(''); needCode(); return; } }
