@@ -98,6 +98,13 @@ a.dept h3{margin:8px 0 4px;color:var(--deep);font-size:22px}
 a.dept p{margin:0 0 10px;color:var(--mute);font-size:15px}
 a.dept .go{color:var(--c);font-weight:700}
 .hero.solo{grid-template-columns:1fr;padding-bottom:34px;margin-bottom:16px}
+.home-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:0 2px}
+.home-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:142px;padding:10px 20px;border-radius:9px;font:inherit;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.home-action.primary{background:var(--navy);border:1px solid var(--navy);color:#fff}
+.home-action.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.home-action.secondary{background:#fff;border:1px solid var(--navy);color:var(--navy)}
+.home-action.secondary:hover{background:var(--soft);transform:translateY(-1px)}
+@media(max-width:600px){.home-actions{display:grid;grid-template-columns:1fr 1fr}.home-action{min-width:0;padding:10px 12px}}
 .crumb{display:inline-block;margin-bottom:12px;color:var(--navy);text-decoration:none;font-weight:600}
 .steps{margin:8px 0 0;padding-inline-start:20px;font-size:15px;color:#e5edff}
 .steps li{margin-bottom:4px}
@@ -266,8 +273,11 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
       <span class="pill">المنصة الرقمية الموحدة - العام الدراسي 2026-2027</span>
       <h1>مرحبًا بك في المنصة الرقمية لمدرسة تاونزة العلمية</h1>
       <p>اختر الإدارة المعنية، وقدّم طلبك، وتابع حالته من مكان واحد: جاهز للاستلام، أو قيد التنفيذ، أو يحتاج مزيدًا من التفاصيل.</p>
-      <div class="row"><a class="btn ghost" href="#track">متابعة حالة طلباتي</a><a class="btn" href="#admin">دخول المسؤولين</a></div>
     </div>
+  </div>
+  <div class="home-actions" aria-label="روابط المتابعة">
+    <a class="home-action secondary" href="#track"><span aria-hidden="true">📄</span> طلباتي</a>
+    <a class="home-action primary" href="#admin"><span aria-hidden="true">🏛️</span> لوحة المجلس</a>
   </div>
   <div id="install" class="card inst" hidden><div><b>📲 ثبّت المنصة على هاتفك</b><div class="mute" id="instTxt">تُفتح كتطبيق من الشاشة الرئيسية، بسرعة ودون كتابة الرابط.</div></div><button class="btn" id="instBtn" type="button">تثبيت</button></div>
   <details class="about" id="about">
