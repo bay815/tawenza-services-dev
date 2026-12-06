@@ -88,6 +88,7 @@ begin
   if not found then raise exception 'لم يتم إعداد ملف طلبات الإعلام لهذا الحساب.'; end if;
   if p_type not in ('coverage','design','print') then raise exception 'نوع الطلب غير صالح'; end if;
   if char_length(trim(coalesce(p_title,'')))<3 then raise exception 'عنوان الطلب قصير'; end if;
+  if char_length(trim(p_title))>200 then raise exception 'عنوان الطلب طويل'; end if;
   if (select count(*) from public.md_requests where requester_id=v_staff.id and created_at>now()-interval '1 hour')>=10 then
     raise exception 'تجاوزتَ الحد المسموح من الطلبات في الساعة، حاول لاحقًا';
   end if;
