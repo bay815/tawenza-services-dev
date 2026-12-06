@@ -1139,7 +1139,7 @@ function render() {
   $('#app').innerHTML =
     '<aside class="side" id="side"><div class="brand"><div class="lg"><img src="' + LOGO + '" alt="شعار مدرسة تاونزة العلمية"></div><div><b>منصة الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div>' +
     '<nav class="nav" aria-label="القائمة">' + nav.map(n => n[0] === '#' ? '<div class="navsec">' + esc(n[1]) + '</div>' : '<button data-go="' + n[0] + '"' + (VIEW === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + esc(n[1]) + (c[n[0]] ? '<span class="cnt">' + c[n[0]] + '</span>' : '') + '</button>').join('') + '</nav>' +
-    '<a class="out" href="index.html" style="margin:10px 14px 0;width:auto;text-decoration:none">' + ic('home') + 'العودة إلى المنصة</a>' +
+    '<a class="out platform-back" href="index.html#home">' + ic('home') + 'العودة إلى المنصة</a>' +
     '<div class="motto">نخطط بعناية، ننتج بإبداع، ننشر بمسؤولية، ونوثق باحتراف.</div>' +
     '<div class="me"><b>' + esc(uName(ME)) + '</b>' + esc(uTitle(u)) + '<div class="small" style="opacity:.75" dir="ltr">' + esc(u.email) + '</div><button class="out" data-logout>' + ic('out') + 'تسجيل الخروج</button></div></aside>' +
     '<div class="main">' + (IMP ? '<div class="imp" role="status">' + ic('eye') + '<span>تعرض الآن واجهة <b>' + esc(uName(ME)) + '</b> (' + esc(uTitle(u)) + ' · ' + esc(CAT[u.cat]) + (u.active ? '' : ' · حساب معطّل') + ') للتجربة. ما تفعله يُسجَّل باسمه مع الإشارة إليك.</span><span class="sp"></span><button data-impexit>' + ic('out') + 'العودة إلى حسابي</button></div>' : '') + '' +
