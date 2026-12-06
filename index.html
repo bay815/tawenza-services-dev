@@ -1190,10 +1190,6 @@ async function loadManagerHomeLinks(){
   await Promise.all([loadMgrLinks(), loadHrLink(), loadCnLink(), loadMdLink()]);
   const parts = ids.map(id => $("#"+id)).filter(x => x && x.innerHTML.trim()).map(x => x.innerHTML);
   box.innerHTML = parts.join("");
-  if (sessionStorage.getItem("twz_role") === "it" || sessionStorage.getItem("twz_who") === "it") {
-    box.insertAdjacentHTML("afterbegin", `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🔐</div><div class="hrc-tx"><b>إدارة حسابات الموظفين</b><small>إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها</small></div><a class="hrc-btn" href="staff-accounts.html">فتح إدارة الحسابات ←</a></div>`);
-  }
-  box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد على البطاقات الموجّهة إليك ومتابعة الطلبات.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
 }
 async function loadMdLink(){
   const el = $("#mdLink"); if (!el) return;
