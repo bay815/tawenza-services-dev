@@ -735,7 +735,7 @@ function route(){
   if (h === "track") { renderMine(); renderMyCards(); }
   if (h === "admin") renderAdmin();
   if (h === "home") loadWelcome();
-  if (h === "home" && isCouncilManager) loadManagerHomeLinks();
+  // روابط المجلس المعتمدة تبقى داخل لوحة المجلس فقط، ولا تُحقن في الصفحة الرئيسية عند الرجوع من أي منصة.
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
