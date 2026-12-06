@@ -123,7 +123,7 @@ async function boot(){
 }
 function shell(){
  app.innerHTML=`<header><div><b>المجلس التنفيذي</b><small>مدرسة تاونزة العلمية</small></div>
- <div class="who">${esc(me.name)} — ${esc(me.position)}<a class="link" href="index.html#admin">العودة للمنصة</a></div></header>
+ <div class="who">${esc(me.name)} — ${esc(me.position)}<a class="link" href="index.html#home">العودة للمنصة</a></div></header>
  <nav>${[['dash','لوحة القيادة'],['issues','الإشكالات'],['new','تدوين إشكال'],['agenda','جدول الأعمال'],['tasks','التكليفات']].concat(MG()?[['settings','الإعدادات']]:[]).map(([k,t])=>`<a data-k="${k}" href="#/${k==='dash'?'':k}">${t}</a>`).join('')}</nav>
  <main>${me.window_open?'':`<p class="warn">نافذة التدوين والتقييم مغلقة حاليًا. تُفتح من اليوم ${me.win_start} من كل شهر إلى اليوم ${me.win_end} من الشهر الموالي.</p>`}<div id="view"></div></main>`;
 }
