@@ -695,8 +695,7 @@ const isDept = h => Object.prototype.hasOwnProperty.call(DEPTS, h);
 /* التنقل */
 $("#nav").innerHTML = `<a href="#home" data-v="home">الرئيسية</a>` +
   Object.entries(DEPTS).map(([k,D]) => `<a class="dp" href="${k === 'md' ? 'media.html' : '#' + k}" data-v="${k}" style="--c:${D.col};--cs:${D.soft}">${D.i} ${D.s}</a>`).join("") +
-  `<a class="dp" href="#card" data-v="card" style="--c:#c93b08;--cs:#ffece4">🛑 بطاقة فليغيره</a>` +
-  `<a href="#track" data-v="track">طلباتي</a>`;
+  `<a class="dp" href="#card" data-v="card" style="--c:#c93b08;--cs:#ffece4">🛑 بطاقة فليغيره</a>`;
 $("#nav").addEventListener("click", e => {   // الضغط على زر الإدارة نفسها يفتح نموذجًا جديدًا بعد الإرسال
   const a = e.target.closest("a");
   if (a && a.getAttribute("href") === location.hash) { if (!$("#done").hidden) CUR = null; route(); }
@@ -710,9 +709,9 @@ function route(){
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
   const isCouncilManager = !!sessionStorage.getItem("twz_tok");
   $("#nav").hidden = false;
+  // تبقى لوحة المجلس متاحة من رابطها داخل الصفحة، ولا تظهر في الشريط العلوي الثابت.
   const managerNav = $("#nav a[data-v=\"admin\"]");
-  if (isCouncilManager && !managerNav) $("#nav").insertAdjacentHTML("beforeend", '<a href="#admin" data-v="admin">لوحة المجلس</a>');
-  if (!isCouncilManager && managerNav) managerNav.remove();
+  if (managerNav) managerNav.remove();
   if (h === "md") { location.replace("media.html"); return; }
   if (h === "admin-cards") { WANT_TAB = "cards"; h = "admin"; }   // رابط الإشعار يفتح تبويب البطاقات
   const d = isDept(h);
