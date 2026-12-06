@@ -37,6 +37,8 @@ h1,h2,h3,h4{margin:0;line-height:1.3;text-wrap:balance;font-weight:800}
 svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
 .app{display:grid;grid-template-columns:260px 1fr;min-height:100%}
 /* sidebar */
+ .platform-back{display:flex;align-items:center;gap:8px;color:var(--side-fg);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:7px 11px;text-decoration:none!important;font-size:13px;font-weight:600}
+ .platform-back:hover{background:rgba(255,255,255,.15);text-decoration:none!important}
 .side{background:var(--side);color:var(--side-fg);padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));padding-top:calc(18px + env(safe-area-inset-top,0px));position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .brand{display:flex;gap:10px;align-items:center}
 .brand .lg{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
@@ -1137,14 +1139,14 @@ function render() {
   $('#app').innerHTML =
     '<aside class="side" id="side"><div class="brand"><div class="lg"><img src="' + LOGO + '" alt="شعار مدرسة تاونزة العلمية"></div><div><b>منصة الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div>' +
     '<nav class="nav" aria-label="القائمة">' + nav.map(n => n[0] === '#' ? '<div class="navsec">' + esc(n[1]) + '</div>' : '<button data-go="' + n[0] + '"' + (VIEW === n[0] ? ' aria-current="page"' : '') + '>' + ic(n[2]) + esc(n[1]) + (c[n[0]] ? '<span class="cnt">' + c[n[0]] + '</span>' : '') + '</button>').join('') + '</nav>' +
-    '<a class="out" href="index.html" style="margin:10px 14px 0;width:auto;text-decoration:none">' + ic('home') + 'العودة إلى المنصة</a>' +
+    '<a class="out platform-back" href="index.html#home">' + ic('home') + 'العودة إلى المنصة</a>' +
     '<div class="motto">نخطط بعناية، ننتج بإبداع، ننشر بمسؤولية، ونوثق باحتراف.</div>' +
     '<div class="me"><b>' + esc(uName(ME)) + '</b>' + esc(uTitle(u)) + '<div class="small" style="opacity:.75" dir="ltr">' + esc(u.email) + '</div><button class="out" data-logout>' + ic('out') + 'تسجيل الخروج</button></div></aside>' +
     '<div class="main">' + (IMP ? '<div class="imp" role="status">' + ic('eye') + '<span>تعرض الآن واجهة <b>' + esc(uName(ME)) + '</b> (' + esc(uTitle(u)) + ' · ' + esc(CAT[u.cat]) + (u.active ? '' : ' · حساب معطّل') + ') للتجربة. ما تفعله يُسجَّل باسمه مع الإشارة إليك.</span><span class="sp"></span><button data-impexit>' + ic('out') + 'العودة إلى حسابي</button></div>' : '') + '' +
     '<header class="top' + (IMP ? ' is-imp' : '') + '"><button class="menu-btn" data-menu aria-label="القائمة">' + ic('menu') + '</button><div><h1>' + esc(title) + '</h1><div class="sub">' + esc(uName(ME)) + ' · ' + esc(CAT[u.cat]) + '</div></div><span class="sp"></span>' +
     (typesFor(u).length && VIEW !== 'new' ? '<button class="btn pri" data-go="new">' + ic('plus') + 'طلب جديد</button>' : '') +
     (u.role === 'photographer' && VIEW !== 'plan' ? '<button class="btn" data-go="plan" aria-label="معاينة الأنشطة المخططة" title="معاينة الأنشطة المخططة واقتراح تعديلات">' + ic('eye') + '<span class="hide-sm">الأنشطة المخططة</span></button>' : '') +
-    (IMP ? '<button class="btn" data-impexit title="العودة إلى حساب مدير الإعلام" aria-label="العودة إلى حسابي">' + ic('out') + '<span class="hide-sm">حسابي</span></button>' : '') + '<a class="btn" href="index.html" aria-label="العودة إلى المنصة" title="العودة إلى المنصة">' + ic('home') + '<span class="hide-sm">المنصة</span></a>' + '<button class="bell" data-bell aria-label="الإشعارات">' + ic('bell') + (c.unread ? '<span class="dot">' + c.unread + '</span>' : '') + '</button></header>' +
+    (IMP ? '<button class="btn" data-impexit title="العودة إلى حساب مدير الإعلام" aria-label="العودة إلى حسابي">' + ic('out') + '<span class="hide-sm">حسابي</span></button>' : '') + '<a class="btn platform-back" href="index.html#home" aria-label="العودة إلى المنصة" title="العودة إلى المنصة">' + ic('home') + '<span class="hide-sm">المنصة</span></a>' + '<button class="bell" data-bell aria-label="الإشعارات">' + ic('bell') + (c.unread ? '<span class="dot">' + c.unread + '</span>' : '') + '</button></header>' +
     '<main class="content" id="view">' + (VIEWS[VIEW] || VIEWS.home)() + '</main></div>';
   { const o = $('#drw'); if (o) o.remove() }  // لا يبقى درج طلب مفتوحًا بعد تبديل المستخدم أو الصفحة
   if (SEL) drawer(SEL);
