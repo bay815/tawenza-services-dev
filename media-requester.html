@@ -20,11 +20,42 @@ main{max-width:1050px;margin:24px auto;padding:0 16px 90px}.welcome{background:l
 .list{display:grid;gap:12px}.request{border:1px solid var(--line);border-right:4px solid var(--orange);border-radius:11px;padding:14px;background:#fff}.request h3{margin:3px 0;color:var(--deep);font-size:17px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:13px}.pill{display:inline-block;padding:2px 9px;border-radius:30px;background:#edf4ff;color:var(--navy);font-size:12px;font-weight:700}.empty{text-align:center;padding:30px 12px;color:var(--mute);border:1px dashed var(--line);border-radius:10px}.details{margin-top:10px}.details summary{color:var(--navy);font-weight:700;cursor:pointer}.details dl{display:grid;grid-template-columns:140px 1fr;gap:5px 12px;font-size:14px}.details dt{color:var(--mute)}.details dd{margin:0;overflow-wrap:anywhere}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:12px}
 @media(max-width:650px){.head{padding:10px 12px}.brand img{width:46px;height:46px}.brand b{font-size:16px}.head-actions{width:100%}.head-actions>*{flex:1;text-align:center}.types{grid-template-columns:1fr}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:14px}.welcome{padding:17px}.details dl{grid-template-columns:1fr;gap:0}.details dd{margin-bottom:8px}}
+/* واجهة مسؤول التقنية: نفس الهيكل البصري لمنصة الإعلام مع صلاحية مقدم الطلب فقط */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{background:#182a61;color:#e8eefb;padding:20px 14px;display:flex;flex-direction:column;gap:16px;min-height:100vh}
+.side-brand{display:flex;align-items:center;gap:10px;padding:4px 5px 16px;border-bottom:1px solid #ffffff20}
+.side-brand .logo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.side-brand img{width:40px;height:40px;object-fit:contain}
+.side-brand b{display:block;font-size:15px}.side-brand small{color:#9fb0d8;font-size:12px}
+.side-nav{display:grid;gap:5px}.side-nav button{border:0;border-radius:9px;background:transparent;color:#e8eefb;text-align:right;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer}
+.side-nav button.on,.side-nav button:hover{background:#ffffff18;box-shadow:inset -3px 0 #f06124}
+.side-back{margin-top:auto;color:#e8eefb;text-decoration:none;border:1px solid #ffffff35;border-radius:9px;padding:9px 12px;font-weight:700}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #d8e0ee;padding:13px 20px;display:flex;align-items:center;gap:10px}
+.top h1{margin:0;color:#182a61;font-size:20px}.top .sub{color:#64748b;font-size:13px}.top .sp{flex:1}
+.top a,.top button{font:inherit;text-decoration:none;border:1px solid #d8e0ee;border-radius:9px;background:#fff;color:#182a61;padding:8px 13px;font-weight:700;cursor:pointer}
+.content{max-width:1320px;width:100%;margin:0 auto;padding:22px 20px 34px}
+.welcome{background:linear-gradient(115deg,#182a61,#2054a1);border-radius:14px}
+.panel{box-shadow:0 1px 2px #14213f0f,0 6px 18px #14213f0f}
+.tabs{display:none}
+footer{margin-top:12px;padding:18px 10px;border-top:1px solid #d8e0ee}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{min-height:0;padding:10px 12px;gap:8px}.side-brand{padding:2px 4px 8px}.side-nav{grid-template-columns:1fr 1fr}.side-back{margin-top:0}.content{padding:14px 12px 24px}.top{padding:10px 12px;flex-wrap:wrap}.top h1{font-size:17px}}
+@media(max-width:520px){.top .sub{display:none}.top a,.top button{padding:7px 9px;font-size:13px}}
 </style></head>
 <body>
-<header><div class="head"><div class="brand"><img src="logo.gif" alt="شعار مدرسة تاونزة"><div><b>منصة طلبات الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div><div class="head-actions"><a href="index.html#home">العودة إلى المنصة</a><button id="logout" type="button">تسجيل الخروج</button></div></div></header>
-<main>
-<section class="welcome"><h1 id="greeting">فضاء تقديم طلبات الإعلام</h1><p>قدّم طلب التغطية أو التصميم أو الطباعة، وتابع حالته من مكان واحد.</p></section>
+<div class="app">
+<aside class="side">
+ <div class="side-brand"><span class="logo"><img src="logo.gif" alt="شعار مدرسة تاونزة"></span><div><b>منصة الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div>
+ <nav class="side-nav" aria-label="القائمة">
+  <button class="on" data-tab="new">✚ طلب جديد</button>
+  <button data-tab="mine">▤ طلباتي ومتابعتها</button>
+ </nav>
+ <a class="side-back" href="index.html#home">⌂ العودة إلى المنصة</a>
+</aside>
+<div class="main">
+<header class="top"><div><h1>طلبات الإعلام والتسويق</h1><div class="sub" id="greeting">فضاء تقديم الطلبات</div></div><span class="sp"></span><a href="index.html#home">العودة إلى المنصة</a><button id="logout" type="button">تسجيل الخروج</button></header>
+<main class="content">
+<section class="welcome"><h1>فضاء تقديم طلبات الإعلام</h1><p>قدّم طلب التغطية أو التصميم أو الطباعة، وتابع حالته من مكان واحد.</p></section>
 <div class="tabs"><button class="on" data-tab="new">طلب جديد</button><button data-tab="mine">طلباتي ومتابعتها</button></div>
 <section id="newPanel" class="panel"><h2>تقديم طلب إعلامي</h2><div id="notice" hidden></div>
 <div class="types">
@@ -36,7 +67,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:12px}
 </section>
 <section id="minePanel" class="panel" hidden><h2>طلباتي</h2><div class="actions" style="margin-top:0;margin-bottom:12px"><button class="btn alt" id="refresh">تحديث القائمة</button></div><div id="requests" class="list"><div class="empty">جارٍ تحميل الطلبات…</div></div></section>
 <footer>طلباتك خاصة بحسابك، ولا تتيح لك الاطلاع على طلبات بقية الموظفين أو إدارتها.</footer>
-</main>
+</main></div></div>
 <script>
 const SB_URL="https://qfdsapkueavwkhchxijl.supabase.co", SB_KEY="sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F";
 const token=()=>sessionStorage.getItem('twz_tok')||'';
