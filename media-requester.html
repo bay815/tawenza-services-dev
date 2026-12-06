@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#014baa"><title>طلبات الإعلام والتسويق | تاونزة</title>
+<style>
+:root{--navy:#014baa;--deep:#173b7a;--orange:#f26b21;--bg:#f3f6fc;--line:#dce4ef;--mute:#64748b;--bad:#b42318;--ok:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1d2939;font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--orange);box-shadow:0 3px 12px #173b7a12}
+.head{max-width:1050px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}.brand img{width:54px;height:54px;object-fit:contain}.brand b{display:block;color:var(--navy);font-size:19px}.brand small{color:#a64c1d}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}.head a,.head button{font:inherit;text-decoration:none;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);padding:8px 13px;font-weight:700;cursor:pointer}
+main{max-width:1050px;margin:24px auto;padding:0 16px 90px}.welcome{background:linear-gradient(115deg,#123d88,#087ec2);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 24px #014baa20}.welcome h1{margin:0 0 4px;font-size:23px}.welcome p{margin:0;opacity:.9}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px #142d5008}.panel h2{font-size:19px;color:var(--deep);margin:0 0 14px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}.type{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px;text-align:right;font:inherit;cursor:pointer;color:#334155}.type b{display:block;color:var(--navy)}.type span{font-size:13px;color:var(--mute)}.type.on{border:2px solid var(--navy);background:#f2f7ff}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-weight:700;font-size:14px;color:#344054}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:#1d2939}.field textarea{min-height:88px;resize:vertical}.hint{font-size:12px;color:var(--mute)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.error{background:#fff2f0;border:1px solid #f3b7b0;color:var(--bad);padding:10px 12px;border-radius:9px;margin-bottom:12px}.success{background:#effaf3;border:1px solid #b6e2c5;color:#17663b;padding:10px 12px;border-radius:9px;margin-bottom:12px}
+.list{display:grid;gap:12px}.request{border:1px solid var(--line);border-right:4px solid var(--orange);border-radius:11px;padding:14px;background:#fff}.request h3{margin:3px 0;color:var(--deep);font-size:17px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:13px}.pill{display:inline-block;padding:2px 9px;border-radius:30px;background:#edf4ff;color:var(--navy);font-size:12px;font-weight:700}.empty{text-align:center;padding:30px 12px;color:var(--mute);border:1px dashed var(--line);border-radius:10px}.details{margin-top:10px}.details summary{color:var(--navy);font-weight:700;cursor:pointer}.details dl{display:grid;grid-template-columns:140px 1fr;gap:5px 12px;font-size:14px}.details dt{color:var(--mute)}.details dd{margin:0;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:12px}
+@media(max-width:650px){.head{padding:10px 12px}.brand img{width:46px;height:46px}.brand b{font-size:16px}.head-actions{width:100%}.head-actions>*{flex:1;text-align:center}.types{grid-template-columns:1fr}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:14px}.welcome{padding:17px}.details dl{grid-template-columns:1fr;gap:0}.details dd{margin-bottom:8px}}
+</style></head>
+<body>
+<header><div class="head"><div class="brand"><img src="logo.gif" alt="شعار مدرسة تاونزة"><div><b>منصة طلبات الإعلام والتسويق</b><small>مدرسة تاونزة العلمية</small></div></div><div class="head-actions"><a href="index.html#home">العودة إلى المنصة</a><button id="logout" type="button">تسجيل الخروج</button></div></div></header>
+<main>
+<section class="welcome"><h1 id="greeting">فضاء تقديم طلبات الإعلام</h1><p>قدّم طلب التغطية أو التصميم أو الطباعة، وتابع حالته من مكان واحد.</p></section>
+<div class="tabs"><button class="on" data-tab="new">طلب جديد</button><button data-tab="mine">طلباتي ومتابعتها</button></div>
+<section id="newPanel" class="panel"><h2>تقديم طلب إعلامي</h2><div id="notice" hidden></div>
+<div class="types">
+<button class="type on" data-type="coverage"><b>📷 تغطية إعلامية</b><span>تصوير نشاط أو فعالية</span></button>
+<button class="type" data-type="design"><b>🎨 تصميم</b><span>ملصق أو إعلان أو منشور</span></button>
+<button class="type" data-type="print"><b>🖨️ طباعة بالألوان</b><span>وثائق ومطبوعات</span></button>
+</div>
+<form id="requestForm"><div id="fields" class="form"></div><div class="actions"><button class="btn" id="submitBtn">إرسال الطلب</button></div></form>
+</section>
+<section id="minePanel" class="panel" hidden><h2>طلباتي</h2><div class="actions" style="margin-top:0;margin-bottom:12px"><button class="btn alt" id="refresh">تحديث القائمة</button></div><div id="requests" class="list"><div class="empty">جارٍ تحميل الطلبات…</div></div></section>
+<footer>طلباتك خاصة بحسابك، ولا تتيح لك الاطلاع على طلبات بقية الموظفين أو إدارتها.</footer>
+</main>
+<script>
+const SB_URL="https://qfdsapkueavwkhchxijl.supabase.co", SB_KEY="sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F";
+const token=()=>sessionStorage.getItem('twz_tok')||'';
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(name,args={}){const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+token(),'Content-Type':'application/json'},body:JSON.stringify(args)});let j=null;try{j=await r.json()}catch{}if(!r.ok)throw new Error(j?.message||j?.details||'تعذر تنفيذ العملية.');return j}
+let profile=null,type='coverage',rows=[];
+const types={coverage:'تغطية إعلامية',design:'تصميم',print:'طباعة بالألوان'};
+const status={submitted:'جديد',in_review:'بانتظار المراجعة والإحالة',needs_info:'يحتاج استكمال',under_study:'قيد الدراسة',rejected:'مرفوض',accepted:'مقبول',scheduled:'مبرمج',assigned:'محوّل للمصوّر',in_production:'قيد التنفيذ',awaiting_review:'ينتظر المراجعة',revision:'معاد للتعديل',approved:'معتمد',pub_scheduled:'مبرمج للنشر',published:'منشور',in_design:'قيد التصميم',design_approval:'بانتظار الاعتماد',printing:'قيد الطباعة',ready:'جاهز للتسليم',delivered:'مُسلَّم',archived:'مؤرشف',withdrawn:'ملغى'};
+const input=(name,label,kind='text',required=true,extra='')=>'<div class="field"><label for="f_'+name+'">'+label+(required?' *':'')+'</label><input id="f_'+name+'" name="'+name+'" type="'+kind+'" '+(required?'required':'')+' '+extra+'></div>';
+const select=(name,label,options,required=true)=>'<div class="field"><label for="f_'+name+'">'+label+(required?' *':'')+'</label><select id="f_'+name+'" name="'+name+'" '+(required?'required':'')+'>'+options.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></div>';
+const area=(name,label,required=true)=>'<div class="field full"><label for="f_'+name+'">'+label+(required?' *':'')+'</label><textarea id="f_'+name+'" name="'+name+'" '+(required?'required':'')+'></textarea></div>';
+function renderFields(){
+ let h=input('title','عنوان الطلب');
+ if(type==='coverage')h+=select('nature','طبيعة النشاط',['نشاط صفي','نشاط لاصفي','تجربة علمية','فعالية إدارية','نشاط بيداغوجي','نشاط تعريفي أو تسويقي','أخرى'])+select('cover','نوع التغطية',['تصوير فوتوغرافي','فيديو','صور وفيديو','مقابلات وتصريحات','تغطية شاملة'])+area('desc','وصف النشاط وأهدافه')+input('place','المكان')+input('date','تاريخ النشاط','date')+input('from','من الساعة','time')+input('to','إلى الساعة','time')+area('notes','ملاحظات إضافية',false);
+ if(type==='design')h+=select('purpose','الغرض',['لنشاط مدرسي','لعمل إداري','للتسويق والتعريف'])+select('dtype','نوع التصميم',['ملصق','إعلان','شهادة','منشور','لافتة','دعوة','بطاقة تعريفية','أخرى'])+area('texts','النصوص والمعلومات المطلوب إدراجها')+select('size','المقاس',['A5','A4','A3','مخصص'])+select('orient','الاتجاه',['عمودي','أفقي'])+input('colors','الألوان المفضلة', 'text',false)+input('needed','تاريخ الحاجة','date')+area('notes','ملاحظات إضافية',false);
+ if(type==='print')h+=select('purpose','الغرض',['للدرس','لنشاط مدرسي','لعمل إداري','طباعة شخصية'])+area('pdetail','تفاصيل المطبوعات')+input('copies','عدد النسخ','number',true,'min="1" step="1"')+input('pages','عدد الصفحات','number',true,'min="1" step="1"')+select('size','المقاس',['A5','A4','A3'])+select('paper','نوع الورق',['ورق عادي','ورق لامع','ورق مطفي','ورق مقوّى','ورق لاصق','ورق صور'])+select('sides','وجه الطباعة',['وجه واحد','وجهان'])+input('needed','تاريخ الحاجة','date')+input('file','رابط الملف (إن وجد)','url',false,'placeholder="https://"')+area('notes','ملاحظات إضافية',false);
+ $('#fields').innerHTML=h;
+}
+function fmtDate(v){if(!v)return '—';try{return new Date(v).toLocaleDateString('ar-DZ')}catch{return v}}
+function renderRequests(){
+ const el=$('#requests');
+ if(!rows.length){el.innerHTML='<div class="empty">لم تقدّم أي طلب إعلامي بعد.</div>';return}
+ el.innerHTML=rows.map(r=>{
+  const d=r.details||{},labels={nature:'طبيعة النشاط',cover:'نوع التغطية',desc:'الوصف',place:'المكان',date:'تاريخ النشاط',from:'من',to:'إلى',purpose:'الغرض',pdetail:'تفاصيل الطباعة',dtype:'نوع التصميم',texts:'النصوص',size:'المقاس',orient:'الاتجاه',colors:'الألوان',needed:'تاريخ الحاجة',copies:'عدد النسخ',pages:'عدد الصفحات',paper:'نوع الورق',sides:'وجه الطباعة',file:'رابط الملف',notes:'ملاحظات'};
+  const detail=Object.keys(labels).filter(k=>d[k]).map(k=>'<dt>'+labels[k]+'</dt><dd>'+esc(d[k])+'</dd>').join('');
+  const notes=(r.notes||[]).map(n=>'<p><b>'+esc(n.by_name)+'</b>: '+esc(n.text)+'</p>').join('');
+  return '<article class="request"><div class="meta"><span>'+esc(r.number)+'</span><span>'+fmtDate(r.created_at)+'</span><span class="pill">'+esc(status[r.status]||r.status)+'</span></div><h3>'+esc(r.title)+'</h3><div class="meta">'+esc(types[r.type]||r.type)+' · آخر تحديث '+fmtDate(r.updated_at)+'</div><details class="details"><summary>تفاصيل الطلب والتحديثات</summary><dl>'+detail+'</dl>'+notes+'</details></article>';
+ }).join('');
+}
+async function loadMine(){ $('#requests').innerHTML='<div class="empty">جارٍ تحميل الطلبات…</div>';rows=await rpc('md_manager_requester_my_requests');renderRequests() }
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));const mine=b.dataset.tab==='mine';$('#newPanel').hidden=mine;$('#minePanel').hidden=!mine;if(mine)loadMine().catch(showError)}));
+document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('on',x===b));renderFields()}));
+function showError(e){$('#notice').hidden=false;$('#notice').className='error';$('#notice').textContent=e.message||'حدث خطأ غير متوقع.'}
+$('#requestForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#submitBtn');btn.disabled=true;$('#notice').hidden=true;try{
+ const fd=new FormData(e.target),d={};for(const [k,v] of fd.entries())d[k]=String(v).trim();
+ if(!d.title||d.title.length<3)throw new Error('يرجى إدخال عنوان واضح للطلب.');
+ if(type==='coverage'&&d.to<=d.from)throw new Error('وقت النهاية يجب أن يكون بعد وقت البداية.');
+ if(type==='print'&&(!Number.isInteger(+d.copies)||+d.copies<1||!Number.isInteger(+d.pages)||+d.pages<1))throw new Error('عدد النسخ والصفحات يجب أن يكون عددًا صحيحًا موجبًا.');
+ if(d.file&&!/^https:\/\//i.test(d.file))throw new Error('رابط الملف يجب أن يبدأ بـ https://');
+ const needed=d.needed||null;const result=await rpc('md_manager_requester_submit',{p_type:type,p_title:d.title,p_details:d,p_needed:needed});
+ e.target.reset();$('#notice').hidden=false;$('#notice').className='success';$('#notice').textContent='تم إرسال طلبك بنجاح. رقم الطلب: '+result.number;
+ await loadMine();document.querySelector('[data-tab="mine"]').click();
+ }catch(err){showError(err)}finally{btn.disabled=false}});
+$('#refresh').addEventListener('click',()=>loadMine().catch(showError));
+$('#logout').addEventListener('click',()=>{['twz_tok','twz_rt','twz_who','twz_role','twz_nm','md_tok','md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v'].forEach(k=>sessionStorage.removeItem(k));location.replace('index.html')});
+async function init(){
+ if(!token()){location.replace('index.html');return}
+ try{profile=await rpc('md_manager_requester_profile');$('#greeting').textContent='مرحبًا، '+(profile.full_name||'مسؤول التقنية');renderFields();await loadMine()}
+ catch(e){document.querySelector('main').innerHTML='<section class="panel"><h2>تعذر فتح طلبات الإعلام</h2><div class="error">'+esc(e.message)+'</div><a href="index.html#home">العودة إلى المنصة</a></section>'}
+}
+init();
+</script></body></html>
