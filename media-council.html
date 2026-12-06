@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#014baa">
+<title>طلبات الإعلام لأعضاء المجلس | مدرسة تاونزة العلمية</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#014baa;--deep:#2b2e73;--orange:#f44c10;--bg:#f4f7fc;--line:#d6e0f0;--ink:#131b2e;--mute:#596174}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--navy)}.top{max-width:1050px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;color:var(--deep);font-weight:700}.brand img{width:48px;height:48px;object-fit:contain}.brand small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+a,button{font:inherit}.link{color:var(--navy);text-decoration:none;font-weight:600}.logout{border:1px solid #b9c8df;background:#fff;color:var(--deep);border-radius:8px;padding:7px 13px;cursor:pointer}
+main{max-width:1050px;margin:24px auto;padding:0 18px 48px}.hero{background:linear-gradient(120deg,var(--deep),var(--navy));color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:18px}.hero h1{margin:0 0 5px;font-size:25px}.hero p{margin:0;color:#e1eaff}
+.profile{font-size:14px;margin-top:10px;color:#dbeafe}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:9px;padding:9px 17px;cursor:pointer;font-weight:600}.tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}.panel h2{font-size:20px;color:var(--deep);margin:0 0 14px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.type{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;text-align:start;cursor:pointer;color:var(--ink)}.type b{display:block;color:var(--deep)}.type small{color:var(--mute)}.type.active{border:2px solid var(--navy);background:#f0f6ff}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}label{display:block;font-weight:600;margin-bottom:4px}input,select,textarea{width:100%;border:1px solid #bdc8d9;border-radius:8px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.primary{border:0;background:var(--navy);color:#fff;border-radius:9px;padding:10px 22px;font-weight:700;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}
+.notice{display:none;border-radius:9px;padding:10px 13px;margin-bottom:14px}.notice.show{display:block}.notice.error{background:#fff0ef;color:#9b1c16;border:1px solid #efb1ac}.notice.success{background:#eaf8ef;color:#17633a;border:1px solid #a7d8b8}
+.request{border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:10px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:13px}.request h3{margin:5px 0;color:var(--deep);font-size:18px}.status{background:#eef3fc;border-radius:99px;padding:1px 10px;color:var(--deep)}details{margin-top:10px}summary{cursor:pointer;color:var(--navy);font-weight:600}dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px}dt{color:var(--mute)}dd{margin:0;white-space:pre-wrap}.empty{padding:22px;text-align:center;color:var(--mute);background:#f7f9fd;border-radius:10px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
+[hidden]{display:none!important}@media(max-width:650px){main{margin-top:14px;padding-inline:12px}.top{padding:9px 12px}.types{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:18px}.hero h1{font-size:21px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><img src="logo.gif" alt="شعار مدرسة تاونزة"><div>مدرسة تاونزة العلمية<small>فضاء طلبات الإعلام لأعضاء المجلس التنفيذي</small></div></div><a class="link" href="index.html#home">العودة إلى المنصة</a><button class="logout" id="logout" type="button">تسجيل الخروج</button></div></header>
+<main>
+<section class="hero"><h1>طلبات الإعلام والتسويق</h1><p>فضاء خاص بأعضاء المجلس التنفيذي لتقديم الطلبات ومتابعتها. يتولى مدير الإعلام اعتماد مسار المعالجة وإحالة كل طلب إلى الجهة المختصة.</p><div class="profile" id="profile">جارٍ التحقق من الحساب…</div></section>
+<div id="notice" class="notice" role="status"></div>
+<div class="tabs"><button type="button" class="active" data-tab="new">طلب جديد</button><button type="button" data-tab="mine">طلباتي ومتابعتها</button></div>
+<section class="panel" id="newPanel"><h2>تقديم طلب إعلامي</h2>
+<div class="types"><button type="button" class="type active" data-type="coverage"><b>📷 تغطية إعلامية</b><small>تصوير نشاط أو فعالية</small></button><button type="button" class="type" data-type="design"><b>🎨 تصميم</b><small>ملصق أو إعلان أو منشور</small></button><button type="button" class="type" data-type="print"><b>🖨️ طباعة بالألوان</b><small>وثائق ومطبوعات</small></button></div>
+<form id="requestForm"><div class="fields" id="fields"></div><div class="actions"><button class="primary" id="submit" type="submit">إرسال الطلب إلى مدير الإعلام</button></div></form></section>
+<section class="panel" id="minePanel" hidden><h2>طلباتي ومتابعتها</h2><div class="actions" style="margin-top:0;margin-bottom:12px"><button class="primary" id="refresh" type="button">تحديث القائمة</button></div><div id="requests"><div class="empty">جارٍ تحميل الطلبات…</div></div></section>
+</main><footer>طلبات هذا الحساب خاصة به. لا تتيح هذه الصفحة الاطلاع على طلبات بقية أعضاء المجلس أو إدارة مسارات الإعلام.</footer>
+<script>
+const SB_URL="https://qfdsapkueavwkhchxijl.supabase.co";
+const SB_KEY="sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F";
+const COUNCIL_ROLES=["gm","fin","it","kg","mt","adm","ped","qa","hr","par"];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let role="",profile=null,type="coverage",rows=[];
+async function refreshToken(){
+ const rt=sessionStorage.getItem("twz_rt")||"";if(!rt)return false;
+ const r=await fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
+ if(!r.ok)return false;const j=await r.json();sessionStorage.setItem("twz_tok",j.access_token);sessionStorage.setItem("twz_rt",j.refresh_token||rt);return true;
+}
+async function rpc(name,args={}){
+ const go=()=>fetch(SB_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+(sessionStorage.getItem("twz_tok")||""),"Content-Type":"application/json"},body:JSON.stringify(args)});
+ let r=await go();if(r.status===401&&await refreshToken())r=await go();
+ const body=await r.text();let data=null;try{data=body?JSON.parse(body):null}catch{}
+ if(!r.ok)throw new Error(data?.message||data?.msg||"تعذر تنفيذ العملية.");
+ return data;
+}
+function input(name,label,kind="text",required=true,extra=""){return '<div class="field"><label for="f_'+name+'">'+label+(required?" *":"")+'</label><input id="f_'+name+'" name="'+name+'" type="'+kind+'" '+(required?"required":"")+' '+extra+'></div>'}
+function select(name,label,opts){return '<div class="field"><label for="f_'+name+'">'+label+' *</label><select id="f_'+name+'" name="'+name+'" required>'+opts.map(x=>'<option>'+esc(x)+'</option>').join("")+'</select></div>'}
+function area(name,label,required=true){return '<div class="field full"><label for="f_'+name+'">'+label+(required?" *":"")+'</label><textarea id="f_'+name+'" name="'+name+'" '+(required?"required":"")+'></textarea></div>'}
+function renderFields(){
+ let h=input("title","عنوان الطلب");
+ if(type==="coverage")h+=select("nature","طبيعة النشاط",["نشاط صفي","نشاط لاصفي","تجربة علمية","فعالية إدارية","نشاط بيداغوجي","نشاط تعريفي أو تسويقي","أخرى"])+select("cover","نوع التغطية",["تصوير فوتوغرافي","فيديو","صور وفيديو","مقابلات وتصريحات","تغطية شاملة"])+area("desc","وصف النشاط وأهدافه")+input("place","المكان")+input("date","تاريخ النشاط","date")+input("from","من الساعة","time")+input("to","إلى الساعة","time")+area("notes","ملاحظات إضافية",false);
+ if(type==="design")h+=select("purpose","الغرض",["لنشاط مدرسي","لعمل إداري","للتسويق والتعريف"])+select("dtype","نوع التصميم",["ملصق","إعلان","شهادة","منشور","لافتة","دعوة","بطاقة تعريفية","أخرى"])+area("texts","النصوص والمعلومات المطلوب إدراجها")+select("size","المقاس",["A5","A4","A3","مخصص"])+select("orient","الاتجاه",["عمودي","أفقي"])+input("colors","الألوان المفضلة","text",false)+input("needed","تاريخ الحاجة","date",false)+area("notes","ملاحظات إضافية",false);
+ if(type==="print")h+=select("purpose","الغرض",["للدرس","لنشاط مدرسي","لعمل إداري","طباعة شخصية"])+area("pdetail","تفاصيل المطبوعات")+input("copies","عدد النسخ","number",true,'min="1" step="1"')+input("pages","عدد الصفحات","number",true,'min="1" step="1"')+select("size","المقاس",["A5","A4","A3"])+select("paper","نوع الورق",["ورق عادي","ورق لامع","ورق مطفي","ورق مقوّى","ورق لاصق","ورق صور"])+select("sides","وجه الطباعة",["وجه واحد","وجهان"])+input("needed","تاريخ الحاجة","date",false)+input("file","رابط الملف (إن وجد)","url",false,'placeholder="https://"')+area("notes","ملاحظات إضافية",false);
+ $("#fields").innerHTML=h;
+}
+const types={coverage:"تغطية إعلامية",design:"تصميم",print:"طباعة بالألوان"};
+const statuses={submitted:"جديد",in_review:"بانتظار المراجعة والإحالة",needs_info:"يحتاج استكمال",under_study:"قيد الدراسة",rejected:"مرفوض",accepted:"مقبول",scheduled:"مبرمج",assigned:"محوّل للمصوّر",in_production:"قيد التنفيذ",awaiting_review:"ينتظر المراجعة",revision:"معاد للتعديل",approved:"معتمد",pub_scheduled:"مبرمج للنشر",published:"منشور",in_design:"قيد التصميم",design_approval:"بانتظار الاعتماد",printing:"قيد الطباعة",ready:"جاهز للتسليم",delivered:"مُسلَّم",archived:"مؤرشف",withdrawn:"ملغى"};
+function date(v){if(!v)return"—";try{return new Date(v).toLocaleDateString("ar-DZ")}catch{return v}}
+function renderRows(){
+ if(!rows.length){$("#requests").innerHTML='<div class="empty">لم تقدّم أي طلب إعلامي بعد.</div>';return}
+ const labels={nature:"طبيعة النشاط",cover:"نوع التغطية",desc:"الوصف",place:"المكان",date:"تاريخ النشاط",from:"من",to:"إلى",purpose:"الغرض",pdetail:"تفاصيل الطباعة",dtype:"نوع التصميم",texts:"النصوص",size:"المقاس",orient:"الاتجاه",colors:"الألوان",needed:"تاريخ الحاجة",copies:"عدد النسخ",pages:"عدد الصفحات",paper:"نوع الورق",sides:"وجه الطباعة",file:"رابط الملف",notes:"ملاحظات"};
+ $("#requests").innerHTML=rows.map(r=>{const d=r.details||{},detail=Object.keys(labels).filter(k=>d[k]).map(k=>"<dt>"+labels[k]+"</dt><dd>"+esc(d[k])+"</dd>").join(""),notes=(r.notes||[]).map(n=>"<p><b>"+esc(n.by_name)+"</b>: "+esc(n.text)+"</p>").join("");return '<article class="request"><div class="meta"><span>'+esc(r.number)+'</span><span>'+date(r.created_at)+'</span><span class="status">'+esc(statuses[r.status]||r.status)+'</span></div><h3>'+esc(r.title)+'</h3><div class="meta">'+esc(types[r.type]||r.type)+' · آخر تحديث '+date(r.updated_at)+'</div><details><summary>تفاصيل الطلب والتحديثات</summary><dl>'+detail+'</dl>'+notes+'</details></article>'}).join("");
+}
+async function loadMine(){$("#requests").innerHTML='<div class="empty">جارٍ تحميل الطلبات…</div>';rows=await rpc("md_manager_requester_my_requests");renderRows()}
+function showNotice(message,kind="error"){const n=$("#notice");n.textContent=message;n.className="notice show "+kind}
+function tab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));$("#newPanel").hidden=name!=="new";$("#minePanel").hidden=name!=="mine";if(name==="mine")loadMine().catch(e=>showNotice(e.message))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+document.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{type=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.classList.toggle("active",x===b));renderFields()}));
+$("#refresh").addEventListener("click",()=>loadMine().catch(e=>showNotice(e.message)));
+$("#requestForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("#submit");btn.disabled=true;$("#notice").className="notice";
+ try{const fd=new FormData(e.target),d={};for(const [k,v] of fd.entries())d[k]=String(v).trim();
+ if(!d.title||d.title.length<3)throw new Error("يرجى إدخال عنوان واضح للطلب.");
+ if(type==="coverage"&&d.to<=d.from)throw new Error("وقت النهاية يجب أن يكون بعد وقت البداية.");
+ if(type==="print"&&(!Number.isInteger(+d.copies)||+d.copies<1||!Number.isInteger(+d.pages)||+d.pages<1))throw new Error("عدد النسخ والصفحات يجب أن يكون عددًا صحيحًا موجبًا.");
+ if(d.file&&!/^https:\/\//i.test(d.file))throw new Error("رابط الملف يجب أن يبدأ بـ https://");
+ const result=await rpc("md_manager_requester_submit",{p_type:type,p_title:d.title,p_details:d,p_needed:d.needed||null});
+ e.target.reset();showNotice("تم إرسال طلبك بنجاح. رقم الطلب: "+result.number,"success");await loadMine();tab("mine");
+ }catch(err){showNotice(err.message||"تعذر إرسال الطلب.")}finally{btn.disabled=false}
+});
+$("#logout").addEventListener("click",()=>{["twz_tok","twz_rt","twz_who","twz_role","twz_nm","twz_staff_role","twz_staff_auth_v","md_tok","md_who","md_who_name","md_who_skip"].forEach(k=>sessionStorage.removeItem(k));location.replace("index.html")});
+(async()=>{
+ try{
+  if(!sessionStorage.getItem("twz_tok")){location.replace("index.html");return}
+  role=await rpc("md_role");
+  if(!COUNCIL_ROLES.includes(role)){throw new Error("هذا المسار مخصص لأعضاء المجلس التنفيذي، ومدير الإعلام له واجهة الإدارة الخاصة به.")}
+  profile=await rpc("md_manager_requester_profile");
+  $("#profile").textContent="مرحبًا، "+(profile.full_name||"عضو المجلس")+" · تقديم ومتابعة الطلبات الشخصية";
+  renderFields();
+ }catch(e){showNotice(e.message||"تعذر التحقق من صلاحية الدخول.");$("#requestForm").hidden=true;document.querySelector(".tabs").hidden=true}
+})();
+</script>
+</body></html>
