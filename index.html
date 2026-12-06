@@ -1195,7 +1195,7 @@ async function loadMdLink(){
   const el = $("#mdLink"); if (!el) return;
   try {
     const r = await authed("/rest/v1/rpc/md_role", {method:"POST", body:"{}"});
-    el.innerHTML = r ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">📣</div><div class="hrc-tx"><b>منصة طلبات الإعلام والتسويق</b><small>مراجعة الطلبات وإحالتها ومتابعتها</small></div><a class="hrc-btn" href="media.html">الدخول إلى المنصة ←</a></div>` : "";
+    el.innerHTML = ["md","it"].includes(r) ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">📣</div><div class="hrc-tx"><b>منصة طلبات الإعلام والتسويق</b><small>${r === "it" ? "تقديم طلبات التغطية والتصميم والطباعة ومتابعتها" : "إدارة طلبات الإعلام والتسويق"}</small></div><a class="hrc-btn" href="media.html">الدخول إلى المنصة ←</a></div>` : "";
   } catch { el.innerHTML = ""; }
 }
 async function loadCnLink(){
