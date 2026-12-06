@@ -2255,7 +2255,7 @@ async function reloadStaffReviewer() {
   S.reqs = (rows || []).map(j => Object.assign(mapReq(j), { requesterId: j.requester_id, forwardedAt: j.forwarded_at }));
 }
 async function bootAll() {
-  if (mtok()) { try { const role = await mrpc('md_role'); if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
+  if (mtok()) { try { const role = await mrpc('md_role'); if (role === 'it') { location.replace('media-requester.html'); return; } if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
   if (TOKEN) {
     let staffRole = ''; try { staffRole = sessionStorage.getItem('twz_staff_role') || ''; } catch (e) {}
     if (staffRole === 'photo') { try { await enterStaffPhoto(); return } catch (e) { setTok(''); needCode(); return; } }
