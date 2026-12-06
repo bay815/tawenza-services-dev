@@ -1114,7 +1114,8 @@ function renderAdmin(){
         if (!response.ok || !j.success) throw new Error(j.error || "بيانات الدخول غير صحيحة.");
         ["md_tok","md_who","md_who_name","md_who_skip","twz_staff_role","twz_staff_auth_v"].forEach(k => sessionStorage.removeItem(k));
         sessionStorage.setItem("twz_tok", j.access_token); sessionStorage.setItem("twz_rt", j.refresh_token || ""); sessionStorage.removeItem("twz_nm"); sessionStorage.setItem("twz_who", j.dept); sessionStorage.setItem("twz_role", j.role || (["it","md","hr","mt"].includes(j.dept) ? j.dept : ""));
-        renderAdmin();
+        if (location.hash !== "#home") location.hash = "home";
+        route();
       } catch (x) { e2.hidden = false; e2.textContent = x.message || "تعذّر الدخول. تحقق من الاسم وكلمة المرور."; }
     };
     return;
@@ -1168,26 +1169,33 @@ async function loadHrLink(){
     el.innerHTML = lv ? `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🧾</div><div class="hrc-tx"><b>سندات الاستفادة من الجهات المتعاقدة</b><small>إدارة الموارد البشرية · إصدار السندات وتسجيلها وأرشفتها ومتابعتها</small></div><a class="hrc-btn" href="hr-vouchers.html">فتح الأداة ←</a></div><div class="hrc"><div class="hrc-ico" aria-hidden="true">✉️</div><div class="hrc-tx"><b>سجل المراسلات ودليل الملفات الإدارية</b><small>إدارة الموارد البشرية · رسائل جاهزة للنسخ وقوائم الوثائق المطلوبة</small></div><a class="hrc-btn" href="hr-docs.html">فتح الأداة ←</a></div>` : "";
   } catch { el.innerHTML = ""; }
 }
+let managerHomeLoadPromise = null;
 async function loadManagerHomeLinks(){
-  const box = $("#managerHomeLinks"); if (!box) return;
+  const box = $("#managerHomeLinks"); if (!box || !tok()) return;
   box.hidden = false;
-  const ids = ["mgrLinks", "hrLink", "cnLink", "mdLink"];
-  let stage = $("#managerHomeStage");
-  if (!stage) {
-    stage = document.createElement("div");
-    stage.id = "managerHomeStage";
-    stage.hidden = true;
-    stage.innerHTML = ids.map(id => `<div id="${id}"></div>`).join("");
-    box.appendChild(stage);
-  }
-  box.insertAdjacentHTML("afterbegin", `<div class="card" id="managerHomeLoading"><p class="mute" style="margin:0">جارٍ تحميل روابط المجلس...</p></div>`);
-  await Promise.all([loadMgrLinks(), loadHrLink(), loadCnLink(), loadMdLink()]);
-  const parts = ids.map(id => $("#"+id)).filter(x => x && x.innerHTML.trim()).map(x => x.innerHTML);
-  box.innerHTML = parts.join("");
-  if (sessionStorage.getItem("twz_role") === "it" || sessionStorage.getItem("twz_who") === "it") {
-    box.insertAdjacentHTML("afterbegin", `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🔐</div><div class="hrc-tx"><b>إدارة حسابات الموظفين</b><small>إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها</small></div><a class="hrc-btn" href="staff-accounts.html">فتح إدارة الحسابات ←</a></div>`);
-  }
-  box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد على البطاقات الموجّهة إليك ومتابعة الطلبات.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
+  if (box.dataset.loaded === "true") return;
+  if (managerHomeLoadPromise) return managerHomeLoadPromise;
+  managerHomeLoadPromise = (async () => {
+    const ids = ["mgrLinks", "hrLink", "cnLink", "mdLink"];
+    let stage = $("#managerHomeStage");
+    if (!stage) {
+      stage = document.createElement("div");
+      stage.id = "managerHomeStage";
+      stage.hidden = true;
+      stage.innerHTML = ids.map(id => `<div id="${id}"></div>`).join("");
+      box.appendChild(stage);
+    }
+    await Promise.all([loadMgrLinks(), loadHrLink(), loadCnLink(), loadMdLink()]);
+    const parts = ids.map(id => $("#"+id)).filter(x => x && x.innerHTML.trim()).map(x => x.innerHTML);
+    box.innerHTML = parts.join("");
+    if (sessionStorage.getItem("twz_role") === "it" || sessionStorage.getItem("twz_who") === "it") {
+      box.insertAdjacentHTML("afterbegin", `<div class="hrc"><div class="hrc-ico" aria-hidden="true">🔐</div><div class="hrc-tx"><b>إدارة حسابات الموظفين</b><small>إنشاء الحسابات وإصدار كلمات المرور المؤقتة وإعادة تعيينها</small></div><a class="hrc-btn" href="staff-accounts.html">فتح إدارة الحسابات ←</a></div>`);
+    }
+    box.insertAdjacentHTML("beforeend", `<div class="card" style="margin:14px 0"><b>متابعة أعمال المجلس</b><p class="mute">الاطلاع على طلبات الأعضاء وبطاقات فليغيره والرد على البطاقات الموجّهة إليك ومتابعة الطلبات.</p><a class="btn" href="#admin">فتح لوحة المجلس والطلبات والبطاقات ←</a></div>`);
+    box.dataset.loaded = "true";
+  })();
+  try { await managerHomeLoadPromise; }
+  finally { managerHomeLoadPromise = null; }
 }
 async function loadMdLink(){
   const el = $("#mdLink"); if (!el) return;
