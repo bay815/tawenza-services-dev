@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#014baa">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -379,7 +379,7 @@ body:has(#globalLogoutBar:not([hidden])) main{padding-bottom:76px}
 <div id="pres" hidden></div>
 </main>
 <footer><img src="logo.gif" alt="" height="56"><div>مدرسة تاونزة العلمية - المنصة الرقمية للخدمات</div><div class="flinks" id="flinks"></div>
-<div style="margin-top:6px"><a href="#" id="mdwho" style="color:var(--mute)" hidden>اختيار الاسم</a> · <a href="#" id="mdout" style="color:var(--mute)">إنهاء جلسة الموظف</a></div></footer>
+<div style="margin-top:6px"><a href="#" id="mdwho" style="color:var(--mute)" hidden>اختيار الاسم</a></div></footer>
 
 <script>
 /* ضع هنا بيانات مشروعك من Supabase: Project Settings ثم API */
@@ -714,6 +714,8 @@ function route(){
   refreshWho();
   let h = location.hash.slice(1) || "home"; if (h === "new") h = "home";
   const isCouncilManager = !!sessionStorage.getItem("twz_tok");
+  const councilShortcut = document.querySelector('.home-action.primary[href="#admin"]');
+  if (councilShortcut) councilShortcut.hidden = !isCouncilManager;
   $("#nav").hidden = false;
   // تبقى لوحة المجلس متاحة من رابطها داخل الصفحة، ولا تظهر في الشريط العلوي الثابت.
   const managerNav = $("#nav a[data-v=\"admin\"]");
