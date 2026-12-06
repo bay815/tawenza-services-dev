@@ -257,9 +257,9 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
 .att{background:#f1f4fc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}.att .qa{margin-inline-start:8px}
 .pick label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 
-.global-logout-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(14,58,130,.08);backdrop-filter:blur(8px)}
-.global-logout-bar[hidden]{display:none}
-.global-logout-bar button{border:1px solid #d6e1ee;border-radius:9px;background:#fff;color:var(--navy);font:inherit;font-weight:700;padding:8px 26px;min-width:170px}
+.nav-logout{border:1px solid #d6e1ee;border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:700;padding:8px 11px;cursor:pointer}
+.nav-logout:hover{background:#f1f4fc}
+.nav-logout[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -267,8 +267,6 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
   <a class="brand" href="#home"><img src="logo.gif" alt="شعار مدرسة تاونزة العلمية"><span>مدرسة تاونزة العلمية<small>المنصة الرقمية للخدمات</small></span></a>
   <nav id="nav"></nav>
 </div></header>
-<div id="globalLogoutBar" class="global-logout-bar" hidden><button id="globalLogout" type="button">↩ تسجيل الخروج</button></div>
-
 <main>
 <section id="home">
   <div id="homeWelcome" aria-live="polite"></div>
@@ -699,7 +697,8 @@ const isDept = h => Object.prototype.hasOwnProperty.call(DEPTS, h);
 /* التنقل */
 $("#nav").innerHTML = `<a href="#home" data-v="home">الرئيسية</a>` +
   Object.entries(DEPTS).map(([k,D]) => `<a class="dp" href="${k === 'md' ? 'media.html' : '#' + k}" data-v="${k}" style="--c:${D.col};--cs:${D.soft}">${D.i} ${D.s}</a>`).join("") +
-  `<a class="dp" href="#card" data-v="card" style="--c:#c93b08;--cs:#ffece4">🛑 بطاقة فليغيره</a>`;
+  `<a class="dp" href="#card" data-v="card" style="--c:#c93b08;--cs:#ffece4">🛑 بطاقة فليغيره</a>` +
+  `<button id="globalLogout" class="nav-logout" type="button" hidden>↩ تسجيل الخروج</button>`;
 $("#nav").addEventListener("click", e => {   // الضغط على زر الإدارة نفسها يفتح نموذجًا جديدًا بعد الإرسال
   const a = e.target.closest("a");
   if (a && a.getAttribute("href") === location.hash) { if (!$("#done").hidden) CUR = null; route(); }
@@ -707,7 +706,7 @@ $("#nav").addEventListener("click", e => {   // الضغط على زر الإد�
 let WANT_TAB = "";
 const CARD_THEME = {col:"#c93b08", deep:"#014baa", soft:"#ffece4", glow:"rgba(0,0,0,0)"};
 function route(){
-  const logoutBar = $("#globalLogoutBar"); if (logoutBar) logoutBar.hidden = !(MDT() || tok());
+  const logoutButton = $("#globalLogout"); if (logoutButton) logoutButton.hidden = !(MDT() || tok());
   if (needGate()) { showGate(); return; }
   if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
