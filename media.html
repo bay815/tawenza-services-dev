@@ -2331,7 +2331,14 @@ async function enterRequesterMode(){
 }
 
 async function bootAll() {
-  if (mtok()) { try { const role = await mrpc('md_role'); if (role === 'it') { await enterRequesterMode(); return; } if (role && RVROLE[role]) { await enterMgr(role); return } } catch (e) {} }
+  if (mtok()) {
+    try {
+      const role = await mrpc('md_role');
+      const councilRequesterRoles = ['gm','fin','it','kg','mt','adm','ped','qa','hr','par'];
+      if (councilRequesterRoles.includes(role)) { await enterRequesterMode(); return; }
+      if (role && RVROLE[role]) { await enterMgr(role); return; }
+    } catch (e) {}
+  }
   if (TOKEN) {
     let staffRole = ''; try { staffRole = sessionStorage.getItem('twz_staff_role') || ''; } catch (e) {}
     if (staffRole === 'photo') { try { await enterStaffPhoto(); return } catch (e) { setTok(''); needCode(); return; } }
