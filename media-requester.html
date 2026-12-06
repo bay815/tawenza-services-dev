@@ -66,7 +66,7 @@ footer{margin-top:12px;padding:18px 10px;border-top:1px solid #d8e0ee}
 <form id="requestForm"><div id="fields" class="form"></div><div class="actions"><button class="btn" id="submitBtn">إرسال الطلب</button></div></form>
 </section>
 <section id="minePanel" class="panel" hidden><h2>طلباتي</h2><div class="actions" style="margin-top:0;margin-bottom:12px"><button class="btn alt" id="refresh">تحديث القائمة</button></div><div id="requests" class="list"><div class="empty">جارٍ تحميل الطلبات…</div></div></section>
-<footer>طلباتك خاصة بحسابك، ولا تتيح لك الاطلاع على طلبات بقية الموظفين أو إدارتها.</footer>
+<footer>طلباتك خاصة بحسابك، ولا تتيح لك الاطلاع على طلبات بقية الموظفين أو إدارتها.<div style="margin-top:8px"><a href="#" id="logoutFooter" style="color:var(--navy);font-weight:700;text-decoration:none">تسجيل الخروج</a></div></footer>
 </main></div></div>
 <script>
 const SB_URL="https://qfdsapkueavwkhchxijl.supabase.co", SB_KEY="sb_publishable_prxvZhk9oTJw4WPzUk4v4Q_KyPM2q7F";
@@ -112,7 +112,9 @@ $('#requestForm').addEventListener('submit',async e=>{e.preventDefault();const b
  await loadMine();document.querySelector('[data-tab="mine"]').click();
  }catch(err){showError(err)}finally{btn.disabled=false}});
 $('#refresh').addEventListener('click',()=>loadMine().catch(showError));
-$('#logout').addEventListener('click',()=>{['twz_tok','twz_rt','twz_who','twz_role','twz_nm','md_tok','md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v'].forEach(k=>sessionStorage.removeItem(k));location.replace('index.html')});
+function logout(){['twz_tok','twz_rt','twz_who','twz_role','twz_nm','md_tok','md_who','md_who_name','md_who_skip','twz_staff_role','twz_staff_auth_v'].forEach(k=>sessionStorage.removeItem(k));location.replace('index.html')}
+$('#logout').addEventListener('click',logout);
+$('#logoutFooter').addEventListener('click',e=>{e.preventDefault();logout()});
 async function init(){
  if(!token()){location.replace('index.html');return}
  try{profile=await rpc('md_manager_requester_profile');$('#greeting').textContent='مرحبًا، '+(profile.full_name||'مسؤول التقنية');renderFields();await loadMine()}
