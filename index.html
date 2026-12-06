@@ -257,6 +257,10 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
 .att{background:#f1f4fc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}.att .qa{margin-inline-start:8px}
 .pick label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 
+.global-logout-bar{position:fixed;z-index:1000;inset-inline:0;bottom:0;display:flex;justify-content:center;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,45,80,.08);backdrop-filter:blur(8px)}
+.global-logout-bar[hidden]{display:none}
+.global-logout-bar button{border:1px solid #d6e1ee;border-radius:9px;background:#fff;color:var(--navy);font:inherit;font-weight:700;padding:8px 26px;min-width:170px}
+body:has(#globalLogoutBar:not([hidden])) main{padding-bottom:76px}
 </style>
 </head>
 <body>
@@ -264,6 +268,7 @@ button,a,.rc,.pick label{-webkit-tap-highlight-color:transparent}
   <a class="brand" href="#home"><img src="logo.gif" alt="شعار مدرسة تاونزة العلمية"><span>مدرسة تاونزة العلمية<small>المنصة الرقمية للخدمات</small></span></a>
   <nav id="nav"></nav>
 </div></header>
+<div id="globalLogoutBar" class="global-logout-bar" hidden><button id="globalLogout" type="button">↩ تسجيل الخروج</button></div>
 
 <main>
 <section id="home">
@@ -703,6 +708,7 @@ $("#nav").addEventListener("click", e => {   // الضغط على زر الإد�
 let WANT_TAB = "";
 const CARD_THEME = {col:"#c93b08", deep:"#014baa", soft:"#ffece4", glow:"rgba(0,0,0,0)"};
 function route(){
+  const logoutBar = $("#globalLogoutBar"); if (logoutBar) logoutBar.hidden = !(MDT() || tok());
   if (needGate()) { showGate(); return; }
   if (MDT() && !WHO() && !sessionStorage.getItem("twz_tok")) { setMdt(""); setWho(null); showGate("انتهت جلسة الموظف. أعد تسجيل الدخول باسمك وكلمة مرورك."); return; }
   refreshWho();
@@ -1082,7 +1088,7 @@ $("#qbtn").onclick = async () => {
 
 /* لوحة المسؤولين: الرابط #admin */
 const tok = () => sessionStorage.getItem("twz_tok");
-const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm","twz_staff_role"].forEach(k => sessionStorage.removeItem(k));
+const clearSess = () => ["twz_tok","twz_rt","twz_who","twz_role","twz_nm","twz_staff_role","twz_staff_auth_v","md_tok","md_who","md_who_name","md_who_skip"].forEach(k => sessionStorage.removeItem(k));
 const logout = () => { clearSess(); location.hash = ""; route(); };
 async function refreshTok(){
   const j = await sb("/auth/v1/token?grant_type=refresh_token", {method:"POST", body:JSON.stringify({refresh_token:sessionStorage.getItem("twz_rt")})});
@@ -1263,12 +1269,12 @@ async function loadAdmin(){
   await loadReplies(); await loadEvents();
   const who = sessionStorage.getItem("twz_who");
   box.innerHTML = `<div class="req"><h2 style="margin:0">${esc(adminTitle(who))}</h2>
-    <div class="row"><button class="btn alt" id="ax">تصدير Excel</button><button class="btn alt" id="ar">تحديث</button><button class="btn alt" id="ao">خروج</button></div></div>
+    <div class="row"><button class="btn alt" id="ax">تصدير Excel</button><button class="btn alt" id="ar">تحديث</button></div></div>
     <div class="kpis" id="ak"></div>
     <div class="row" style="margin-bottom:12px"><input id="aq" type="search" placeholder="ابحث بالرقم أو الاسم أو عنوان الطلب" aria-label="بحث" style="flex:2;min-width:220px" value="${esc(AQ)}">
       ${who === "all" ? `<select id="ad" aria-label="الإدارة" style="flex:1;min-width:180px"><option value="">كل الإدارات</option>${Object.entries(DEPTS).map(([k,D]) => `<option value="${k}" ${AD === k ? "selected" : ""}>${D.n}</option>`).join("")}</select>` : ""}</div>
     <div id="al"></div>`;
-  $("#ar").onclick = loadAdmin; $("#ao").onclick = logout; $("#ax").onclick = exportXlsx;
+  $("#ar").onclick = loadAdmin; $("#ax").onclick = exportXlsx;
   $("#aq").oninput = e => { AQ = e.target.value; drawAdmin(); };
   if ($("#ad")) $("#ad").onchange = e => { AD = e.target.value; drawAdmin(); };
   $("#ak").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { AF = b.dataset.f; drawAdmin(); } };
@@ -1622,6 +1628,7 @@ $("#instBtn").onclick = async () => {
   $("#instTxt").textContent = IOS ? "في Safari: اضغط زر المشاركة (المربع والسهم) ثم «إضافة إلى الشاشة الرئيسية»." : "من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
 };
 route();
+$("#globalLogout")?.addEventListener("click", () => { clearSess(); location.hash = ""; route(); });
 </script>
 </body>
 </html>
